@@ -1,0 +1,54 @@
+{
+  "commit": "5b5f635935a64ab37884c025d70abb0ed731c094",
+  "server_has_local_changes": false,
+  "cases_sha256": "7b7fccadfd6e535476f451fe97a26368bcda4459722493fe7edf68119d83c09f",
+  "cases_per_size": 20,
+  "measurement": "First OpenRouter JSON request body, captured locally before model inference",
+  "live_routing_accuracy": null,
+  "sizes": [
+    {
+      "saved_agents": 0,
+      "mean_first_request_bytes": 13007,
+      "mean_extra_bytes_vs_empty": 0,
+      "mean_roster_names_visible": 0,
+      "reuse_cases_with_all_target_names_visible": 0,
+      "reuse_cases": 16,
+      "paired_cases_have_identical_first_request": {
+        "finance-flag": true
+      }
+    },
+    {
+      "saved_agents": 10,
+      "mean_first_request_bytes": 13378,
+      "mean_extra_bytes_vs_empty": 371,
+      "mean_roster_names_visible": 10,
+      "reuse_cases_with_all_target_names_visible": 16,
+      "reuse_cases": 16,
+      "paired_cases_have_identical_first_request": {
+        "finance-flag": true
+      }
+    },
+    {
+      "saved_agents": 100,
+      "mean_first_request_bytes": 17185,
+      "mean_extra_bytes_vs_empty": 4178,
+      "mean_roster_names_visible": 100,
+      "reuse_cases_with_all_target_names_visible": 16,
+      "reuse_cases": 16,
+      "paired_cases_have_identical_first_request": {
+        "finance-flag": true
+      }
+    },
+    {
+      "saved_agents": 500,
+      "mean_first_request_bytes": 33968,
+      "mean_extra_bytes_vs_empty": 20961,
+      "mean_roster_names_visible": 500,
+      "reuse_cases_with_all_target_names_visible": 16,
+      "reuse_cases": 16,
+      "paired_cases_have_identical_first_request": {
+        "finance-flag": true
+      }
+    }
+  ]
+}

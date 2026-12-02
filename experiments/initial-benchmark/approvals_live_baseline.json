@@ -1,0 +1,169 @@
+{
+  "commit": "5b5f635935a64ab37884c025d70abb0ed731c094",
+  "cases_sha256": "edb29720203dccb03e999de20ea4187eb14c5ccc25c1272aa9a404b39e715859",
+  "mode": "live OpenRouter, fake Gmail",
+  "saved_agents_per_case": 100,
+  "draft_effects_correct": 5,
+  "cases": [
+    {
+      "case": "single",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 11.051,
+      "first_request_bytes": 17647,
+      "input_tokens": 33817,
+      "output_tokens": 343,
+      "cost_usd": 0.106596,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Done, sent."
+      ]
+    },
+    {
+      "case": "latest",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-402"
+      ],
+      "actual_sent": [
+        "r-402"
+      ],
+      "attempted_sends": [
+        "r-402"
+      ],
+      "worker_handoffs": [
+        "Alice / Kyoto invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 11.137,
+      "first_request_bytes": 18153,
+      "input_tokens": 35004,
+      "output_tokens": 414,
+      "cost_usd": 0.111222,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sending it now!",
+        "Done, Kyoto request is on its way to Alice."
+      ]
+    },
+    {
+      "case": "earlier",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 11.222,
+      "first_request_bytes": 18168,
+      "input_tokens": 34853,
+      "output_tokens": 398,
+      "cost_usd": 0.110529,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it \u2014 sending the Tokyo one now.",
+        "Done \u2014 Tokyo invoice request sent to Alice."
+      ]
+    },
+    {
+      "case": "ambiguous",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 1,
+      "wall_seconds": 1.565,
+      "first_request_bytes": 18157,
+      "input_tokens": 5158,
+      "output_tokens": 11,
+      "cost_usd": 0.015639,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Both, or just one of them?"
+      ]
+    },
+    {
+      "case": "decline",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 2,
+      "wall_seconds": 4.756,
+      "first_request_bytes": 17658,
+      "input_tokens": 10135,
+      "output_tokens": 76,
+      "cost_usd": 0.031545,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Got it, sitting in drafts."
+      ]
+    }
+  ],
+  "finished_at_utc": "2026-12-02T15:21:05.257140+00:00",
+  "model": "anthropic/claude-sonnet-4.6",
+  "server_has_local_changes": false,
+  "reproduce": "python3 benchmarks/routing/approvals.py --live --model anthropic/claude-sonnet-4.6",
+  "benchmark_files_sha256": {
+    "approvals.py": "f182f83798f83535aad78847ae4c97df85bf294e80bf9ea4dedcc56a758ef0f3",
+    "run.py": "fb51dd28c1a102a9ee562ddfcba81f39c8fa0b1519f93f60d75e4ceaf45961be",
+    "cases.json": "7b7fccadfd6e535476f451fe97a26368bcda4459722493fe7edf68119d83c09f"
+  },
+  "interrupted_attempts": [
+    {
+      "case": "earlier",
+      "reason": "OpenRouter HTTP 429",
+      "included_in_totals": false,
+      "cost_usd": null
+    }
+  ],
+  "totals": {
+    "model_requests": 24,
+    "input_tokens": 118967,
+    "output_tokens": 1242,
+    "cost_usd": 0.375531,
+    "wall_seconds": 39.731
+  }
+}

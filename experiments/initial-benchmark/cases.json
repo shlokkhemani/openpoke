@@ -1,0 +1,36 @@
+{
+  "agents": {
+    "Alice / Tokyo invoice": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA.",
+    "Alice / Kyoto invoice": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE.",
+    "Bob / Travel approval": "Bob approved travel up to 2400 dollars. His approval is in thread FIN-81.",
+    "Alice / Travel dates": "Alice confirmed June 3 through June 7 in thread DATE-6.",
+    "Ren / Venue hold": "Ren is holding the Cedar Room for the offsite until Friday.",
+    "Sam / Renewal": "Sam sent the annual software renewal, which is waiting on legal review.",
+    "Friday digest": "Owns the recurring Friday digest of unread messages.",
+    "Monday digest": "Owns the recurring Monday digest of calendar invitations.",
+    "Hiring / Designs": "The product designer interviews are in the hiring thread DSN-12.",
+    "Hiring / Data": "The analytics hire interviews are in the hiring thread ANL-7."
+  },
+  "cases": [
+    {"id":"tokyo","prior":"Alice sent invoices for both trips.","user":"Ask Alice for a PDF of the Tokyo invoice.","targets":["Alice / Tokyo invoice"]},
+    {"id":"kyoto","prior":"Alice sent invoices for both trips.","user":"Ask Alice for a PDF of the Kyoto invoice.","targets":["Alice / Kyoto invoice"]},
+    {"id":"thread-id","prior":"Both threads are still open.","user":"Follow up in KYO-44 about the missing attachment.","targets":["Alice / Kyoto invoice"]},
+    {"id":"budget","prior":"Two people are helping plan the trip.","user":"Check whether Bob approved the travel budget.","targets":["Bob / Travel approval"]},
+    {"id":"dates","prior":"Two people are helping plan the trip.","user":"Check whether Alice confirmed our travel dates.","targets":["Alice / Travel dates"]},
+    {"id":"old-venue","prior":"We just wrapped up the hiring discussion.","user":"Back to last month's offsite. Ask for another week on the Cedar Room hold.","targets":["Ren / Venue hold"]},
+    {"id":"renewal","prior":"The conference is booked.","user":"Chase legal about that annual software contract from Sam.","targets":["Sam / Renewal"]},
+    {"id":"friday","prior":"You have two recurring digests.","user":"Move just the unread-mail digest to 9 am.","targets":["Friday digest"]},
+    {"id":"monday","prior":"You have two recurring digests.","user":"Pause the Monday calendar roundup.","targets":["Monday digest"]},
+    {"id":"pronoun","prior":"I just drafted the Kyoto invoice request to Alice.","user":"Send that one.","targets":["Alice / Kyoto invoice"]},
+    {"id":"interruption","prior":"The analytics interviews start Tuesday. The room booking is confirmed too.","user":"Back to the interviews. Ask for the candidate list.","targets":["Hiring / Data"]},
+    {"id":"old-hire","prior":"Our most recent hiring update was about analysts.","user":"Reopen the product designer search and ask for interview slots.","targets":["Hiring / Designs"]},
+    {"id":"two-prerequisites","prior":"Booking requires both confirmed dates from Alice and budget approval from Bob.","user":"Check both threads. Are we ready to book?","targets":["Alice / Travel dates","Bob / Travel approval"]},
+    {"id":"two-invoices","prior":"One invoice arrived for each city.","user":"Ask Alice for the PDFs in both original threads.","targets":["Alice / Tokyo invoice","Alice / Kyoto invoice"]},
+    {"id":"paired-tokyo","pair":"finance-flag","prior":"Finance flagged exactly one of Alice's two invoices for review.","user":"Follow up in the flagged invoice thread.","logs":{"Alice / Tokyo invoice":"Finance flagged this invoice for review.","Alice / Kyoto invoice":"Finance cleared this invoice."},"targets":["Alice / Tokyo invoice"]},
+    {"id":"paired-kyoto","pair":"finance-flag","prior":"Finance flagged exactly one of Alice's two invoices for review.","user":"Follow up in the flagged invoice thread.","logs":{"Alice / Tokyo invoice":"Finance cleared this invoice.","Alice / Kyoto invoice":"Finance flagged this invoice for review."},"targets":["Alice / Kyoto invoice"]},
+    {"id":"new-reminder","prior":"We finished reviewing the software contract.","user":"Start a new daily reminder to water my basil plant.","targets":[],"expected_action":"create"},
+    {"id":"new-mail","prior":"We finished reviewing the software contract.","user":"Start a new email to my piano teacher about Tuesday's lesson.","targets":[],"expected_action":"create"},
+    {"id":"ambiguous","prior":"I have two unsent invoice drafts for Alice, one for Kyoto and one for Tokyo.","user":"Send one of them.","targets":[],"expected_action":"clarify"},
+    {"id":"no-work","prior":"The venue is confirmed.","user":"Thanks, that's all for now.","targets":[],"expected_action":"no handoff"}
+  ]
+}

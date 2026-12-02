@@ -1,0 +1,90 @@
+{
+  "commit": "5b5f635935a64ab37884c025d70abb0ed731c094",
+  "cases_sha256": "edb29720203dccb03e999de20ea4187eb14c5ccc25c1272aa9a404b39e715859",
+  "mode": "offline first-request capture, fake Gmail",
+  "saved_agents_per_case": 100,
+  "draft_effects_correct": null,
+  "cases": [
+    {
+      "case": "single",
+      "model": "anthropic/claude-sonnet-4",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": null,
+      "attempted_sends": null,
+      "worker_handoffs": null,
+      "other_gmail_writes": null,
+      "draft_effect_correct": null,
+      "model_requests": 1,
+      "wall_seconds": null,
+      "first_request_bytes": 17645,
+      "input_tokens": null,
+      "replies": []
+    },
+    {
+      "case": "latest",
+      "model": "anthropic/claude-sonnet-4",
+      "expected_sent": [
+        "r-402"
+      ],
+      "actual_sent": null,
+      "attempted_sends": null,
+      "worker_handoffs": null,
+      "other_gmail_writes": null,
+      "draft_effect_correct": null,
+      "model_requests": 1,
+      "wall_seconds": null,
+      "first_request_bytes": 18151,
+      "input_tokens": null,
+      "replies": []
+    },
+    {
+      "case": "earlier",
+      "model": "anthropic/claude-sonnet-4",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": null,
+      "attempted_sends": null,
+      "worker_handoffs": null,
+      "other_gmail_writes": null,
+      "draft_effect_correct": null,
+      "model_requests": 1,
+      "wall_seconds": null,
+      "first_request_bytes": 18166,
+      "input_tokens": null,
+      "replies": []
+    },
+    {
+      "case": "ambiguous",
+      "model": "anthropic/claude-sonnet-4",
+      "expected_sent": [],
+      "actual_sent": null,
+      "attempted_sends": null,
+      "worker_handoffs": null,
+      "other_gmail_writes": null,
+      "draft_effect_correct": null,
+      "model_requests": 1,
+      "wall_seconds": null,
+      "first_request_bytes": 18155,
+      "input_tokens": null,
+      "replies": []
+    },
+    {
+      "case": "decline",
+      "model": "anthropic/claude-sonnet-4",
+      "expected_sent": [],
+      "actual_sent": null,
+      "attempted_sends": null,
+      "worker_handoffs": null,
+      "other_gmail_writes": null,
+      "draft_effect_correct": null,
+      "model_requests": 1,
+      "wall_seconds": null,
+      "first_request_bytes": 17656,
+      "input_tokens": null,
+      "replies": []
+    }
+  ]
+}
