@@ -1,5 +1,7 @@
 # Show at most five workers for a routing decision
 
+Two subsequent runs at 500 workers brought the three-run totals to 56/60 for the full roster and 49/60 for the shortlist. [Repeat results by case](repeats/README.md)
+
 **With 500 saved workers, the shortlist cut full-turn input tokens by 64.3%. The strict routing score fell from 19/20 to 16/20 in this run.** Every expected owner appeared on the initial shortlist for all 16 owner-directed cases at each size. This includes both multi-worker tasks. All four swapped-invoice trials passed. [OpenAI trial traces](openai.json)
 
 | Across 20 turns per size | 10 saved, full | 10 saved, shortlist | 500 saved, full | 500 saved, shortlist |
