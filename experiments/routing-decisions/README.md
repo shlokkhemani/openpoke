@@ -41,10 +41,10 @@ The two finance-flag cases swap a fact between the Tokyo and Kyoto workers' priv
 
 ## Reproduce
 
-Run from the fork root with the server dependencies installed. The first two commands run offline. The third uses the OpenRouter key from the root `.env`. Use a fresh output path for a new comparison, or reuse it to resume an interrupted run.
+Run from the fork root with the server dependencies installed. The first two commands run offline. The third reproduces the original run and uses the OpenRouter key from the root `.env`. Use a fresh output path for a new comparison, or reuse it to resume an interrupted run.
 
 ```sh
 python3 experiments/routing-decisions/test_evaluator.py
 python3 experiments/routing-decisions/benchmark.py --output /tmp/openpoke-routing-offline.json
-python3 experiments/routing-decisions/benchmark.py --live --output /tmp/openpoke-routing-live.json
+python3 experiments/routing-decisions/benchmark.py --live --provider openrouter --output /tmp/openpoke-routing-live.json
 ```

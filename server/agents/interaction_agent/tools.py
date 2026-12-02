@@ -25,6 +25,19 @@ TOOL_SCHEMAS = [
     {
         "type": "function",
         "function": {
+            "name": "search_worker_history",
+            "description": "Find saved workers by facts in their past reports. Returns worker names and matching excerpts.",
+            "parameters": {
+                "type": "object",
+                "properties": {"query": {"type": "string", "description": "Distinctive keywords or an identifier from the earlier task."}},
+                "required": ["query"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "send_message_to_agent",
             "description": "Deliver instructions to a specific execution agent. Creates a new agent if the name doesn't exist in the roster, or reuses an existing one.",
             "parameters": {
@@ -225,6 +238,13 @@ def handle_tool_call(name: str, arguments: Any) -> ToolResult:
         else:
             return ToolResult(success=False, payload={"error": "Invalid arguments format"})
 
+        if name == "search_worker_history":
+            query = args.get("query")
+            if not isinstance(query, str) or not query.strip():
+                return ToolResult(success=False, payload={"error": "Provide search terms."})
+            names = get_agent_roster().get_agents()
+            matches = get_execution_agent_logs().search_reports(names, query)
+            return ToolResult(success=True, payload={"matches": matches})
         if name == "send_message_to_agent":
             return send_message_to_agent(**args)
         if name == "send_message_to_user":

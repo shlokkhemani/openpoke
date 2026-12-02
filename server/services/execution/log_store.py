@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 import threading
+from collections import Counter
+from textwrap import wrap
 from html import escape, unescape
 from pathlib import Path
 from typing import Dict, Iterator, List, Tuple
@@ -157,6 +159,38 @@ class ExecutionAgentLogStore:
         """Load recent log entries."""
         entries = list(self.iter_entries(agent_name))
         return entries[-limit:] if entries else []
+
+    def search_reports(self, agent_names: list[str], query: str) -> list[dict[str, str]]:
+        """Return up to five attributable excerpts from completed worker reports."""
+        words = re.compile(r"[^\W_]+")
+        terms = set(words.findall(query.casefold()))
+        if not terms:
+            return []
+
+        # Legacy log filenames can represent more than one roster name.
+        slug_counts = Counter(_slugify(name) for name in agent_names)
+        matches = []
+        for name in agent_names:
+            if slug_counts[_slugify(name)] != 1:
+                continue
+            name_hits = terms.intersection(words.findall(name.casefold()))
+            best_score = (0, 0)
+            best = None
+            for tag, timestamp, text in self.iter_entries(name):
+                if tag != "agent_response":
+                    continue
+                for excerpt in wrap(text, width=360):
+                    hits = terms.intersection(words.findall(excerpt.casefold()))
+                    if not hits:
+                        continue
+                    score = (len(hits | name_hits), len(hits))
+                    if score >= best_score:
+                        best_score = score
+                        best = {"agent_name": name, "timestamp": timestamp, "excerpt": excerpt}
+            if best is not None:
+                matches.append((best_score, best))
+        matches.sort(key=lambda match: (-match[0][0], -match[0][1], match[1]["agent_name"]))
+        return [entry for _, entry in matches[:5]]
 
     def list_agents(self) -> list[str]:
         """List all agents with logs."""

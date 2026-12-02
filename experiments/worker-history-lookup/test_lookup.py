@@ -1,0 +1,54 @@
+"""Offline checks for worker history retrieval and the public tool handler."""
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import server.app
+from server.agents.interaction_agent import tools
+from server.services.execution.log_store import ExecutionAgentLogStore
+
+
+class WorkerHistoryTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.store = ExecutionAgentLogStore(Path(tmp.name))
+
+    def test_fact_moves_with_the_owner(self):
+        names = ["Trip A", "Trip B"]
+        for owner in names:
+            self.store.clear_all()
+            for name in names:
+                status = "Finance flagged the invoice." if name == owner else "Finance cleared the invoice."
+                self.store.record_agent_response(name, status)
+            with patch.object(tools, "get_execution_agent_logs", return_value=self.store), patch.object(tools, "get_agent_roster") as roster:
+                roster.return_value.get_agents.return_value = names
+                result = tools.handle_tool_call("search_worker_history", {"query": "Finance flagged invoice"})
+            self.assertTrue(result.success)
+            self.assertEqual(result.payload["matches"][0]["agent_name"], owner)
+            self.assertIn("flagged", result.payload["matches"][0]["excerpt"])
+
+    def test_only_attributable_worker_reports_are_searchable(self):
+        self.store.record_request("A", "Check the Cedar Room")
+        self.store.record_tool_response("A", "fetch", "Cedar Room")
+        self.store.record_agent_response("A/B", "Cedar Room held until Friday.")
+        self.store.record_agent_response("Old", "Cedar Room")
+        self.assertEqual(self.store.search_reports(["A", "A/B", "A-B", "Missing"], "cedar"), [])
+        self.assertFalse(tools.handle_tool_call("search_worker_history", {"query": " "}).success)
+
+    def test_bounded_excerpts_and_latest_equal_match(self):
+        names = [f"Worker {i}" for i in range(7)]
+        for name in names:
+            self.store.record_agent_response(name, "FACT-42 pending.")
+            self.store.record_agent_response(name, "padding " * 100 + "Fact-42 resolved.")
+        hits = self.store.search_reports(names, "FACT-42")
+        self.assertEqual(len(hits), 5)
+        self.assertTrue(all("resolved" in h["excerpt"] and len(h["excerpt"]) <= 360 for h in hits))
+        self.assertEqual(self.store.search_reports(names, "nonexistent"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
