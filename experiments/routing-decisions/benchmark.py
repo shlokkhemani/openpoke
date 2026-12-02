@@ -16,6 +16,7 @@ import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
+from xml.etree import ElementTree
 
 import httpx
 
@@ -120,6 +121,14 @@ async def trial(case, size, live, provider):
             if block:
                 message["content"] = message["content"][:block.start(2)] + message["content"][block.end(2):]
             first["without_roster_sha256"] = digest(json.dumps(payload, sort_keys=True).encode())
+            notes = re.search(r"(?:^|\n\n)(<worker_reports>\n.*?\n</worker_reports>)(?=\n\n<new_user_message>)",
+                              message["content"], re.S)
+            first["automatic_reports"] = []
+            if notes:
+                for report in ElementTree.fromstring(notes[1]):
+                    first["automatic_reports"].append({**report.attrib, "excerpt": report.text})
+                message["content"] = message["content"][:notes.start()] + message["content"][notes.end():]
+            first["without_roster_or_reports_sha256"] = digest(json.dumps(payload, sort_keys=True).encode())
         if not live:
             return httpx.Response(200, request=request, json={"choices": [{"message": {
                 "role": "assistant", "content": "Offline capture."}}]})
@@ -227,7 +236,7 @@ def run(args):
     rows = report["trials"]
     for case in DATA["cases"]:
         pair = [r for r in rows if r["case"] == case["id"]]
-        if len(pair) != 2 or len({r["first_request"]["without_roster_sha256"] for r in pair}) != 1:
+        if len(pair) != 2 or len({r["first_request"]["without_roster_or_reports_sha256"] for r in pair}) != 1:
             raise ValueError(f"Unmatched first requests for {case['id']}")
     if args.live:
         for size in SIZES:
