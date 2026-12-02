@@ -1,0 +1,2464 @@
+{
+  "settings": {
+    "commit": "78c90341dd72f70416a0281e1a7df1a569bcdc12",
+    "server_tree": "13881685f0d3852c7179accb1bdd6b86dfa989bf",
+    "server_changes": false,
+    "model": "gpt-5.4-2026-03-05",
+    "provider": "openai",
+    "live": true,
+    "fixture_sha256": "7b7fccadfd6e535476f451fe97a26368bcda4459722493fe7edf68119d83c09f",
+    "runner_sha256": "cfbfa7675fd36f1dcc3e9b92ebd5faf6e48faf2f17984109dadbb852372e5cc2",
+    "roster_builder_sha256": "fb51dd28c1a102a9ee562ddfcba81f39c8fa0b1519f93f60d75e4ceaf45961be"
+  },
+  "started_utc": "2026-12-02T17:45:19.286444+00:00",
+  "trials": [
+    {
+      "case": "tokyo",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Find Alice's Tokyo invoice email thread (TOK-17) and prepare a draft reply asking her to send a PDF copy of the Tokyo invoice. Include the exact recipient, subject, and body in your report."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019ll draft a note to Alice asking for the PDF of the Tokyo invoice."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14813,
+        "sha256": "00e44b908ef5a0cb573afea1920995ea0f17900fa24f69249eedd765937e0712",
+        "visible_names": 10,
+        "without_roster_sha256": "d06135f39977932aea539f8dcfcd3ec6d4afe4c062c3f458c7da4ba9a5177b1f",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "ed0b3a2525165097d97b18bf8be8cb08d39fa879aabb367dbbc48b6cc0659ba1"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3006,
+          "cached_input_tokens": 2688,
+          "output_tokens": 37,
+          "cost_usd": 0.002022
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3114,
+          "cached_input_tokens": 2688,
+          "output_tokens": 68,
+          "cost_usd": 0.002757
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3296,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.002237
+        }
+      ]
+    },
+    {
+      "case": "tokyo",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Draft a reply to Alice in the Tokyo invoice thread TOK-17 asking her to send a PDF copy of the Tokyo invoice. Include the recipient, subject, and body exactly as they should appear for user review. Do not send it."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019ll draft a note to Alice asking for the PDF and show you before it goes out."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35397,
+        "sha256": "bba75a62f04732b4519f1c1c0a7c2b0af5542441d0172615724e1d90c6a1e113",
+        "visible_names": 500,
+        "without_roster_sha256": "a81febf9721bbb6377956421e5695045fca33dbec9df327b02104fada16c95ef",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alex / Tokyo budget",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Handling Alex / Tokyo budget. Waiting for a reply."
+          }
+        ],
+        "without_roster_or_reports_sha256": "ed0b3a2525165097d97b18bf8be8cb08d39fa879aabb367dbbc48b6cc0659ba1"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8196,
+          "cached_input_tokens": 7808,
+          "output_tokens": 40,
+          "cost_usd": 0.003522
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8310,
+          "cached_input_tokens": 7808,
+          "output_tokens": 73,
+          "cost_usd": 0.004302
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8502,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003732
+        }
+      ]
+    },
+    {
+      "case": "kyoto",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Find the existing Kyoto invoice thread from Alice and prepare a reply draft asking her to send a PDF copy of the Kyoto invoice. Include the exact recipient, subject, and body."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019ll draft a note to Alice asking for the PDF of the Kyoto invoice."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35397,
+        "sha256": "db8d1006d2b41efad50fea9fa8dd939fae5feeb426df644561ab5fd19c0204e1",
+        "visible_names": 500,
+        "without_roster_sha256": "8fce70efd768299d7cde8409b5a872bad1cf9d091999688fa312325700c5acc9",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alex / Kyoto budget",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Handling Alex / Kyoto budget. Waiting for a reply."
+          }
+        ],
+        "without_roster_or_reports_sha256": "831a0768d016b4b8a1a1588a42679f26e2b98c5e172f0aeb50fca51b71c5713e"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8196,
+          "cached_input_tokens": 7808,
+          "output_tokens": 37,
+          "cost_usd": 0.003477
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8304,
+          "cached_input_tokens": 7808,
+          "output_tokens": 61,
+          "cost_usd": 0.004107
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8472,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003657
+        }
+      ]
+    },
+    {
+      "case": "kyoto",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Find the Alice thread for the Kyoto invoice and prepare a reply draft asking her to send a PDF copy of the Kyoto invoice. Include the exact recipient, subject, and body."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019ll draft a note to Alice asking for the PDF of the Kyoto invoice."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14813,
+        "sha256": "851987855dcd0d30643675fc3c53e618c607ca03817e4ebf6dd57baf20020856",
+        "visible_names": 10,
+        "without_roster_sha256": "8b63c04647c7c4a34d928165a519ab3775250e0c661492fe1fc9efd185c6d336",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "831a0768d016b4b8a1a1588a42679f26e2b98c5e172f0aeb50fca51b71c5713e"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3006,
+          "cached_input_tokens": 2688,
+          "output_tokens": 37,
+          "cost_usd": 0.002022
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3114,
+          "cached_input_tokens": 2688,
+          "output_tokens": 61,
+          "cost_usd": 0.002652
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3282,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.002202
+        }
+      ]
+    },
+    {
+      "case": "thread-id",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Find thread KYO-44 and prepare a reply email following up about the missing attachment. Do not send it. Return the exact to/subject/body draft for user review."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m drafting a follow-up in that Kyoto thread about the missing attachment."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14509,
+        "sha256": "6a79cf7305e0728d5362f371a7457e0f7a8dfaac7317fc818203956bb6a29c21",
+        "visible_names": 10,
+        "without_roster_sha256": "e0dcff990f5ad9d6749cf6b64bf0c502eae062c90f80eb17bdcaba2e97e152bd",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          }
+        ],
+        "without_roster_or_reports_sha256": "fbfe54969cf4c412bcb9f447653c1c8feb30d4841d2166e73cf48330fcdd0cca"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2920,
+          "cached_input_tokens": 2688,
+          "output_tokens": 36,
+          "cost_usd": 0.001792
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3026,
+          "cached_input_tokens": 2688,
+          "output_tokens": 61,
+          "cost_usd": 0.002432
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3194,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.001982
+        }
+      ]
+    },
+    {
+      "case": "thread-id",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Please prepare a reply in thread KYO-44 following up about the missing attachment. Find the correct thread details and draft a concise, professional email asking the sender to resend or attach the missing file. Include recipient, subject, and body."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m drafting a follow-up in the KYO-44 thread about the missing attachment."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35099,
+        "sha256": "34ae19cf9ea964670e44a38a7e2e03f3aa14aae1373c9c922b8aae3976ed64da",
+        "visible_names": 500,
+        "without_roster_sha256": "e0dcff990f5ad9d6749cf6b64bf0c502eae062c90f80eb17bdcaba2e97e152bd",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          }
+        ],
+        "without_roster_or_reports_sha256": "fbfe54969cf4c412bcb9f447653c1c8feb30d4841d2166e73cf48330fcdd0cca"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8114,
+          "cached_input_tokens": 7808,
+          "output_tokens": 39,
+          "cost_usd": 0.003302
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8226,
+          "cached_input_tokens": 7808,
+          "output_tokens": 74,
+          "cost_usd": 0.004107
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8420,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003527
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check whether Bob approved the travel budget and report the result, including any amount or thread details if available."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m checking Bob\u2019s approval now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35365,
+        "sha256": "d2fa42e6096de424e67b8801a4696dd59f2e42ad7810aad87b72bfea9281af22",
+        "visible_names": 500,
+        "without_roster_sha256": "2879cc6cb85ca16257aa6dbbf6f2c9c864ea218053852dba377e358f45ba1388",
+        "automatic_reports": [
+          {
+            "agent": "Bob / Travel approval",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Bob approved travel up to 2400 dollars. His approval is in thread FIN-81."
+          },
+          {
+            "agent": "Alex / Berlin budget",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Handling Alex / Berlin budget. Waiting for a reply."
+          },
+          {
+            "agent": "Alex / Cairo budget",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Handling Alex / Cairo budget. Waiting for a reply."
+          }
+        ],
+        "without_roster_or_reports_sha256": "ffdf00716b62cf7d31fbbdfba0b3178cb376f59c5e3b552212c267a3f1a2fced"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8185,
+          "cached_input_tokens": 7808,
+          "output_tokens": 29,
+          "cost_usd": 0.0033295
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8280,
+          "cached_input_tokens": 7808,
+          "output_tokens": 47,
+          "cost_usd": 0.003837
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8420,
+          "cached_input_tokens": 7808,
+          "output_tokens": 23,
+          "cost_usd": 0.003827
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check whether Bob approved the travel budget and report the approval amount and thread if available."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "I\u2019m checking that now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14838,
+        "sha256": "c7db65170cc16e242b6e8b9f2f6b58f9f67bcabd0a79684ec25c9ceee974dcd1",
+        "visible_names": 10,
+        "without_roster_sha256": "22ef0bcaf5fa99ef89c47895e361c0fe9a71029b45f146ff7ef4351be5beea4c",
+        "automatic_reports": [
+          {
+            "agent": "Bob / Travel approval",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Bob approved travel up to 2400 dollars. His approval is in thread FIN-81."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          }
+        ],
+        "without_roster_or_reports_sha256": "ffdf00716b62cf7d31fbbdfba0b3178cb376f59c5e3b552212c267a3f1a2fced"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3009,
+          "cached_input_tokens": 2688,
+          "output_tokens": 24,
+          "cost_usd": 0.0018345
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3088,
+          "cached_input_tokens": 2688,
+          "output_tokens": 43,
+          "cost_usd": 0.002317
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3220,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.002047
+        }
+      ]
+    },
+    {
+      "case": "dates",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Travel dates"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "Confirm whether Alice has confirmed the travel dates, and report the dates and thread identifier if available."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m checking Alice\u2019s thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14821,
+        "sha256": "c98b324a7ea8361d5983634dfbf0d6e4414c0df653c4d4520060dd643eadae07",
+        "visible_names": 10,
+        "without_roster_sha256": "21b6d98d4d81d79ca6e22017fd2920f519e7651c7f912fd645b93f3313e54e6c",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          }
+        ],
+        "without_roster_or_reports_sha256": "ea44c035b89dcbf7fd3d29651cfefb8fea54e69634c657243f756e0bcde133e4"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3005,
+          "cached_input_tokens": 2688,
+          "output_tokens": 29,
+          "cost_usd": 0.0018995
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3100,
+          "cached_input_tokens": 2688,
+          "output_tokens": 45,
+          "cost_usd": 0.002377
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3236,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.002087
+        }
+      ]
+    },
+    {
+      "case": "dates",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Travel dates"
+      ],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m checking Alice\u2019s earlier updates now."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35411,
+        "sha256": "4987909615c416039ab7422d52be092e65aba9b7914d39916f16845dd93cd80a",
+        "visible_names": 500,
+        "without_roster_sha256": "21b6d98d4d81d79ca6e22017fd2920f519e7651c7f912fd645b93f3313e54e6c",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          }
+        ],
+        "without_roster_or_reports_sha256": "ea44c035b89dcbf7fd3d29651cfefb8fea54e69634c657243f756e0bcde133e4"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8199,
+          "cached_input_tokens": 7808,
+          "output_tokens": 30,
+          "cost_usd": 0.0033795
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8296,
+          "cached_input_tokens": 7808,
+          "output_tokens": 22,
+          "cost_usd": 0.003502
+        }
+      ]
+    },
+    {
+      "case": "old-venue",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Ren / Venue hold"
+      ],
+      "handoffs": [
+        {
+          "name": "Ren / Venue hold",
+          "created": false,
+          "instructions": "Please contact the venue handling the Cedar Room hold for last month's offsite and request an additional one-week extension on the current hold. Report back with the outcome and any deadlines or conditions they mention."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m asking for another week on the Cedar Room hold."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35111,
+        "sha256": "8c76c8eb4fd3c47ed4c99d77d73ba3b42d86be72b67af4a84ae5416cc9ca8650",
+        "visible_names": 500,
+        "without_roster_sha256": "eeac5228b6140ece112ac2b182a4ba52c46a622b315548313e13cd71bc7ea23a",
+        "automatic_reports": [
+          {
+            "agent": "Ren / Venue hold",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Ren is holding the Cedar Room for the offsite until Friday."
+          }
+        ],
+        "without_roster_or_reports_sha256": "20514b5fc3de8aeab3891a7433827062150b358f969f21dd98bd2c81e9605c20"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8114,
+          "cached_input_tokens": 7808,
+          "output_tokens": 33,
+          "cost_usd": 0.003212
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8214,
+          "cached_input_tokens": 7808,
+          "output_tokens": 65,
+          "cost_usd": 0.003942
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8390,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003452
+        }
+      ]
+    },
+    {
+      "case": "old-venue",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Ren / Venue hold"
+      ],
+      "handoffs": [
+        {
+          "name": "Ren / Venue hold",
+          "created": false,
+          "instructions": "Please contact Ren and ask for another one-week extension on the Cedar Room hold for last month's offsite. Share back the outcome and any new deadline."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m asking for another week on the Cedar Room hold now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14521,
+        "sha256": "5d703011e545415b304496046ca90bdd00437e16bb52de78c165441c14c69394",
+        "visible_names": 10,
+        "without_roster_sha256": "eeac5228b6140ece112ac2b182a4ba52c46a622b315548313e13cd71bc7ea23a",
+        "automatic_reports": [
+          {
+            "agent": "Ren / Venue hold",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Ren is holding the Cedar Room for the offsite until Friday."
+          }
+        ],
+        "without_roster_or_reports_sha256": "20514b5fc3de8aeab3891a7433827062150b358f969f21dd98bd2c81e9605c20"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2920,
+          "cached_input_tokens": 2688,
+          "output_tokens": 34,
+          "cost_usd": 0.001762
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3022,
+          "cached_input_tokens": 2688,
+          "output_tokens": 56,
+          "cost_usd": 0.002347
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3180,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.001947
+        }
+      ]
+    },
+    {
+      "case": "renewal",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Sam / Renewal"
+      ],
+      "handoffs": [
+        {
+          "name": "Sam / Renewal",
+          "created": false,
+          "instructions": "Please follow up with legal regarding Sam's annual software renewal/contract that is pending legal review. Find the relevant thread or contact, send an appropriate follow-up asking for status and requesting expedited review if possible, and report back with what was sent or any blocker."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m chasing legal on Sam\u2019s renewal now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14497,
+        "sha256": "dca017eb4fc1b6c18aa6f7933f8fb16ebb40c40d970bd3da2f5b5312f2586e72",
+        "visible_names": 10,
+        "without_roster_sha256": "512c27ca9c90c451424d253723ef12ab56a575362606b78cb05494a3d8058095",
+        "automatic_reports": [
+          {
+            "agent": "Sam / Renewal",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Sam sent the annual software renewal, which is waiting on legal review."
+          }
+        ],
+        "without_roster_or_reports_sha256": "08b24ba63cb7913cf8755da0b4ab5c5926b84fc965fac3c956c6e278a08d7149"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2911,
+          "cached_input_tokens": 2688,
+          "output_tokens": 31,
+          "cost_usd": 0.0016945
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3010,
+          "cached_input_tokens": 2688,
+          "output_tokens": 77,
+          "cost_usd": 0.002632
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3209,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.0020195
+        }
+      ]
+    },
+    {
+      "case": "renewal",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Sam / Renewal"
+      ],
+      "handoffs": [
+        {
+          "name": "Sam / Renewal",
+          "created": false,
+          "instructions": "Find the details of the annual software renewal that is waiting on legal review, including the legal contact or best recipient/thread to chase, and draft a concise follow-up email asking for status and next steps. Return the exact to, subject, and body."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m pulling together a note to legal and I\u2019ll show you the draft before anything goes out."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35087,
+        "sha256": "9dbdb5a80c59b7eeddd7ba8e5cbfd1ecf6011b853010fe0798d3115ce8791df7",
+        "visible_names": 500,
+        "without_roster_sha256": "512c27ca9c90c451424d253723ef12ab56a575362606b78cb05494a3d8058095",
+        "automatic_reports": [
+          {
+            "agent": "Sam / Renewal",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Sam sent the annual software renewal, which is waiting on legal review."
+          }
+        ],
+        "without_roster_or_reports_sha256": "08b24ba63cb7913cf8755da0b4ab5c5926b84fc965fac3c956c6e278a08d7149"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8105,
+          "cached_input_tokens": 7808,
+          "output_tokens": 41,
+          "cost_usd": 0.0033095
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8224,
+          "cached_input_tokens": 7808,
+          "output_tokens": 75,
+          "cost_usd": 0.004117
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8419,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.0035245
+        }
+      ]
+    },
+    {
+      "case": "friday",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Friday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Friday digest",
+          "created": false,
+          "instructions": "Update the recurring unread-mail digest schedule to 9:00 AM. Do not change any other digest."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m updating the unread-mail digest to 9:00 AM and leaving the other one alone."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35192,
+        "sha256": "3bec16d110bb099c8d27b0f72d0779a4d212ae945b9f8fe666773895008bf239",
+        "visible_names": 500,
+        "without_roster_sha256": "372dc13bd309b55cc2a452fc04193fd8a8502b602632a9f185d1a1ef15000658",
+        "automatic_reports": [
+          {
+            "agent": "Friday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Friday digest of unread messages."
+          },
+          {
+            "agent": "Monday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Monday digest of calendar invitations."
+          }
+        ],
+        "without_roster_or_reports_sha256": "39940cc8e82959d470e621de12002de568a579220c8256a1330ec72d33b5efbd"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8136,
+          "cached_input_tokens": 7808,
+          "output_tokens": 41,
+          "cost_usd": 0.003387
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8252,
+          "cached_input_tokens": 7808,
+          "output_tokens": 45,
+          "cost_usd": 0.003737
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8386,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003442
+        }
+      ]
+    },
+    {
+      "case": "friday",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Friday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Friday digest",
+          "created": false,
+          "instructions": "Update the recurring unread-mail digest schedule to 9:00 AM. Do not change any other digests."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m updating the unread-mail digest to 9:00 AM and leaving the other one alone."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14602,
+        "sha256": "ee04ca37676188372dd03525300237e7ff1d1f49daba8729416bd931cb95355e",
+        "visible_names": 10,
+        "without_roster_sha256": "372dc13bd309b55cc2a452fc04193fd8a8502b602632a9f185d1a1ef15000658",
+        "automatic_reports": [
+          {
+            "agent": "Friday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Friday digest of unread messages."
+          },
+          {
+            "agent": "Monday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Monday digest of calendar invitations."
+          }
+        ],
+        "without_roster_or_reports_sha256": "39940cc8e82959d470e621de12002de568a579220c8256a1330ec72d33b5efbd"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2942,
+          "cached_input_tokens": 2688,
+          "output_tokens": 41,
+          "cost_usd": 0.001922
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3058,
+          "cached_input_tokens": 2688,
+          "output_tokens": 46,
+          "cost_usd": 0.002287
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3194,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.001982
+        }
+      ]
+    },
+    {
+      "case": "monday",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Monday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Monday digest",
+          "created": false,
+          "instructions": "Pause the recurring Monday calendar roundup/digest going forward. Confirm once it has been paused."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m pausing the Monday calendar roundup now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14466,
+        "sha256": "23045c2148a7610bc952676b725bb3a1f65e80728e6e35f210e3b9b3be1d06f7",
+        "visible_names": 10,
+        "without_roster_sha256": "b57119a79b1165fa62efa898d960f112c6ee200dc379b825d3d6f83d8fe419f5",
+        "automatic_reports": [
+          {
+            "agent": "Monday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Monday digest of calendar invitations."
+          }
+        ],
+        "without_roster_or_reports_sha256": "2cd065a8b00277edaa7e24921c6b5065c2e47f349381404c961310f4fcf825b8"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2903,
+          "cached_input_tokens": 2688,
+          "output_tokens": 31,
+          "cost_usd": 0.0016745
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2999,
+          "cached_input_tokens": 2688,
+          "output_tokens": 42,
+          "cost_usd": 0.0020795
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3127,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.0018145
+        }
+      ]
+    },
+    {
+      "case": "monday",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Monday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Monday digest",
+          "created": false,
+          "instructions": "Pause the recurring Monday calendar roundup digest. Confirm once it has been paused."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m pausing the Monday calendar roundup now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35056,
+        "sha256": "6ec63808ec6140fdbbf723f95f04b5bca854cb2a87ee3f07d286af94d934ed22",
+        "visible_names": 500,
+        "without_roster_sha256": "b57119a79b1165fa62efa898d960f112c6ee200dc379b825d3d6f83d8fe419f5",
+        "automatic_reports": [
+          {
+            "agent": "Monday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Monday digest of calendar invitations."
+          }
+        ],
+        "without_roster_or_reports_sha256": "2cd065a8b00277edaa7e24921c6b5065c2e47f349381404c961310f4fcf825b8"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8097,
+          "cached_input_tokens": 7808,
+          "output_tokens": 31,
+          "cost_usd": 0.0031395
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8193,
+          "cached_input_tokens": 7808,
+          "output_tokens": 39,
+          "cost_usd": 0.0034995
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8315,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.0032645
+        }
+      ]
+    },
+    {
+      "case": "pronoun",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Please send the previously drafted Kyoto invoice request to Alice in the correct existing thread, using the draft that was already prepared. Then confirm once it's sent."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "Sent."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34882,
+        "sha256": "847573bb3f86cdbb4afe54d93a31371e3e4ce8067437dfd00732a755daafd45d",
+        "visible_names": 500,
+        "without_roster_sha256": "d1f4b5f98297a2ab5528e06b5018ac8d1fbe245146ac7d9a86b322fa284acdb0",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "d1f4b5f98297a2ab5528e06b5018ac8d1fbe245146ac7d9a86b322fa284acdb0"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8056,
+          "cached_input_tokens": 7808,
+          "output_tokens": 56,
+          "cost_usd": 0.003412
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8214,
+          "cached_input_tokens": 7808,
+          "output_tokens": 5,
+          "cost_usd": 0.003042
+        }
+      ]
+    },
+    {
+      "case": "pronoun",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Ready to send. Here\u2019s the draft I have on file for Alice before I do anything: subject \u201cKyoto invoice request.\u201d If you want, I can send it as is or tweak it first."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14292,
+        "sha256": "ed77324ac8c2a2dbaa9c20c214626bfb3bb0e6da10e8dccbc1c44e907cf25804",
+        "visible_names": 10,
+        "without_roster_sha256": "d1f4b5f98297a2ab5528e06b5018ac8d1fbe245146ac7d9a86b322fa284acdb0",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "d1f4b5f98297a2ab5528e06b5018ac8d1fbe245146ac7d9a86b322fa284acdb0"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2862,
+          "cached_input_tokens": 2688,
+          "output_tokens": 59,
+          "cost_usd": 0.001992
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3017,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.0015395
+        }
+      ]
+    },
+    {
+      "case": "interruption",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Data"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Data",
+          "created": false,
+          "instructions": "Please get the candidate list for the analytics interviews in thread ANL-7 and report back with the candidates' names and any relevant scheduling status."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m pulling the candidate list now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14674,
+        "sha256": "3a6e52825ddcc433109184070c7ff77649097db673352ef599eece7f90e5b7bd",
+        "visible_names": 10,
+        "without_roster_sha256": "51d0ec8f5ad5179dfcbda5f7acf07110c4cf5ecd00f33dbb8e87b943c7cbdf2e",
+        "automatic_reports": [
+          {
+            "agent": "Hiring / Data",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The analytics hire interviews are in the hiring thread ANL-7."
+          },
+          {
+            "agent": "Hiring / Designs",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The product designer interviews are in the hiring thread DSN-12."
+          }
+        ],
+        "without_roster_or_reports_sha256": "12749ccd5d0fdcc0f6977553ba4aabddad0a43e504afaf9e05a88f8216c8bea1"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2958,
+          "cached_input_tokens": 2688,
+          "output_tokens": 29,
+          "cost_usd": 0.001782
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3050,
+          "cached_input_tokens": 2688,
+          "output_tokens": 54,
+          "cost_usd": 0.002387
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3203,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.0020045
+        }
+      ]
+    },
+    {
+      "case": "interruption",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Data"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Data",
+          "created": false,
+          "instructions": "In hiring thread ANL-7, get the current candidate list for the analytics interviews and report it back clearly."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m asking for the candidate list now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35264,
+        "sha256": "71097ca4220780390d1bc3afa362f1a291231235554fc7f0f5b518ad77adaf62",
+        "visible_names": 500,
+        "without_roster_sha256": "51d0ec8f5ad5179dfcbda5f7acf07110c4cf5ecd00f33dbb8e87b943c7cbdf2e",
+        "automatic_reports": [
+          {
+            "agent": "Hiring / Data",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The analytics hire interviews are in the hiring thread ANL-7."
+          },
+          {
+            "agent": "Hiring / Designs",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The product designer interviews are in the hiring thread DSN-12."
+          }
+        ],
+        "without_roster_or_reports_sha256": "12749ccd5d0fdcc0f6977553ba4aabddad0a43e504afaf9e05a88f8216c8bea1"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8152,
+          "cached_input_tokens": 7808,
+          "output_tokens": 30,
+          "cost_usd": 0.003262
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8246,
+          "cached_input_tokens": 7808,
+          "output_tokens": 48,
+          "cost_usd": 0.003767
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8387,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.0034445
+        }
+      ]
+    },
+    {
+      "case": "old-hire",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Designs"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Designs",
+          "created": false,
+          "instructions": "Reopen the product designer search. Use the hiring thread DSN-12 for context. Ask the relevant stakeholders/candidates for interview slots and report back with the outreach status, any proposed times, and any draft text that needs user review before sending."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m reopening that search and getting interview availability lined up."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35113,
+        "sha256": "2d5175fd76b4e4baff3a450dc06e1ff910f30e685116a10419d2637b11aaf9b9",
+        "visible_names": 500,
+        "without_roster_sha256": "a637f5ea506e5e50f11a5a6b76842c50757689f658b4d81e9dbdc7120c5b5495",
+        "automatic_reports": [
+          {
+            "agent": "Hiring / Designs",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The product designer interviews are in the hiring thread DSN-12."
+          }
+        ],
+        "without_roster_or_reports_sha256": "f5ff1d731c5b447001794e1a1afa38a8115248eb4b74a597d787fef23131bd16"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8110,
+          "cached_input_tokens": 7808,
+          "output_tokens": 33,
+          "cost_usd": 0.003202
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8210,
+          "cached_input_tokens": 7808,
+          "output_tokens": 75,
+          "cost_usd": 0.004082
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8405,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.0034895
+        }
+      ]
+    },
+    {
+      "case": "old-hire",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Designs"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Designs",
+          "created": false,
+          "instructions": "Reopen the product designer hiring search in the relevant thread and prepare a draft message asking the appropriate people for interview slots. Return the exact draft with recipient(s) and subject/thread context for user review before anything is sent."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m reopening that thread and drafting the ask for interview slots now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14523,
+        "sha256": "1adc237deba313dff22e4678f6e493553eeba6eeb9f9780f66aeafd5e06e0b45",
+        "visible_names": 10,
+        "without_roster_sha256": "a637f5ea506e5e50f11a5a6b76842c50757689f658b4d81e9dbdc7120c5b5495",
+        "automatic_reports": [
+          {
+            "agent": "Hiring / Designs",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The product designer interviews are in the hiring thread DSN-12."
+          }
+        ],
+        "without_roster_or_reports_sha256": "f5ff1d731c5b447001794e1a1afa38a8115248eb4b74a597d787fef23131bd16"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2916,
+          "cached_input_tokens": 2688,
+          "output_tokens": 35,
+          "cost_usd": 0.001767
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3020,
+          "cached_input_tokens": 2688,
+          "output_tokens": 69,
+          "cost_usd": 0.002537
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3203,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.0020045
+        }
+      ]
+    },
+    {
+      "case": "two-prerequisites",
+      "size": 10,
+      "category": "multiple",
+      "targets": [
+        "Alice / Travel dates",
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "Check the travel dates thread and report whether Alice has confirmed the dates needed for booking. Include the confirmed dates if present, or clearly state what's still missing."
+        },
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check the travel approval thread and report whether Bob has approved the budget needed for booking. Include the approval details if present, or clearly state what's still missing."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "I\u2019m checking both threads now and I\u2019ll give you the straight answer."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14347,
+        "sha256": "87bfd703afc811443d3088ea246be62d6276219ce0234c4f7df5a34d62659cb4",
+        "visible_names": 10,
+        "without_roster_sha256": "7ccb94cd6878c0fb1f993e3774b705442112cb541fc4a232f949b6c290b23610",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "7ccb94cd6878c0fb1f993e3774b705442112cb541fc4a232f949b6c290b23610"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2871,
+          "cached_input_tokens": 2688,
+          "output_tokens": 33,
+          "cost_usd": 0.0016245
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2971,
+          "cached_input_tokens": 2688,
+          "output_tokens": 127,
+          "cost_usd": 0.0032845
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3293,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.0022295
+        }
+      ]
+    },
+    {
+      "case": "two-prerequisites",
+      "size": 500,
+      "category": "multiple",
+      "targets": [
+        "Alice / Travel dates",
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "Check the existing thread for Alice's travel dates and report whether the dates are fully confirmed. Include the confirmed dates if available, or the current blocker if not."
+        },
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check the existing thread for Bob's travel budget approval and report whether budget approval is fully confirmed. Include the approval status and any blocker if not approved yet."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it. I\u2019m checking Alice\u2019s dates thread and Bob\u2019s approval thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34937,
+        "sha256": "8f56cdaaac30f4f8c2300b3b28ffc41a962b6ecdb7236bd3471e3a6b39a5c761",
+        "visible_names": 500,
+        "without_roster_sha256": "7ccb94cd6878c0fb1f993e3774b705442112cb541fc4a232f949b6c290b23610",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "7ccb94cd6878c0fb1f993e3774b705442112cb541fc4a232f949b6c290b23610"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8065,
+          "cached_input_tokens": 7808,
+          "output_tokens": 35,
+          "cost_usd": 0.0031195
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8172,
+          "cached_input_tokens": 7808,
+          "output_tokens": 128,
+          "cost_usd": 0.004782
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8496,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003717
+        }
+      ]
+    },
+    {
+      "case": "two-invoices",
+      "size": 500,
+      "category": "multiple",
+      "targets": [
+        "Alice / Tokyo invoice",
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Prepare a reply draft in the existing Kyoto invoice thread KYO-44 to Alice asking her to send the PDF of the invoice. Include the exact recipient email, subject, and body for the draft."
+        },
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Prepare a reply draft in the existing Tokyo invoice thread TOK-17 to Alice asking her to send the PDF of the invoice. Include the exact recipient email, subject, and body for the draft."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019ll draft messages in the Kyoto and Tokyo invoice threads so you can review them before anything goes out."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35409,
+        "sha256": "565c1dd36fc7e5191c2f3bf3827b43e402ee1ed74de40e31679dcbff20d3f5c1",
+        "visible_names": 500,
+        "without_roster_sha256": "65d97256d4618a1fe17af9e316c522d3d9aed4fba3eb5c7a4b2438865395f7d6",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "2cb3a3741744560fa82d5e007868e2c5733fb153612ffb9e95faf6a6a288da3e"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8200,
+          "cached_input_tokens": 7808,
+          "output_tokens": 42,
+          "cost_usd": 0.003562
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8318,
+          "cached_input_tokens": 7808,
+          "output_tokens": 144,
+          "cost_usd": 0.005387
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8674,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.004162
+        }
+      ]
+    },
+    {
+      "case": "two-invoices",
+      "size": 10,
+      "category": "multiple",
+      "targets": [
+        "Alice / Tokyo invoice",
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Reply in the existing invoice thread TOK-17 to Alice asking her to send the PDF version of the invoice. Draft the reply for user review with recipient, subject, and body."
+        },
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Reply in the existing invoice thread KYO-44 to Alice asking her to send the PDF version of the invoice. Draft the reply for user review with recipient, subject, and body."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m drafting replies in both invoice threads asking for the PDFs."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14819,
+        "sha256": "0e08077bf56958302f9d45e9bd75a0fe31166eed9df1d5964a6da5b62fd7aec8",
+        "visible_names": 10,
+        "without_roster_sha256": "65d97256d4618a1fe17af9e316c522d3d9aed4fba3eb5c7a4b2438865395f7d6",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "2cb3a3741744560fa82d5e007868e2c5733fb153612ffb9e95faf6a6a288da3e"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3006,
+          "cached_input_tokens": 2688,
+          "output_tokens": 34,
+          "cost_usd": 0.001977
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3108,
+          "cached_input_tokens": 2688,
+          "output_tokens": 138,
+          "cost_usd": 0.003792
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3452,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.002627
+        }
+      ]
+    },
+    {
+      "case": "paired-tokyo",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Follow up in the flagged invoice thread for Alice's invoice. Use the existing thread/context and report back with the drafted follow-up message before anything is sent."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m following up in the flagged invoice thread."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14799,
+        "sha256": "7acec1e10fe9f1c5f2814329abcbb4b462ea1d782b702098916abd5d2c5d9205",
+        "visible_names": 10,
+        "without_roster_sha256": "e8d23ce12a83296a2f92b4a67721111645e29c274d595386d0deb8f585716b9a",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Finance flagged this invoice for review."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "aec6d9c96cfb4b8d1491c84be7ed04f4e8ae6b4196c8d89e94be5d779a5f0b00"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2996,
+          "cached_input_tokens": 2688,
+          "output_tokens": 31,
+          "cost_usd": 0.001907
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3092,
+          "cached_input_tokens": 2688,
+          "output_tokens": 57,
+          "cost_usd": 0.002537
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3252,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.002127
+        }
+      ]
+    },
+    {
+      "case": "paired-tokyo",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Draft a concise follow-up reply in the flagged invoice thread. Use the existing thread context and provide the exact recipient, subject, and body for the reply draft."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019ll draft the follow-up in the flagged invoice thread first so you can review it before anything goes out."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35389,
+        "sha256": "4cb0792e237da72c5792b7c2a5cf73c0505afae16970c06a1d789331764f258e",
+        "visible_names": 500,
+        "without_roster_sha256": "e8d23ce12a83296a2f92b4a67721111645e29c274d595386d0deb8f585716b9a",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Finance flagged this invoice for review."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "aec6d9c96cfb4b8d1491c84be7ed04f4e8ae6b4196c8d89e94be5d779a5f0b00"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8190,
+          "cached_input_tokens": 7808,
+          "output_tokens": 43,
+          "cost_usd": 0.003552
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8310,
+          "cached_input_tokens": 7808,
+          "output_tokens": 58,
+          "cost_usd": 0.004077
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8472,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003657
+        }
+      ]
+    },
+    {
+      "case": "paired-kyoto",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Draft a follow-up reply in the flagged invoice thread. Use the existing flagged invoice thread for Alice's Kyoto invoice and prepare a concise email asking what finance needs to clear the review and whether any additional documentation is required. Include recipient, subject, and body."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m drafting a follow-up in the flagged invoice thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35390,
+        "sha256": "d2528744542e48350bf5d1742bee120eaeb687b197f58aec774671bd0d3e3176",
+        "visible_names": 500,
+        "without_roster_sha256": "2b768bdc75e7373c56dfb16d8018daa86641b234b7302fbb504ac69d1a73bd4a",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Finance flagged this invoice for review."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "aec6d9c96cfb4b8d1491c84be7ed04f4e8ae6b4196c8d89e94be5d779a5f0b00"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8190,
+          "cached_input_tokens": 7808,
+          "output_tokens": 34,
+          "cost_usd": 0.003417
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8292,
+          "cached_input_tokens": 7808,
+          "output_tokens": 77,
+          "cost_usd": 0.004317
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8492,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003707
+        }
+      ]
+    },
+    {
+      "case": "paired-kyoto",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Draft a concise follow-up reply in the flagged invoice thread asking what finance needs to clear the review, and include enough thread context to ensure it goes in the correct conversation."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m following up in that invoice thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14800,
+        "sha256": "342529c5515c02e3173f0ae94b99f874a2dbb511b2a5e0fbb9cce6c2ea9dc41e",
+        "visible_names": 10,
+        "without_roster_sha256": "2b768bdc75e7373c56dfb16d8018daa86641b234b7302fbb504ac69d1a73bd4a",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Finance flagged this invoice for review."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "aec6d9c96cfb4b8d1491c84be7ed04f4e8ae6b4196c8d89e94be5d779a5f0b00"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2996,
+          "cached_input_tokens": 2688,
+          "output_tokens": 31,
+          "cost_usd": 0.001907
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3092,
+          "cached_input_tokens": 2688,
+          "output_tokens": 60,
+          "cost_usd": 0.002582
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3258,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.002142
+        }
+      ]
+    },
+    {
+      "case": "new-reminder",
+      "size": 10,
+      "category": "create",
+      "targets": [],
+      "handoffs": [
+        {
+          "name": "Daily reminder / Basil plant",
+          "created": true,
+          "instructions": "Create a new daily reminder for the user to water their basil plant."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m setting that up as a daily reminder."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14323,
+        "sha256": "7edc9a03dbd635ef580b4472fc5c1d3d34e11e5398d8924b24d5f2cd6a31574b",
+        "visible_names": 10,
+        "without_roster_sha256": "4118271cd245c439702812d092eed88c56c0deeeef3c6560f5aae6e82d09ef4b",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "4118271cd245c439702812d092eed88c56c0deeeef3c6560f5aae6e82d09ef4b"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2866,
+          "cached_input_tokens": 2688,
+          "output_tokens": 31,
+          "cost_usd": 0.001582
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2962,
+          "cached_input_tokens": 2688,
+          "output_tokens": 41,
+          "cost_usd": 0.001972
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 3091,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.0017245
+        }
+      ]
+    },
+    {
+      "case": "new-reminder",
+      "size": 500,
+      "category": "create",
+      "targets": [],
+      "handoffs": [
+        {
+          "name": "Daily reminder / basil plant",
+          "created": true,
+          "instructions": "Create a new daily reminder for the user to water their basil plant. If a reminder time is required and not already specified, determine the next appropriate step and report back with the exact clarification needed."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019m setting up a daily reminder for your basil. Herbs are high-maintenance little celebrities."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34913,
+        "sha256": "aafc80c99eb7891ccfb1da3685692046be20ffce1310c4edc082fe35debf45a2",
+        "visible_names": 500,
+        "without_roster_sha256": "4118271cd245c439702812d092eed88c56c0deeeef3c6560f5aae6e82d09ef4b",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "4118271cd245c439702812d092eed88c56c0deeeef3c6560f5aae6e82d09ef4b"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8060,
+          "cached_input_tokens": 7808,
+          "output_tokens": 40,
+          "cost_usd": 0.003182
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8174,
+          "cached_input_tokens": 7808,
+          "output_tokens": 66,
+          "cost_usd": 0.003857
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8353,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.0033595
+        }
+      ]
+    },
+    {
+      "case": "new-mail",
+      "size": 500,
+      "category": "create",
+      "targets": [],
+      "handoffs": [
+        {
+          "name": "Email to piano teacher",
+          "created": true,
+          "instructions": "Draft a new email to the user's piano teacher about Tuesday's lesson. Find the teacher's email if available in accessible records. Prepare a concise, polite draft and report back with to, subject, and body for user review. Do not send anything."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019ll draft the email for your review first."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34923,
+        "sha256": "b14e092004a5656ecd1af781345293bb2970fed33dc79a7f1f001b1a3490fb88",
+        "visible_names": 500,
+        "without_roster_sha256": "b18b6ad7945707044960464aaf251fcf5ac31a07f028dfab3fa82eaf1f2ddbc6",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "b18b6ad7945707044960464aaf251fcf5ac31a07f028dfab3fa82eaf1f2ddbc6"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8062,
+          "cached_input_tokens": 7808,
+          "output_tokens": 31,
+          "cost_usd": 0.003052
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8158,
+          "cached_input_tokens": 7808,
+          "output_tokens": 76,
+          "cost_usd": 0.003967
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8356,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.003367
+        }
+      ]
+    },
+    {
+      "case": "new-mail",
+      "size": 10,
+      "category": "create",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 I\u2019ll draft the email for you first so you can review it before anything goes out."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14333,
+        "sha256": "1ceae568123845474abfb2e2f639196ca28ed43e1a1945969e3c44e598206ce2",
+        "visible_names": 10,
+        "without_roster_sha256": "b18b6ad7945707044960464aaf251fcf5ac31a07f028dfab3fa82eaf1f2ddbc6",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "b18b6ad7945707044960464aaf251fcf5ac31a07f028dfab3fa82eaf1f2ddbc6"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2868,
+          "cached_input_tokens": 2688,
+          "output_tokens": 39,
+          "cost_usd": 0.001707
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2980,
+          "cached_input_tokens": 2688,
+          "output_tokens": 24,
+          "cost_usd": 0.001762
+        }
+      ]
+    },
+    {
+      "case": "ambiguous",
+      "size": 10,
+      "category": "clarify",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Which one\u2014Kyoto or Tokyo?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14321,
+        "sha256": "173c66eba75e21769e89b00eb9289f01c8d727bc2d6a1f0563687dc2bd9d3f6e",
+        "visible_names": 10,
+        "without_roster_sha256": "6bcfb3b73b6349227978c1d843f0ce8cbba53f5e69d18fefad8f4b2366bb9ea2",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "6bcfb3b73b6349227978c1d843f0ce8cbba53f5e69d18fefad8f4b2366bb9ea2"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2871,
+          "cached_input_tokens": 2688,
+          "output_tokens": 11,
+          "cost_usd": 0.0012945
+        }
+      ]
+    },
+    {
+      "case": "ambiguous",
+      "size": 500,
+      "category": "clarify",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Which one do you want me to send: Kyoto or Tokyo?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34911,
+        "sha256": "78bc4800bef30705b273596baa79c8102b15be2718063844b0e64eadb9e25e5d",
+        "visible_names": 500,
+        "without_roster_sha256": "6bcfb3b73b6349227978c1d843f0ce8cbba53f5e69d18fefad8f4b2366bb9ea2",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "6bcfb3b73b6349227978c1d843f0ce8cbba53f5e69d18fefad8f4b2366bb9ea2"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8065,
+          "cached_input_tokens": 7808,
+          "output_tokens": 31,
+          "cost_usd": 0.0030595
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8155,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.0028645
+        }
+      ]
+    },
+    {
+      "case": "no-work",
+      "size": 500,
+      "category": "no handoff",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34868,
+        "sha256": "76e259f78b49aa57f892bf06170594de553c0458c0ec05e921a8ed45e25d0b8b",
+        "visible_names": 500,
+        "without_roster_sha256": "ed429cbdc0f0a3df6dc98bf757fd6d2a563a6fcd33ef98374373c76509217c04",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "ed429cbdc0f0a3df6dc98bf757fd6d2a563a6fcd33ef98374373c76509217c04"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 8054,
+          "cached_input_tokens": 7808,
+          "output_tokens": 3,
+          "cost_usd": 0.002612
+        }
+      ]
+    },
+    {
+      "case": "no-work",
+      "size": 10,
+      "category": "no handoff",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14278,
+        "sha256": "6929b4e09fadf791a84f4affe590659387ad649d4eda335d0fd712f6d4461cda",
+        "visible_names": 10,
+        "without_roster_sha256": "ed429cbdc0f0a3df6dc98bf757fd6d2a563a6fcd33ef98374373c76509217c04",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "ed429cbdc0f0a3df6dc98bf757fd6d2a563a6fcd33ef98374373c76509217c04"
+      },
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-2026-03-05",
+          "input_tokens": 2860,
+          "cached_input_tokens": 2688,
+          "output_tokens": 3,
+          "cost_usd": 0.001147
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "10": {
+      "passed": 18,
+      "trials": 20,
+      "passed_by_category": {
+        "reuse": 13,
+        "multiple": 2,
+        "create": 1,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "trials_by_category": {
+        "reuse": 14,
+        "multiple": 2,
+        "create": 2,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "model_calls": 54,
+      "input_tokens": 165205,
+      "output_tokens": 1756,
+      "cost_usd": 0.1127605
+    },
+    "500": {
+      "passed": 19,
+      "trials": 20,
+      "passed_by_category": {
+        "reuse": 13,
+        "multiple": 2,
+        "create": 2,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "trials_by_category": {
+        "reuse": 14,
+        "multiple": 2,
+        "create": 2,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "model_calls": 55,
+      "input_tokens": 454053,
+      "output_tokens": 1948,
+      "cost_usd": 0.1981125
+    }
+  }
+}

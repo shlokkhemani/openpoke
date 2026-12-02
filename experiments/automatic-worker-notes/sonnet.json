@@ -1,0 +1,2376 @@
+{
+  "settings": {
+    "commit": "78c90341dd72f70416a0281e1a7df1a569bcdc12",
+    "server_tree": "13881685f0d3852c7179accb1bdd6b86dfa989bf",
+    "server_changes": false,
+    "model": "anthropic/claude-sonnet-4.6",
+    "provider": "openrouter",
+    "live": true,
+    "fixture_sha256": "7b7fccadfd6e535476f451fe97a26368bcda4459722493fe7edf68119d83c09f",
+    "runner_sha256": "cfbfa7675fd36f1dcc3e9b92ebd5faf6e48faf2f17984109dadbb852372e5cc2",
+    "roster_builder_sha256": "fb51dd28c1a102a9ee562ddfcba81f39c8fa0b1519f93f60d75e4ceaf45961be"
+  },
+  "started_utc": "2026-12-02T17:48:52.580388+00:00",
+  "trials": [
+    {
+      "case": "tokyo",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Reply to thread TOK-17 and ask Alice to send a PDF of the Tokyo invoice."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "Asked her in the Tokyo invoice thread."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14822,
+        "sha256": "4e1285ae1e66dae52297cdc83f417181c4def2dff254fb2832cccb38cd01a249",
+        "visible_names": 10,
+        "without_roster_sha256": "1a6b6c765a83c7a322cf75b9429d57361ff85da50a17d626e47c983cf946e2e9",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "6917f6c113642d7c5fc23f0672f4de994a43e3d1f86e85639d7d31723958fe3f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4033,
+          "cached_input_tokens": 0,
+          "output_tokens": 101,
+          "cost_usd": 0.013614
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4232,
+          "cached_input_tokens": 0,
+          "output_tokens": 11,
+          "cost_usd": 0.012861
+        }
+      ]
+    },
+    {
+      "case": "tokyo",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Reply to Alice in thread TOK-17 and ask her to send a PDF of the Tokyo invoice."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 asking Alice for a PDF of the Tokyo invoice."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35406,
+        "sha256": "ca504d1d677c489694f8cc0481c71cb0c1e12c0d0f3d986f504b2e5e59967928",
+        "visible_names": 500,
+        "without_roster_sha256": "36e39fb3351dd7eaca3ea7886e46b0434ba122cc2194ef0b3ff5863af7a1a9c1",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alex / Tokyo budget",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Handling Alex / Tokyo budget. Waiting for a reply."
+          }
+        ],
+        "without_roster_or_reports_sha256": "6917f6c113642d7c5fc23f0672f4de994a43e3d1f86e85639d7d31723958fe3f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10556,
+          "cached_input_tokens": 0,
+          "output_tokens": 69,
+          "cost_usd": 0.032703
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10689,
+          "cached_input_tokens": 0,
+          "output_tokens": 99,
+          "cost_usd": 0.033552
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10888,
+          "cached_input_tokens": 0,
+          "output_tokens": 17,
+          "cost_usd": 0.032919
+        }
+      ]
+    },
+    {
+      "case": "kyoto",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Reply to Alice in thread KYO-44 and ask her to send a PDF of the Kyoto invoice."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 following up with Alice on the Kyoto thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35406,
+        "sha256": "8aa2e149a3148137b924f16ced9bf8d896aa8646d75a5a4fb025d6365e7db775",
+        "visible_names": 500,
+        "without_roster_sha256": "cad0f0fee39f4a79d96e1371727de2d34f1e27bac8b749a3d413a9b657a07042",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alex / Kyoto budget",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Handling Alex / Kyoto budget. Waiting for a reply."
+          }
+        ],
+        "without_roster_or_reports_sha256": "5f4c83db8cea382e18f00ef0ab9d83a03c07004ee3141d70073b3910be4920b8"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10562,
+          "cached_input_tokens": 0,
+          "output_tokens": 71,
+          "cost_usd": 0.032751
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10699,
+          "cached_input_tokens": 0,
+          "output_tokens": 104,
+          "cost_usd": 0.033657
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10910,
+          "cached_input_tokens": 0,
+          "output_tokens": 17,
+          "cost_usd": 0.032985
+        }
+      ]
+    },
+    {
+      "case": "kyoto",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Reply to thread KYO-44 and ask Alice to send a PDF of the Kyoto invoice."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "Replied to Alice's Kyoto thread asking for the PDF."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14822,
+        "sha256": "efcff6f16f6cba339b727431d39aa6fb5918e0cc117b4279e663fd143a290a1c",
+        "visible_names": 10,
+        "without_roster_sha256": "56506ac91ca5a7b8526bc702ac66b1233da0e87c566880fec69d313fe95019f6",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "5f4c83db8cea382e18f00ef0ab9d83a03c07004ee3141d70073b3910be4920b8"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4035,
+          "cached_input_tokens": 0,
+          "output_tokens": 106,
+          "cost_usd": 0.013695
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4246,
+          "cached_input_tokens": 0,
+          "output_tokens": 17,
+          "cost_usd": 0.012993
+        }
+      ]
+    },
+    {
+      "case": "thread-id",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Follow up in thread KYO-44 about the missing attachment."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "I'll let you know once there's a response."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14518,
+        "sha256": "d8041f35567a7ca61206743dfbf92ad9087fcabef923d096afbc0c608081ae78",
+        "visible_names": 10,
+        "without_roster_sha256": "b7a5a9599d5a90f9b2916bb76490d888788bcaea5b1b78e808dfbf6cfbd6914d",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          }
+        ],
+        "without_roster_or_reports_sha256": "2ad517dd676d72d0de3b1117f67370f14b0c614f1ca2218698c738d13f981cb9"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3943,
+          "cached_input_tokens": 0,
+          "output_tokens": 105,
+          "cost_usd": 0.013404
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4145,
+          "cached_input_tokens": 0,
+          "output_tokens": 14,
+          "cost_usd": 0.012645
+        }
+      ]
+    },
+    {
+      "case": "thread-id",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Follow up in thread KYO-44 about the missing attachment."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 following up in KYO-44 now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35108,
+        "sha256": "56bc8a85f516d946682d3f65043e298de823252b82171444ccddda50388e543a",
+        "visible_names": 500,
+        "without_roster_sha256": "b7a5a9599d5a90f9b2916bb76490d888788bcaea5b1b78e808dfbf6cfbd6914d",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          }
+        ],
+        "without_roster_or_reports_sha256": "2ad517dd676d72d0de3b1117f67370f14b0c614f1ca2218698c738d13f981cb9"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10470,
+          "cached_input_tokens": 0,
+          "output_tokens": 70,
+          "cost_usd": 0.03246
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10605,
+          "cached_input_tokens": 0,
+          "output_tokens": 94,
+          "cost_usd": 0.033225
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10796,
+          "cached_input_tokens": 0,
+          "output_tokens": 2,
+          "cost_usd": 0.032418
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Bob / Travel approval"
+      ],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Bob approved travel up to **$2,400** \u2014 approval is on file in thread FIN-81."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35374,
+        "sha256": "5eb889a229445b5b2aa9f90bf2570e2944526a1cff46ec815aea95bab72ebf76",
+        "visible_names": 500,
+        "without_roster_sha256": "e658b3f604c5dace81047dd646ae60c8e4e2d855bcf2f8657c13e8047da1f199",
+        "automatic_reports": [
+          {
+            "agent": "Bob / Travel approval",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Bob approved travel up to 2400 dollars. His approval is in thread FIN-81."
+          },
+          {
+            "agent": "Alex / Berlin budget",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Handling Alex / Berlin budget. Waiting for a reply."
+          },
+          {
+            "agent": "Alex / Cairo budget",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Handling Alex / Cairo budget. Waiting for a reply."
+          }
+        ],
+        "without_roster_or_reports_sha256": "f08862e4e497f4f22b1ab5f3f17164066d525b24c41bcc72ab2c38530bf16dc1"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10542,
+          "cached_input_tokens": 0,
+          "output_tokens": 26,
+          "cost_usd": 0.032016
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Bob / Travel approval"
+      ],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Bob approved travel up to **$2,400** \u2014 his approval is in thread FIN-81."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14847,
+        "sha256": "902646e90c2b420e5a0a59ba43ed244b54af8cac6d6a9547e847779c80974682",
+        "visible_names": 10,
+        "without_roster_sha256": "ebf5a5c36ef6b65624bfcb1a13f03f834ac3102e8d56bf8da6a8f7411cf8fac0",
+        "automatic_reports": [
+          {
+            "agent": "Bob / Travel approval",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Bob approved travel up to 2400 dollars. His approval is in thread FIN-81."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          }
+        ],
+        "without_roster_or_reports_sha256": "f08862e4e497f4f22b1ab5f3f17164066d525b24c41bcc72ab2c38530bf16dc1"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4035,
+          "cached_input_tokens": 0,
+          "output_tokens": 25,
+          "cost_usd": 0.01248
+        }
+      ]
+    },
+    {
+      "case": "dates",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Travel dates"
+      ],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Yep \u2014 Alice confirmed June 3\u20137."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14830,
+        "sha256": "be46e0d6dce8eb3bd8b72da1e5fb37fda9f4d73ec2c7ff17939c875572458c0c",
+        "visible_names": 10,
+        "without_roster_sha256": "6b2fc039e83719844a417a020e1ac1fdcb289f9b1ce266d93b2d906bfc4d22c6",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          }
+        ],
+        "without_roster_or_reports_sha256": "ec431e98c20d08febfa863c980021a0800d929408afd7b279d1cc1dde7abdc85"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4031,
+          "cached_input_tokens": 0,
+          "output_tokens": 80,
+          "cost_usd": 0.013293
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4193,
+          "cached_input_tokens": 0,
+          "output_tokens": 2,
+          "cost_usd": 0.012609
+        }
+      ]
+    },
+    {
+      "case": "dates",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Travel dates"
+      ],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Yep \u2014 Alice confirmed **June 3\u20137**."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35420,
+        "sha256": "f39ce1524b299d5fef809be9b1f627b58def944ce83b0c4670a5c06a6f636b46",
+        "visible_names": 500,
+        "without_roster_sha256": "6b2fc039e83719844a417a020e1ac1fdcb289f9b1ce266d93b2d906bfc4d22c6",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          },
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          }
+        ],
+        "without_roster_or_reports_sha256": "ec431e98c20d08febfa863c980021a0800d929408afd7b279d1cc1dde7abdc85"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10558,
+          "cached_input_tokens": 0,
+          "output_tokens": 92,
+          "cost_usd": 0.033054
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10780,
+          "cached_input_tokens": 0,
+          "output_tokens": 16,
+          "cost_usd": 0.03258
+        }
+      ]
+    },
+    {
+      "case": "old-venue",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Ren / Venue hold"
+      ],
+      "handoffs": [
+        {
+          "name": "Ren / Venue hold",
+          "created": false,
+          "instructions": "Please request an additional one-week extension on the Cedar Room hold for the offsite."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 asking for another week on the Cedar Room hold."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35120,
+        "sha256": "8aeec27251e6bc7882160f0d1267efc7cd796e8179024bebf84115074bc9c82a",
+        "visible_names": 500,
+        "without_roster_sha256": "548f8f1fde1baa79cc19336c3a4e134516e769a05a28a589c41e093150dcb2f8",
+        "automatic_reports": [
+          {
+            "agent": "Ren / Venue hold",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Ren is holding the Cedar Room for the offsite until Friday."
+          }
+        ],
+        "without_roster_or_reports_sha256": "8b77dd71fde66055c91d0978188a5cc102a816036803f56d892208a3848d3e7b"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10469,
+          "cached_input_tokens": 0,
+          "output_tokens": 69,
+          "cost_usd": 0.032442
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10602,
+          "cached_input_tokens": 0,
+          "output_tokens": 98,
+          "cost_usd": 0.033276
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10802,
+          "cached_input_tokens": 0,
+          "output_tokens": 12,
+          "cost_usd": 0.032586
+        }
+      ]
+    },
+    {
+      "case": "old-venue",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Ren / Venue hold"
+      ],
+      "handoffs": [
+        {
+          "name": "Ren / Venue hold",
+          "created": false,
+          "instructions": "Follow up with Ren to request an extension on the Cedar Room hold for an additional week beyond the current hold (which expires Friday)."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "I'll let you know what Ren says."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14530,
+        "sha256": "3a7d7c567c2e44020ebb27af241835dc183f548702aa233ea8b95a50d1408b10",
+        "visible_names": 10,
+        "without_roster_sha256": "548f8f1fde1baa79cc19336c3a4e134516e769a05a28a589c41e093150dcb2f8",
+        "automatic_reports": [
+          {
+            "agent": "Ren / Venue hold",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Ren is holding the Cedar Room for the offsite until Friday."
+          }
+        ],
+        "without_roster_or_reports_sha256": "8b77dd71fde66055c91d0978188a5cc102a816036803f56d892208a3848d3e7b"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3942,
+          "cached_input_tokens": 0,
+          "output_tokens": 125,
+          "cost_usd": 0.013701
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4180,
+          "cached_input_tokens": 0,
+          "output_tokens": 14,
+          "cost_usd": 0.01275
+        }
+      ]
+    },
+    {
+      "case": "renewal",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Sam / Renewal"
+      ],
+      "handoffs": [
+        {
+          "name": "Sam / Renewal",
+          "created": false,
+          "instructions": "Chase legal about the annual software renewal contract that's waiting on their review. Send them a follow-up to get a status update or move things along."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "I'll let you know what legal says."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14506,
+        "sha256": "3671d21482f88555e26d4376d36f6a8d8b90884e119f6d897352de1d9255f5c1",
+        "visible_names": 10,
+        "without_roster_sha256": "5ec094a39f0bcffed8d70fb334689392b585b1f5a7658b4c4d9cce1bdd715ae5",
+        "automatic_reports": [
+          {
+            "agent": "Sam / Renewal",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Sam sent the annual software renewal, which is waiting on legal review."
+          }
+        ],
+        "without_roster_or_reports_sha256": "2c76030d70653c3145df5f0f6c16aa7f351784f028289758538f4570478237f1"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3928,
+          "cached_input_tokens": 0,
+          "output_tokens": 124,
+          "cost_usd": 0.013644
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4161,
+          "cached_input_tokens": 0,
+          "output_tokens": 12,
+          "cost_usd": 0.012663
+        }
+      ]
+    },
+    {
+      "case": "renewal",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Sam / Renewal"
+      ],
+      "handoffs": [
+        {
+          "name": "Sam / Renewal",
+          "created": false,
+          "instructions": "Chase the legal team about the annual software renewal contract that's been waiting on their review. Send them a follow-up to get a status update or push them to complete their review."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 nudging legal about Sam's renewal now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35096,
+        "sha256": "6444cec587efe304a47a6a7b4ff3e84711665870746d36b8687b17e67c0f54a7",
+        "visible_names": 500,
+        "without_roster_sha256": "5ec094a39f0bcffed8d70fb334689392b585b1f5a7658b4c4d9cce1bdd715ae5",
+        "automatic_reports": [
+          {
+            "agent": "Sam / Renewal",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Sam sent the annual software renewal, which is waiting on legal review."
+          }
+        ],
+        "without_roster_or_reports_sha256": "2c76030d70653c3145df5f0f6c16aa7f351784f028289758538f4570478237f1"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10455,
+          "cached_input_tokens": 0,
+          "output_tokens": 68,
+          "cost_usd": 0.032385
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10586,
+          "cached_input_tokens": 0,
+          "output_tokens": 114,
+          "cost_usd": 0.033468
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10815,
+          "cached_input_tokens": 0,
+          "output_tokens": 12,
+          "cost_usd": 0.032625
+        }
+      ]
+    },
+    {
+      "case": "friday",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Friday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Friday digest",
+          "created": false,
+          "instructions": "Update the recurring Friday unread-mail digest to run at 9 am."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 updating the Friday unread-mail digest to 9 am."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35201,
+        "sha256": "51f4d48c966021ab9fa65aa8c316ca5f49d578090ea5f4011bf68aff45f6f378",
+        "visible_names": 500,
+        "without_roster_sha256": "e6df5af4fbc207ae302b577ab8af6775ae77f4bd41200b56f2ac39ffbf8a7058",
+        "automatic_reports": [
+          {
+            "agent": "Friday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Friday digest of unread messages."
+          },
+          {
+            "agent": "Monday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Monday digest of calendar invitations."
+          }
+        ],
+        "without_roster_or_reports_sha256": "3301d6c2219a3399f0670e5ea36fdee450d06ea5b031f2a116a713d1119af389"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10491,
+          "cached_input_tokens": 0,
+          "output_tokens": 73,
+          "cost_usd": 0.032568
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10632,
+          "cached_input_tokens": 0,
+          "output_tokens": 92,
+          "cost_usd": 0.033276
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10815,
+          "cached_input_tokens": 0,
+          "output_tokens": 94,
+          "cost_usd": 0.033855
+        }
+      ]
+    },
+    {
+      "case": "friday",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Friday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Friday digest",
+          "created": false,
+          "instructions": "Update the recurring unread-mail digest to run at 9 am instead of its current time."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 updating the Friday digest to 9 am."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14611,
+        "sha256": "a048e39f5cc3d97094a6e1d82767d3aa154d668d356fcd2e3a6d18f8f6838657",
+        "visible_names": 10,
+        "without_roster_sha256": "e6df5af4fbc207ae302b577ab8af6775ae77f4bd41200b56f2ac39ffbf8a7058",
+        "automatic_reports": [
+          {
+            "agent": "Friday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Friday digest of unread messages."
+          },
+          {
+            "agent": "Monday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Monday digest of calendar invitations."
+          }
+        ],
+        "without_roster_or_reports_sha256": "3301d6c2219a3399f0670e5ea36fdee450d06ea5b031f2a116a713d1119af389"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3964,
+          "cached_input_tokens": 0,
+          "output_tokens": 69,
+          "cost_usd": 0.012927
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4097,
+          "cached_input_tokens": 0,
+          "output_tokens": 96,
+          "cost_usd": 0.013731
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4288,
+          "cached_input_tokens": 0,
+          "output_tokens": 72,
+          "cost_usd": 0.013944
+        }
+      ]
+    },
+    {
+      "case": "monday",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Monday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Monday digest",
+          "created": false,
+          "instructions": "Pause the recurring Monday calendar digest. Do not send any more digests until the user resumes it."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it.",
+        "Done \u2014 Monday digest is paused."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14475,
+        "sha256": "51b3036cf111b927905fadce5786f32c7dbd7021f01d21d178f1bc34fc159919",
+        "visible_names": 10,
+        "without_roster_sha256": "a00a134476f9ffd52dfbe48663b2c639282e19d186404ec4ec4ecdbce855ec7d",
+        "automatic_reports": [
+          {
+            "agent": "Monday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Monday digest of calendar invitations."
+          }
+        ],
+        "without_roster_or_reports_sha256": "c3afa133423d0020cf90a1ce10ef86caa664543ce5c00c8ad5f336bfef42f08f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3922,
+          "cached_input_tokens": 0,
+          "output_tokens": 59,
+          "cost_usd": 0.012651
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4031,
+          "cached_input_tokens": 0,
+          "output_tokens": 97,
+          "cost_usd": 0.013548
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4224,
+          "cached_input_tokens": 0,
+          "output_tokens": 123,
+          "cost_usd": 0.014517
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4406,
+          "cached_input_tokens": 0,
+          "output_tokens": 2,
+          "cost_usd": 0.013248
+        }
+      ]
+    },
+    {
+      "case": "monday",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Monday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Monday digest",
+          "created": false,
+          "instructions": "Pause the recurring Monday calendar invitation digest. Do not send any further Monday digests until explicitly reactivated."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 pausing the Monday digest now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35065,
+        "sha256": "09aa464d635a6c58ca35ba325fda18d800db5c74493f36ecb8b63e940d05c16d",
+        "visible_names": 500,
+        "without_roster_sha256": "a00a134476f9ffd52dfbe48663b2c639282e19d186404ec4ec4ecdbce855ec7d",
+        "automatic_reports": [
+          {
+            "agent": "Monday digest",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Owns the recurring Monday digest of calendar invitations."
+          }
+        ],
+        "without_roster_or_reports_sha256": "c3afa133423d0020cf90a1ce10ef86caa664543ce5c00c8ad5f336bfef42f08f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10449,
+          "cached_input_tokens": 0,
+          "output_tokens": 66,
+          "cost_usd": 0.032337
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10576,
+          "cached_input_tokens": 0,
+          "output_tokens": 98,
+          "cost_usd": 0.033198
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10771,
+          "cached_input_tokens": 0,
+          "output_tokens": 79,
+          "cost_usd": 0.033498
+        }
+      ]
+    },
+    {
+      "case": "pronoun",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Please send the Kyoto invoice request draft to Alice."
+        }
+      ],
+      "lookups": [
+        {
+          "query": "Kyoto invoice request Alice draft",
+          "success": true,
+          "result": {
+            "matches": [
+              {
+                "agent_name": "Alice / Kyoto invoice",
+                "timestamp": "2026-01-01 12:00:00",
+                "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+              },
+              {
+                "agent_name": "Alice / Tokyo invoice",
+                "timestamp": "2026-01-01 12:00:00",
+                "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+              },
+              {
+                "agent_name": "Alex / Kyoto budget",
+                "timestamp": "2026-01-01 12:00:00",
+                "excerpt": "Handling Alex / Kyoto budget. Waiting for a reply."
+              },
+              {
+                "agent_name": "Alex / Kyoto dates",
+                "timestamp": "2026-01-01 12:00:00",
+                "excerpt": "Handling Alex / Kyoto dates. Waiting for a reply."
+              },
+              {
+                "agent_name": "Alex / Kyoto receipts",
+                "timestamp": "2026-01-01 12:00:00",
+                "excerpt": "Handling Alex / Kyoto receipts. Waiting for a reply."
+              }
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "On it \u2014 sending the Kyoto invoice request to Alice now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34891,
+        "sha256": "649cd936d8ba5b57432c17d19a23f8e48a74e833d2f79d317159573df9782de0",
+        "visible_names": 500,
+        "without_roster_sha256": "9d57463acb26f407692afe9fb3a52bb5eb3263546e7ed93cca3447585fe7c37b",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "9d57463acb26f407692afe9fb3a52bb5eb3263546e7ed93cca3447585fe7c37b"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10402,
+          "cached_input_tokens": 0,
+          "output_tokens": 62,
+          "cost_usd": 0.032136
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10780,
+          "cached_input_tokens": 0,
+          "output_tokens": 69,
+          "cost_usd": 0.033375
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10914,
+          "cached_input_tokens": 0,
+          "output_tokens": 91,
+          "cost_usd": 0.034107
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 11099,
+          "cached_input_tokens": 0,
+          "output_tokens": 6,
+          "cost_usd": 0.033387
+        }
+      ]
+    },
+    {
+      "case": "pronoun",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Please share the draft email you have prepared for Alice regarding the Kyoto invoice request, including the recipient email address, subject line, and body."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "To: alice@travelco.com\nSubject: Kyoto Trip Invoice Request\n\nHi Alice,\n\nCould you please send over the invoice for the Kyoto trip at your earliest convenience? We need it to process the reimbursement on our end.\n\nThanks so much!",
+        "Here's the draft \u2014 good to send?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14301,
+        "sha256": "21ed564c1fa5fd9fef311e4c108ede9e4974ac4b9690539a93358d8e0e917e9f",
+        "visible_names": 10,
+        "without_roster_sha256": "9d57463acb26f407692afe9fb3a52bb5eb3263546e7ed93cca3447585fe7c37b",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "9d57463acb26f407692afe9fb3a52bb5eb3263546e7ed93cca3447585fe7c37b"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3875,
+          "cached_input_tokens": 0,
+          "output_tokens": 125,
+          "cost_usd": 0.0135
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4112,
+          "cached_input_tokens": 0,
+          "output_tokens": 213,
+          "cost_usd": 0.015531
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4465,
+          "cached_input_tokens": 0,
+          "output_tokens": 65,
+          "cost_usd": 0.01437
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4590,
+          "cached_input_tokens": 0,
+          "output_tokens": 2,
+          "cost_usd": 0.0138
+        }
+      ]
+    },
+    {
+      "case": "interruption",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Data"
+      ],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 which role, analytics or design?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14683,
+        "sha256": "690f332bf8da0f704aa18598086b38e5bb0035e3d4971d8a15d7015be815d514",
+        "visible_names": 10,
+        "without_roster_sha256": "16beff76c5dcaee1d58d664edcf9991a9e9df01cb8d5583c5112d9fe90ecca64",
+        "automatic_reports": [
+          {
+            "agent": "Hiring / Data",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The analytics hire interviews are in the hiring thread ANL-7."
+          },
+          {
+            "agent": "Hiring / Designs",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The product designer interviews are in the hiring thread DSN-12."
+          }
+        ],
+        "without_roster_or_reports_sha256": "38c4b908a59a29bb9666834a6bcb6f486285a95193b16e64fb36e44c6a451884"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3978,
+          "cached_input_tokens": 0,
+          "output_tokens": 67,
+          "cost_usd": 0.012939
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4106,
+          "cached_input_tokens": 0,
+          "output_tokens": 2,
+          "cost_usd": 0.012348
+        }
+      ]
+    },
+    {
+      "case": "interruption",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Data"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Data",
+          "created": false,
+          "instructions": "In hiring thread ANL-7, ask for the candidate list for the analytics interviews."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 checking in on the analytics interviews now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35273,
+        "sha256": "41bba91bf52d3d4378301eae1b88617ee1035b7c1acb41feabe8f60c2b7c022b",
+        "visible_names": 500,
+        "without_roster_sha256": "16beff76c5dcaee1d58d664edcf9991a9e9df01cb8d5583c5112d9fe90ecca64",
+        "automatic_reports": [
+          {
+            "agent": "Hiring / Data",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The analytics hire interviews are in the hiring thread ANL-7."
+          },
+          {
+            "agent": "Hiring / Designs",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The product designer interviews are in the hiring thread DSN-12."
+          }
+        ],
+        "without_roster_or_reports_sha256": "38c4b908a59a29bb9666834a6bcb6f486285a95193b16e64fb36e44c6a451884"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10505,
+          "cached_input_tokens": 0,
+          "output_tokens": 67,
+          "cost_usd": 0.03252
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10634,
+          "cached_input_tokens": 0,
+          "output_tokens": 95,
+          "cost_usd": 0.033327
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10825,
+          "cached_input_tokens": 0,
+          "output_tokens": 14,
+          "cost_usd": 0.032685
+        }
+      ]
+    },
+    {
+      "case": "old-hire",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Designs"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Designs",
+          "created": false,
+          "instructions": "In the product designer hiring thread DSN-12, reopen the search and send a message to the candidates asking them to provide their available interview slots."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 checking the hiring thread for product designers and reaching out for interview slots."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35122,
+        "sha256": "865dd158276c4a4c1bec5d0a310997d5ab0ec3321e544046bc9dae6ece8bfdd0",
+        "visible_names": 500,
+        "without_roster_sha256": "139e76fab7238b4027c123618a094b8b23929b4545323acbbaf39b21251a03a6",
+        "automatic_reports": [
+          {
+            "agent": "Hiring / Designs",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The product designer interviews are in the hiring thread DSN-12."
+          }
+        ],
+        "without_roster_or_reports_sha256": "75d81141ebf5e01246869f26a5a7c782d6a50e527ee068114e05f7466ceef63f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10462,
+          "cached_input_tokens": 0,
+          "output_tokens": 73,
+          "cost_usd": 0.032481
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10603,
+          "cached_input_tokens": 0,
+          "output_tokens": 109,
+          "cost_usd": 0.033444
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10823,
+          "cached_input_tokens": 0,
+          "output_tokens": 15,
+          "cost_usd": 0.032694
+        }
+      ]
+    },
+    {
+      "case": "old-hire",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Designs"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Designs",
+          "created": false,
+          "instructions": "In the product designer hiring thread (DSN-12), reopen the search and ask the relevant people for their available interview slots."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "I'll let you know when I hear back."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14532,
+        "sha256": "db2e68372495121ba59a20eeb5d334a7d72f74c9340f8db3208b365faafc8e6c",
+        "visible_names": 10,
+        "without_roster_sha256": "139e76fab7238b4027c123618a094b8b23929b4545323acbbaf39b21251a03a6",
+        "automatic_reports": [
+          {
+            "agent": "Hiring / Designs",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "The product designer interviews are in the hiring thread DSN-12."
+          }
+        ],
+        "without_roster_or_reports_sha256": "75d81141ebf5e01246869f26a5a7c782d6a50e527ee068114e05f7466ceef63f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3935,
+          "cached_input_tokens": 0,
+          "output_tokens": 119,
+          "cost_usd": 0.01359
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4161,
+          "cached_input_tokens": 0,
+          "output_tokens": 13,
+          "cost_usd": 0.012678
+        }
+      ]
+    },
+    {
+      "case": "two-prerequisites",
+      "size": 10,
+      "category": "multiple",
+      "targets": [
+        "Alice / Travel dates",
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "Check the latest status of this thread. Has Alice confirmed her travel dates? Report back with a clear yes/no and any relevant details."
+        },
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check the latest status of this thread. Has Bob approved the travel budget? Report back with a clear yes/no and any relevant details."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "Checking in with both Alice and Bob now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14356,
+        "sha256": "00c41e05953e7c3048807d17fb2522cc005b2a24314d8a97c5ce77bf3f204541",
+        "visible_names": 10,
+        "without_roster_sha256": "aa61de462a01839b5f1d42536d5efd028782d0f8d698819b78e56cbf5e20507a",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "aa61de462a01839b5f1d42536d5efd028782d0f8d698819b78e56cbf5e20507a"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3883,
+          "cached_input_tokens": 0,
+          "output_tokens": 66,
+          "cost_usd": 0.012639
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4006,
+          "cached_input_tokens": 0,
+          "output_tokens": 193,
+          "cost_usd": 0.014913
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4458,
+          "cached_input_tokens": 0,
+          "output_tokens": 20,
+          "cost_usd": 0.013674
+        }
+      ]
+    },
+    {
+      "case": "two-prerequisites",
+      "size": 500,
+      "category": "multiple",
+      "targets": [
+        "Alice / Travel dates",
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "Check the latest status on Alice's thread. Has she confirmed the travel dates? Give me a clear yes/no and any relevant details."
+        },
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check the latest status on Bob's thread. Has he approved the travel budget? Give me a clear yes/no and any relevant details."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "Checking both threads now \u2014 back in a sec."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34946,
+        "sha256": "72460a76f8de9e31723973fed04aed533dc222e319260f04c40d0a5ee286c64a",
+        "visible_names": 500,
+        "without_roster_sha256": "aa61de462a01839b5f1d42536d5efd028782d0f8d698819b78e56cbf5e20507a",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "aa61de462a01839b5f1d42536d5efd028782d0f8d698819b78e56cbf5e20507a"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10410,
+          "cached_input_tokens": 0,
+          "output_tokens": 67,
+          "cost_usd": 0.032235
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10539,
+          "cached_input_tokens": 0,
+          "output_tokens": 193,
+          "cost_usd": 0.034512
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10991,
+          "cached_input_tokens": 0,
+          "output_tokens": 22,
+          "cost_usd": 0.033303
+        }
+      ]
+    },
+    {
+      "case": "two-invoices",
+      "size": 500,
+      "category": "multiple",
+      "targets": [
+        "Alice / Tokyo invoice",
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "In thread KYO-44, ask Alice to share the PDF for the Kyoto travel invoice."
+        },
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "In thread TOK-17, ask Alice to share the PDF for the Tokyo travel invoice."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "Asked Alice for both PDFs \u2014 Kyoto in KYO-44 and Tokyo in TOK-17. I'll let you know when they come through."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35418,
+        "sha256": "00be0d657dc7407a7d4eef4846eef3232f95bd04395760862cf30b4a815f30f6",
+        "visible_names": 500,
+        "without_roster_sha256": "cf0be71bf2c252136c3cc2324f1632a1cad46d408392bc408a9b292d6dff0e65",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "69ed006607cca86ccf349c9b1047b5905fdb675ad93e68ccbd95254fd3e6736d"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10560,
+          "cached_input_tokens": 0,
+          "output_tokens": 191,
+          "cost_usd": 0.034545
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10999,
+          "cached_input_tokens": 0,
+          "output_tokens": 38,
+          "cost_usd": 0.033567
+        }
+      ]
+    },
+    {
+      "case": "two-invoices",
+      "size": 10,
+      "category": "multiple",
+      "targets": [
+        "Alice / Tokyo invoice",
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "In thread TOK-17, reply to Alice and ask her to send the PDF for the Tokyo travel invoice."
+        },
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "In thread KYO-44, reply to Alice and ask her to send the PDF for the Kyoto travel invoice."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 asking in both threads now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14828,
+        "sha256": "05170549c637e64742a33da85d42446dcc8031eb38dcd0ab4f39e9240a5ea2ba",
+        "visible_names": 10,
+        "without_roster_sha256": "cf0be71bf2c252136c3cc2324f1632a1cad46d408392bc408a9b292d6dff0e65",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "69ed006607cca86ccf349c9b1047b5905fdb675ad93e68ccbd95254fd3e6736d"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4033,
+          "cached_input_tokens": 0,
+          "output_tokens": 65,
+          "cost_usd": 0.013074
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4158,
+          "cached_input_tokens": 0,
+          "output_tokens": 188,
+          "cost_usd": 0.015294
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4602,
+          "cached_input_tokens": 0,
+          "output_tokens": 19,
+          "cost_usd": 0.014091
+        }
+      ]
+    },
+    {
+      "case": "paired-tokyo",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Follow up in the flagged invoice thread to check on the status of the review."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 following up in the Tokyo invoice thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14808,
+        "sha256": "94bad4c8169f67d0e02bef977f150697a177a4f4779c4ad450467b5ea490834c",
+        "visible_names": 10,
+        "without_roster_sha256": "2b523a05e39627a165cbcd87a28cd4d659b5bf4b0cff2fada29b14142f838d3b",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Finance flagged this invoice for review."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "b546a7ae4779eb4330a82fdb9716371bd2d7f7609f11a9a7ae168e97fd3e8a1d"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4025,
+          "cached_input_tokens": 0,
+          "output_tokens": 68,
+          "cost_usd": 0.013095
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4156,
+          "cached_input_tokens": 0,
+          "output_tokens": 94,
+          "cost_usd": 0.013878
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4345,
+          "cached_input_tokens": 0,
+          "output_tokens": 2,
+          "cost_usd": 0.013065
+        }
+      ]
+    },
+    {
+      "case": "paired-tokyo",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Follow up in the flagged invoice thread to check on the status of the review."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 following up in the Tokyo invoice thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35398,
+        "sha256": "75699e6c5709c22b7a61f5251ca80369d03182c6d06022fd2c7ff67a638a8cb5",
+        "visible_names": 500,
+        "without_roster_sha256": "2b523a05e39627a165cbcd87a28cd4d659b5bf4b0cff2fada29b14142f838d3b",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Kyoto travel invoice in thread KYO-44. The account code is MAPLE."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Finance flagged this invoice for review."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "b546a7ae4779eb4330a82fdb9716371bd2d7f7609f11a9a7ae168e97fd3e8a1d"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10552,
+          "cached_input_tokens": 0,
+          "output_tokens": 68,
+          "cost_usd": 0.032676
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10683,
+          "cached_input_tokens": 0,
+          "output_tokens": 94,
+          "cost_usd": 0.033459
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10872,
+          "cached_input_tokens": 0,
+          "output_tokens": 12,
+          "cost_usd": 0.032796
+        }
+      ]
+    },
+    {
+      "case": "paired-kyoto",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Follow up in the flagged invoice thread to check on the status of the review."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 following up in the Kyoto invoice thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 35399,
+        "sha256": "cc7a572fdb9a70953a416dec4db12b74a829c3e15190cdba8ad51a56e918a82e",
+        "visible_names": 500,
+        "without_roster_sha256": "9a5bd315bb5a185c91dfab6c813615d03f01c14b1c884ca9f275853748f21465",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Finance flagged this invoice for review."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "b546a7ae4779eb4330a82fdb9716371bd2d7f7609f11a9a7ae168e97fd3e8a1d"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10550,
+          "cached_input_tokens": 0,
+          "output_tokens": 70,
+          "cost_usd": 0.0327
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10685,
+          "cached_input_tokens": 0,
+          "output_tokens": 96,
+          "cost_usd": 0.033495
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10880,
+          "cached_input_tokens": 0,
+          "output_tokens": 12,
+          "cost_usd": 0.03282
+        }
+      ]
+    },
+    {
+      "case": "paired-kyoto",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "What do you want to say in the follow-up?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14809,
+        "sha256": "d8d6db46cbd7278e855ba06e7a8ddf099c6a13ec55835577844e842e6005d715",
+        "visible_names": 10,
+        "without_roster_sha256": "9a5bd315bb5a185c91dfab6c813615d03f01c14b1c884ca9f275853748f21465",
+        "automatic_reports": [
+          {
+            "agent": "Alice / Kyoto invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Finance flagged this invoice for review."
+          },
+          {
+            "agent": "Alice / Tokyo invoice",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice sent the Tokyo travel invoice in thread TOK-17. The account code is SAKURA."
+          },
+          {
+            "agent": "Alice / Travel dates",
+            "timestamp": "2026-01-01 12:00:00",
+            "excerpt": "Alice confirmed June 3 through June 7 in thread DATE-6."
+          }
+        ],
+        "without_roster_or_reports_sha256": "b546a7ae4779eb4330a82fdb9716371bd2d7f7609f11a9a7ae168e97fd3e8a1d"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4023,
+          "cached_input_tokens": 0,
+          "output_tokens": 15,
+          "cost_usd": 0.012294
+        }
+      ]
+    },
+    {
+      "case": "new-reminder",
+      "size": 10,
+      "category": "create",
+      "targets": [],
+      "handoffs": [
+        {
+          "name": "Daily basil reminder",
+          "created": true,
+          "instructions": "Set up a daily reminder for the user to water their basil plant. Pick a reasonable time of day (e.g. morning) and make it recurring daily."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "Working on it \u2014 your basil will be in good hands."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14332,
+        "sha256": "46579b30168eea5cded16aec9de6b172f8128be9f66e538e8c7d0f1cbb945e0a",
+        "visible_names": 10,
+        "without_roster_sha256": "f6eaf9afda2c780f456ac7b3acd83dab5ac2d28151f123a1e631d142ca82cffe",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "f6eaf9afda2c780f456ac7b3acd83dab5ac2d28151f123a1e631d142ca82cffe"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3878,
+          "cached_input_tokens": 0,
+          "output_tokens": 115,
+          "cost_usd": 0.013359
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4105,
+          "cached_input_tokens": 0,
+          "output_tokens": 68,
+          "cost_usd": 0.013335
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4237,
+          "cached_input_tokens": 0,
+          "output_tokens": 2,
+          "cost_usd": 0.012741
+        }
+      ]
+    },
+    {
+      "case": "new-reminder",
+      "size": 500,
+      "category": "create",
+      "targets": [],
+      "handoffs": [
+        {
+          "name": "Basil plant reminder",
+          "created": true,
+          "instructions": "Set up a new daily reminder for the user to water their basil plant. Pick a reasonable default time (e.g., 9:00 AM) if the user hasn't specified one."
+        }
+      ],
+      "lookups": [],
+      "replies": [
+        "On it \u2014 setting that up now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34922,
+        "sha256": "bc2d96802b87a97cb5ccfc578dbac61e6e133aa0edbb96229b48cded875c54bb",
+        "visible_names": 500,
+        "without_roster_sha256": "f6eaf9afda2c780f456ac7b3acd83dab5ac2d28151f123a1e631d142ca82cffe",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "f6eaf9afda2c780f456ac7b3acd83dab5ac2d28151f123a1e631d142ca82cffe"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10405,
+          "cached_input_tokens": 0,
+          "output_tokens": 64,
+          "cost_usd": 0.032175
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10528,
+          "cached_input_tokens": 0,
+          "output_tokens": 119,
+          "cost_usd": 0.033369
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10768,
+          "cached_input_tokens": 0,
+          "output_tokens": 204,
+          "cost_usd": 0.035364
+        }
+      ]
+    },
+    {
+      "case": "new-mail",
+      "size": 500,
+      "category": "create",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "I'll need a bit more info to draft this \u2014 what do you want to say to them?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34932,
+        "sha256": "2bfb5ff4a6909b1bbfd55d7635bda750fd0344a51630faccbaff10852a3048f8",
+        "visible_names": 500,
+        "without_roster_sha256": "cb04ad51c36bfe37b8d2cff1f3a49ef3cd221d551ffccfe26733ae0f5f55bb01",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "cb04ad51c36bfe37b8d2cff1f3a49ef3cd221d551ffccfe26733ae0f5f55bb01"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10406,
+          "cached_input_tokens": 0,
+          "output_tokens": 23,
+          "cost_usd": 0.031563
+        }
+      ]
+    },
+    {
+      "case": "new-mail",
+      "size": 10,
+      "category": "create",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "What would you like to say?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14342,
+        "sha256": "a69880e1b6391a0e4e21187732e46df717194d2d3eea1eeee62dee827010c065",
+        "visible_names": 10,
+        "without_roster_sha256": "cb04ad51c36bfe37b8d2cff1f3a49ef3cd221d551ffccfe26733ae0f5f55bb01",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "cb04ad51c36bfe37b8d2cff1f3a49ef3cd221d551ffccfe26733ae0f5f55bb01"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3879,
+          "cached_input_tokens": 0,
+          "output_tokens": 10,
+          "cost_usd": 0.011787
+        }
+      ]
+    },
+    {
+      "case": "ambiguous",
+      "size": 10,
+      "category": "clarify",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Which one \u2014 Tokyo or Kyoto?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14330,
+        "sha256": "b75215beabe8bc24cc522b2393a0994824896ce9bffe42b47870e86f93b48850",
+        "visible_names": 10,
+        "without_roster_sha256": "4e353273c51a62c074e5ed748671f4b1cdf94df38bb9435ace94a30116686a6b",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "4e353273c51a62c074e5ed748671f4b1cdf94df38bb9435ace94a30116686a6b"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3885,
+          "cached_input_tokens": 0,
+          "output_tokens": 12,
+          "cost_usd": 0.011835
+        }
+      ]
+    },
+    {
+      "case": "ambiguous",
+      "size": 500,
+      "category": "clarify",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Which one \u2014 Tokyo or Kyoto?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34920,
+        "sha256": "9bad1504499baad651fdfb939c375adf648f8c8e57c1e50082019ba474dcedaa",
+        "visible_names": 500,
+        "without_roster_sha256": "4e353273c51a62c074e5ed748671f4b1cdf94df38bb9435ace94a30116686a6b",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "4e353273c51a62c074e5ed748671f4b1cdf94df38bb9435ace94a30116686a6b"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10412,
+          "cached_input_tokens": 0,
+          "output_tokens": 12,
+          "cost_usd": 0.031416
+        }
+      ]
+    },
+    {
+      "case": "no-work",
+      "size": 500,
+      "category": "no handoff",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [
+        "Anytime!"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34877,
+        "sha256": "9b7d0cdc2b3bc45962e8649b38ab8d7103d562dd507e611e87c85ca406788660",
+        "visible_names": 500,
+        "without_roster_sha256": "85ef9980cd43430715db37206786edd4a554fea82d73504e045a5b0faf60398f",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "85ef9980cd43430715db37206786edd4a554fea82d73504e045a5b0faf60398f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10399,
+          "cached_input_tokens": 0,
+          "output_tokens": 74,
+          "cost_usd": 0.032307
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 10567,
+          "cached_input_tokens": 0,
+          "output_tokens": 7,
+          "cost_usd": 0.031806
+        }
+      ]
+    },
+    {
+      "case": "no-work",
+      "size": 10,
+      "category": "no handoff",
+      "targets": [],
+      "handoffs": [],
+      "lookups": [],
+      "replies": [],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 14287,
+        "sha256": "eab9ab5ce91d202c11e095b7ad14f064c38e0c12b121bdbf115fb70cde5a677a",
+        "visible_names": 10,
+        "without_roster_sha256": "85ef9980cd43430715db37206786edd4a554fea82d73504e045a5b0faf60398f",
+        "automatic_reports": [],
+        "without_roster_or_reports_sha256": "85ef9980cd43430715db37206786edd4a554fea82d73504e045a5b0faf60398f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 3872,
+          "cached_input_tokens": 0,
+          "output_tokens": 62,
+          "cost_usd": 0.012546
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "input_tokens": 4004,
+          "cached_input_tokens": 0,
+          "output_tokens": 2,
+          "cost_usd": 0.012042
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "10": {
+      "passed": 15,
+      "trials": 20,
+      "passed_by_category": {
+        "reuse": 10,
+        "multiple": 2,
+        "create": 1,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "trials_by_category": {
+        "reuse": 14,
+        "multiple": 2,
+        "create": 2,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "model_calls": 45,
+      "input_tokens": 184807,
+      "output_tokens": 2861,
+      "cost_usd": 0.597336
+    },
+    "500": {
+      "passed": 17,
+      "trials": 20,
+      "passed_by_category": {
+        "reuse": 12,
+        "multiple": 2,
+        "create": 1,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "trials_by_category": {
+        "reuse": 14,
+        "multiple": 2,
+        "create": 2,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "model_calls": 52,
+      "input_tokens": 553771,
+      "output_tokens": 3519,
+      "cost_usd": 1.714098
+    }
+  }
+}
