@@ -117,7 +117,9 @@ async def trial(case, size, live, provider):
             block = re.search(pattern, message["content"], re.S)
             first["bytes"] = len(request.content)
             first["sha256"] = digest(request.content)
-            first["visible_names"] = block[2].count('<agent name="') if block else 0
+            listed = ElementTree.fromstring(block[0]).findall("agent") if block else []
+            first["roster_names"] = [entry.attrib["name"] for entry in listed]
+            first["visible_names"] = len(listed)
             if block:
                 message["content"] = message["content"][:block.start(2)] + message["content"][block.end(2):]
             first["without_roster_sha256"] = digest(json.dumps(payload, sort_keys=True).encode())

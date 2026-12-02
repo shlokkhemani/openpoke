@@ -2,7 +2,7 @@
 
 import asyncio
 import re
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from typing import Dict, List
 
@@ -25,6 +25,44 @@ _QUERY_STOP_WORDS = frozenset(
 )
 
 
+_SHORTLIST_LIMIT = 5
+_CONTEXT_REFERENCES = frozenset("it this that these those them one both same yes".split())
+_HISTORY_ENTRY = re.compile(
+    r"<(user_message|poke_reply|agent_message|conversation_summary)\b[^>]*>(.*?)</\1>", re.S
+)
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[^\W_]+", text.casefold()))
+
+
+def _shortlist(names: list[str], message: str, transcript: str, matches: list[dict[str, str]]) -> list[str]:
+    # Keep the owners of the shown notes. Fill any remaining slots using the same word-overlap rule.
+    selected = [m["agent_name"] for m in matches[:3]]
+    excerpts = {m["agent_name"]: _words(m["excerpt"]) for m in matches}
+    words = _words(message)
+    current = words - _QUERY_STOP_WORDS
+    previous = set()
+    if words & _CONTEXT_REFERENCES:
+        entries = _HISTORY_ENTRY.findall(transcript)
+        if entries:
+            previous = _words(unescape(entries[-1][1])) - _QUERY_STOP_WORDS
+
+    ranked = []
+    for name in names:
+        if name in selected:
+            continue
+        title = _words(name)
+        report_hits = current & excerpts.get(name, set())
+        hits = len((title & current) | report_hits)
+        prior_hits = len(title & previous)
+        if hits or prior_hits:
+            ranked.append((-hits, -len(report_hits), -prior_hits, name))
+    ranked.sort()
+    selected.extend(row[-1] for row in ranked[:_SHORTLIST_LIMIT - len(selected)])
+    return selected
+
+
 def _load_agent_names() -> list[str]:
     roster = get_agent_roster()
     roster.load()
@@ -34,12 +72,11 @@ def _load_agent_names() -> list[str]:
 async def prepare_user_message(latest_text: str, transcript: str) -> List[Dict[str, str]]:
     names = _load_agent_names()
     terms = [w for w in re.findall(r"[^\W_]+", latest_text.casefold()) if w not in _QUERY_STOP_WORDS]
-    reports = []
+    matches = []
     if names and terms:
         store = get_execution_agent_logs()
         matches = await asyncio.to_thread(store.search_reports, names, " ".join(terms))
-        reports = matches[:3]
-    return prepare_message_with_history(latest_text, transcript, agent_names=names, reports=reports)
+    return prepare_message_with_history(latest_text, transcript, agent_names=names, reports=matches)
 
 
 # Build structured message with conversation history, active agents, and current turn
@@ -56,12 +93,13 @@ def prepare_message_with_history(
 
     sections.append(_render_conversation_history(transcript))
     names = _load_agent_names() if agent_names is None else agent_names
-    sections.append(f"<active_agents>\n{_render_active_agents(names)}\n</active_agents>")
+    shortlist = _shortlist(names, latest_text, transcript, reports or [])
+    sections.append(f"<active_agents>\n{_render_active_agents(shortlist)}\n</active_agents>")
     if reports:
         lines = [
             f'<report agent="{escape(r["agent_name"])}" timestamp="{escape(r["timestamp"])}">'
             f'{escape(r["excerpt"])}</report>'
-            for r in reports
+            for r in reports[:3]
         ]
         sections.append("<worker_reports>\n" + "\n".join(lines) + "\n</worker_reports>")
     sections.append(_render_current_turn(latest_text, message_type))
