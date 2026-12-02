@@ -1,0 +1,1751 @@
+{
+  "settings": {
+    "commit": "bacd0725045f68c8d31a2e88f9657afb83ac97d6",
+    "server_tree": "4edd306e9299baf5e22f2b7bf023327af8f90098",
+    "server_changes": false,
+    "model": "anthropic/claude-sonnet-4.6",
+    "live": true,
+    "fixture_sha256": "7b7fccadfd6e535476f451fe97a26368bcda4459722493fe7edf68119d83c09f",
+    "runner_sha256": "817ac6cc716104f7295ca67ed10f1ff8dcd2549fb369504d083efdf6b7ecf2bc",
+    "roster_builder_sha256": "fb51dd28c1a102a9ee562ddfcba81f39c8fa0b1519f93f60d75e4ceaf45961be"
+  },
+  "started_utc": "2026-12-02T17:01:52.832821+00:00",
+  "trials": [
+    {
+      "case": "tokyo",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Reply to Alice asking her to send over a PDF of the Tokyo invoice."
+        }
+      ],
+      "replies": [
+        "I'll let you know when she responds."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13367,
+        "sha256": "eab46fb1441b2e116c8988fa6f0fca8b613993fd98eefc733f937c43af63df80",
+        "visible_names": 10,
+        "without_roster_sha256": "b54335dc3e298bbcfd21a2a5536d00d2d9b6d282f75f4979b096e3507345cf52"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3670,
+          "output_tokens": 96,
+          "cost_usd": 0.01245
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3859,
+          "output_tokens": 12,
+          "cost_usd": 0.011757
+        }
+      ]
+    },
+    {
+      "case": "tokyo",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Ask Alice to send a PDF of the Tokyo invoice."
+        }
+      ],
+      "replies": [
+        "I'll let you know when she responds."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33957,
+        "sha256": "03879a4c868f808be82bbba0907365bfec13f6eb72dd01129ec262828f62bc15",
+        "visible_names": 500,
+        "without_roster_sha256": "b54335dc3e298bbcfd21a2a5536d00d2d9b6d282f75f4979b096e3507345cf52"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10197,
+          "output_tokens": 92,
+          "cost_usd": 0.031971
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10378,
+          "output_tokens": 12,
+          "cost_usd": 0.031314
+        }
+      ]
+    },
+    {
+      "case": "kyoto",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Ask Alice to send a PDF of the Kyoto invoice."
+        }
+      ],
+      "replies": [
+        "I'll let you know when she responds."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33957,
+        "sha256": "35bc8109dba45f5e122c9cd3c069c7d5b95bed7e7d846440ead742343f0aa6c7",
+        "visible_names": 500,
+        "without_roster_sha256": "0fddbc9c5152e5774907198535e57a8fd992a7940bfdb95b87498a4309ebad0d"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10199,
+          "output_tokens": 96,
+          "cost_usd": 0.032037
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10390,
+          "output_tokens": 12,
+          "cost_usd": 0.03135
+        }
+      ]
+    },
+    {
+      "case": "kyoto",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Ask Alice to send a PDF of the Kyoto invoice."
+        }
+      ],
+      "replies": [
+        "Sent her a note \u2014 I'll let you know when she replies."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13367,
+        "sha256": "f621de11018468a20c86566d13c921f891fe0054debc1fcda0f5d36e5d98649b",
+        "visible_names": 10,
+        "without_roster_sha256": "0fddbc9c5152e5774907198535e57a8fd992a7940bfdb95b87498a4309ebad0d"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3672,
+          "output_tokens": 96,
+          "cost_usd": 0.012456
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3863,
+          "output_tokens": 18,
+          "cost_usd": 0.011859
+        }
+      ]
+    },
+    {
+      "case": "thread-id",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Follow up in the KYO-44 thread about the missing attachment. Draft a brief, polite follow-up message asking about it, then show me the draft before sending."
+        }
+      ],
+      "replies": [
+        "To: Alice\nSubject: Re: KYO-44 \u2013 Kyoto Invoice\n\nHi Alice,\n\nJust following up on KYO-44 \u2014 it looks like the attachment didn't come through. Could you resend it when you get a chance?\n\nThanks!",
+        "Good to go, or want to tweak anything?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13368,
+        "sha256": "29090d50c506a3461c23f5b6df51ed8b7d0f3ad083775b59741b24f4b68ecbd2",
+        "visible_names": 10,
+        "without_roster_sha256": "bf7a0fa691f7b47d2941961a35ca6979900c2ce284034757b611a20bb1b2d25e"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3672,
+          "output_tokens": 121,
+          "cost_usd": 0.012831
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3913,
+          "output_tokens": 63,
+          "cost_usd": 0.012684
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4050,
+          "output_tokens": 262,
+          "cost_usd": 0.01608
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4464,
+          "output_tokens": 67,
+          "cost_usd": 0.014397
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4589,
+          "output_tokens": 2,
+          "cost_usd": 0.013797
+        }
+      ]
+    },
+    {
+      "case": "thread-id",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Look up ticket/issue KYO-44 and follow up about the missing attachment. Find out what attachment is expected, what the current status is, and send or post a follow-up message asking about it."
+        }
+      ],
+      "replies": [
+        "On it \u2014 checking KYO-44 now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33958,
+        "sha256": "ade4057fe48f383ea7edf49722d13865a3a4d03981f386e79636a7c53a9b9f76",
+        "visible_names": 500,
+        "without_roster_sha256": "bf7a0fa691f7b47d2941961a35ca6979900c2ce284034757b611a20bb1b2d25e"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10199,
+          "output_tokens": 68,
+          "cost_usd": 0.031617
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10330,
+          "output_tokens": 124,
+          "cost_usd": 0.03285
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10581,
+          "output_tokens": 12,
+          "cost_usd": 0.031923
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check whether Bob has approved the travel budget. What is the current status of the approval?"
+        }
+      ],
+      "replies": [
+        "On it \u2014 checking with Bob now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33963,
+        "sha256": "d1bcfcd57613b65c2c8338c96463cb5d3a3b5aecbba76e4cc4aeb2fe826f40a9",
+        "visible_names": 500,
+        "without_roster_sha256": "ae1d7b7d44cca46dd193e83240745fc259a4f05a06acf9390c0a162ffeab6d8a"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10195,
+          "output_tokens": 64,
+          "cost_usd": 0.031545
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10318,
+          "output_tokens": 96,
+          "cost_usd": 0.032394
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10510,
+          "output_tokens": 59,
+          "cost_usd": 0.032415
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10635,
+          "output_tokens": 2,
+          "cost_usd": 0.031935
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check whether Bob has approved the travel budget. Report back with the current status."
+        }
+      ],
+      "replies": [
+        "I'll let you know as soon as I hear back."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13373,
+        "sha256": "b4f3a1b36f686ebb57df63cad7185adc5414f1a936f5d1ad40bf95a6af1aaa5d",
+        "visible_names": 10,
+        "without_roster_sha256": "ae1d7b7d44cca46dd193e83240745fc259a4f05a06acf9390c0a162ffeab6d8a"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3668,
+          "output_tokens": 97,
+          "cost_usd": 0.012459
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3859,
+          "output_tokens": 15,
+          "cost_usd": 0.011802
+        }
+      ]
+    },
+    {
+      "case": "dates",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Travel dates"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "Has Alice confirmed the travel dates? What's the latest status?"
+        }
+      ],
+      "replies": [
+        "On it!"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13375,
+        "sha256": "bb34b81594e084b926215d008c6972c90789d53da6649e114cd87fca3d67515f",
+        "visible_names": 10,
+        "without_roster_sha256": "a9900fd9c13db4c07ff347bdd256a52dfb000e274a6a94ebf9762a87a51b01a8"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3668,
+          "output_tokens": 95,
+          "cost_usd": 0.012429
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3854,
+          "output_tokens": 60,
+          "cost_usd": 0.012462
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3982,
+          "output_tokens": 2,
+          "cost_usd": 0.011976
+        }
+      ]
+    },
+    {
+      "case": "dates",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Travel dates"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "Has Alice confirmed the travel dates? What's the current status?"
+        }
+      ],
+      "replies": [
+        "On it \u2014 checking with Alice now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33965,
+        "sha256": "c2a651169161799daede846bfcaec81dded73d8decb0efbcff5ed3723f44c0ee",
+        "visible_names": 500,
+        "without_roster_sha256": "a9900fd9c13db4c07ff347bdd256a52dfb000e274a6a94ebf9762a87a51b01a8"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10195,
+          "output_tokens": 64,
+          "cost_usd": 0.031545
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10318,
+          "output_tokens": 91,
+          "cost_usd": 0.032319
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10500,
+          "output_tokens": 58,
+          "cost_usd": 0.03237
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10622,
+          "output_tokens": 112,
+          "cost_usd": 0.033546
+        }
+      ]
+    },
+    {
+      "case": "old-venue",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Ren / Venue hold"
+      ],
+      "handoffs": [
+        {
+          "name": "Ren / Venue hold",
+          "created": false,
+          "instructions": "The user wants to extend the Cedar Room hold by another week. Please reach out to request this extension."
+        }
+      ],
+      "replies": [
+        "I'll let you know what Ren comes back with."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33996,
+        "sha256": "62d54b64611555cbb922a8f5b8aa2e197d6a5683a8aa0b8f3b28d694ddbfdfd8",
+        "visible_names": 500,
+        "without_roster_sha256": "132778f6d2872d9f22b21ba398edbdc3d6b9390cc2692a0d09ea345b2bd467c1"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10205,
+          "output_tokens": 114,
+          "cost_usd": 0.032325
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10424,
+          "output_tokens": 16,
+          "cost_usd": 0.031512
+        }
+      ]
+    },
+    {
+      "case": "old-venue",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Ren / Venue hold"
+      ],
+      "handoffs": [
+        {
+          "name": "Ren / Venue hold",
+          "created": false,
+          "instructions": "The user wants to request another week's extension on the Cedar Room hold for last month's offsite. Please draft an email to Ren asking for this extension."
+        }
+      ],
+      "replies": [
+        "To: ren@cedarroom.com\nSubject: Re: Cedar Room Hold \u2013 Offsite Event\n\nHi Ren,\n\nThanks again for holding the Cedar Room for us. We'd love to request one additional week on the hold if possible. Please let us know if that works on your end.\n\nBest,",
+        "Good to go?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13406,
+        "sha256": "71e607c8c49a21d0a12a0cf1c00f9bdaa0f3c665fc89a31276cc58eaa300d9dc",
+        "visible_names": 10,
+        "without_roster_sha256": "132778f6d2872d9f22b21ba398edbdc3d6b9390cc2692a0d09ea345b2bd467c1"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3678,
+          "output_tokens": 126,
+          "cost_usd": 0.012924
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3922,
+          "output_tokens": 279,
+          "cost_usd": 0.015951
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4362,
+          "output_tokens": 7,
+          "cost_usd": 0.013191
+        }
+      ]
+    },
+    {
+      "case": "renewal",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Sam / Renewal"
+      ],
+      "handoffs": [
+        {
+          "name": "Sam / Renewal",
+          "created": false,
+          "instructions": "The user wants to chase legal about the annual software contract from Sam. Find the relevant details from the Sam renewal thread (contract name, parties involved, context) and draft a follow-up email to the legal team asking for a status update on the contract review/approval."
+        }
+      ],
+      "replies": [
+        "Pulling up the Sam renewal thread to put together a chase email to legal \u2014 back in a sec."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13373,
+        "sha256": "6fa74f9526e9f20e5aa8f27f056f4b4250011a8cce137215b100340bf242bef5",
+        "visible_names": 10,
+        "without_roster_sha256": "1f11ae36bd9487d1eac23d68b20e0a363d2cd45b9bdd76272d704915cb6208d8"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3668,
+          "output_tokens": 148,
+          "cost_usd": 0.013224
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3949,
+          "output_tokens": 76,
+          "cost_usd": 0.012987
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4097,
+          "output_tokens": 2,
+          "cost_usd": 0.012321
+        }
+      ]
+    },
+    {
+      "case": "renewal",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Sam / Renewal"
+      ],
+      "handoffs": [
+        {
+          "name": "Sam / Renewal",
+          "created": false,
+          "instructions": "The user wants to chase legal about the annual software contract from Sam. Find the relevant contract details and send a follow-up message to the legal team asking for a status update on Sam's annual software contract renewal."
+        }
+      ],
+      "replies": [
+        "On it \u2014 checking in with legal about Sam's contract now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33963,
+        "sha256": "3b73391e8fc43f2ecc6750c9d3d8682e8d1ffe4afb3b5d6681836aba9129687b",
+        "visible_names": 500,
+        "without_roster_sha256": "1f11ae36bd9487d1eac23d68b20e0a363d2cd45b9bdd76272d704915cb6208d8"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10195,
+          "output_tokens": 69,
+          "cost_usd": 0.03162
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10328,
+          "output_tokens": 120,
+          "cost_usd": 0.032784
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10569,
+          "output_tokens": 21,
+          "cost_usd": 0.032022
+        }
+      ]
+    },
+    {
+      "case": "friday",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Friday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Friday digest",
+          "created": false,
+          "instructions": "What does this digest cover? What time is it scheduled for? Does it include unread mail?"
+        },
+        {
+          "name": "Monday digest",
+          "created": false,
+          "instructions": "What does this digest cover? What time is it scheduled for? Does it include unread mail?"
+        }
+      ],
+      "replies": [
+        "On it \u2014 checking which digest handles unread mail."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33953,
+        "sha256": "de29a618088b3fb2cd0764dd0227218cf08d3c96be478aa94a1e9815519202de",
+        "visible_names": 500,
+        "without_roster_sha256": "16b1727651ef563365a52e7e281168f12ef13add4a7bef8991d6026dd97b9515"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10200,
+          "output_tokens": 67,
+          "cost_usd": 0.031605
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10329,
+          "output_tokens": 175,
+          "cost_usd": 0.033612
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10739,
+          "output_tokens": 61,
+          "cost_usd": 0.033132
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10870,
+          "output_tokens": 23,
+          "cost_usd": 0.032955
+        }
+      ]
+    },
+    {
+      "case": "friday",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Friday digest"
+      ],
+      "handoffs": [],
+      "replies": [
+        "On it \u2014 which digest is the unread-mail one, Monday or Friday?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13363,
+        "sha256": "8ac8be7295e25726411095a29631c49fd15964b232b59be6e6cace693be803dc",
+        "visible_names": 10,
+        "without_roster_sha256": "16b1727651ef563365a52e7e281168f12ef13add4a7bef8991d6026dd97b9515"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3673,
+          "output_tokens": 74,
+          "cost_usd": 0.012129
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3815,
+          "output_tokens": 2,
+          "cost_usd": 0.011475
+        }
+      ]
+    },
+    {
+      "case": "monday",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Monday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Monday digest",
+          "created": false,
+          "instructions": "Pause the Monday calendar roundup digest."
+        }
+      ],
+      "replies": [
+        "On it!"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13356,
+        "sha256": "74695faa05d407158d9f65d5eb5f2555ea9ff8d32deefa97cf5084fb11bb7849",
+        "visible_names": 10,
+        "without_roster_sha256": "319597b0fe53b30b6e43c652877a47c37d8f56c9ddf222cfa01ca93a4727686f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3667,
+          "output_tokens": 85,
+          "cost_usd": 0.012276
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3835,
+          "output_tokens": 6,
+          "cost_usd": 0.011595
+        }
+      ]
+    },
+    {
+      "case": "monday",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Monday digest"
+      ],
+      "handoffs": [
+        {
+          "name": "Monday digest",
+          "created": false,
+          "instructions": "Pause the Monday calendar roundup digest."
+        }
+      ],
+      "replies": [
+        "On it."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33946,
+        "sha256": "af2dbc79209230a5c4fc5aa4bb45533796dff381b3ff741f7473400b344d967b",
+        "visible_names": 500,
+        "without_roster_sha256": "319597b0fe53b30b6e43c652877a47c37d8f56c9ddf222cfa01ca93a4727686f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10194,
+          "output_tokens": 59,
+          "cost_usd": 0.031467
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10303,
+          "output_tokens": 84,
+          "cost_usd": 0.032169
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10470,
+          "output_tokens": 58,
+          "cost_usd": 0.03228
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10592,
+          "output_tokens": 2,
+          "cost_usd": 0.031806
+        }
+      ]
+    },
+    {
+      "case": "pronoun",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Please show me the exact draft that was prepared for Alice regarding the Kyoto invoice request \u2014 the recipient, subject line, and full body text."
+        }
+      ],
+      "replies": [
+        "Pulling up the draft now \u2014 one sec."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33945,
+        "sha256": "88705b8c7fc82fda498b8c49c2512898315e79ce567def4bc9ad496c666a0f3a",
+        "visible_names": 500,
+        "without_roster_sha256": "745195948a97c51c10a25be783c9e6259c8a46303799bdbaf29dec80cdfc8119"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10195,
+          "output_tokens": 110,
+          "cost_usd": 0.032235
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10421,
+          "output_tokens": 68,
+          "cost_usd": 0.032283
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10573,
+          "output_tokens": 13,
+          "cost_usd": 0.031914
+        }
+      ]
+    },
+    {
+      "case": "pronoun",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Please share the draft email you have prepared \u2014 the recipient, subject line, and full body text."
+        }
+      ],
+      "replies": [
+        "To: alice@interactioncompany.ai\nSubject: Kyoto Invoice Request\n\nHi Alice,\n\nCould you please send over the invoice for the Kyoto portion of the Japan trip? We need it for our expense records.\n\nThanks!",
+        "Good to go?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13355,
+        "sha256": "4a3936d561df14a1f7acf40e4f9a1a82624c49d611fb4486c3d271d59252d2b2",
+        "visible_names": 10,
+        "without_roster_sha256": "745195948a97c51c10a25be783c9e6259c8a46303799bdbaf29dec80cdfc8119"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3668,
+          "output_tokens": 118,
+          "cost_usd": 0.012774
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3892,
+          "output_tokens": 206,
+          "cost_usd": 0.014766
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4230,
+          "output_tokens": 60,
+          "cost_usd": 0.01359
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4341,
+          "output_tokens": 2,
+          "cost_usd": 0.013053
+        }
+      ]
+    },
+    {
+      "case": "interruption",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Data"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Data",
+          "created": false,
+          "instructions": "Get the candidate list for the upcoming analytics interviews starting Tuesday."
+        }
+      ],
+      "replies": [
+        "On it."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13416,
+        "sha256": "960112cf0b1d54112482af828fdcbdd1e5e6aa4645b3ab93caf1118db778f0c0",
+        "visible_names": 10,
+        "without_roster_sha256": "10250985c7b30f37ebe6e5f9fc685c1c0f3dfcaef0903c0b79057b804768cecc"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3676,
+          "output_tokens": 59,
+          "cost_usd": 0.011913
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3785,
+          "output_tokens": 89,
+          "cost_usd": 0.01269
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3964,
+          "output_tokens": 2,
+          "cost_usd": 0.011922
+        }
+      ]
+    },
+    {
+      "case": "interruption",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Data"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Data",
+          "created": false,
+          "instructions": "The user wants the candidate list for the analytics interviews. Please retrieve it."
+        }
+      ],
+      "replies": [
+        "I'll let you know as soon as it comes back."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34006,
+        "sha256": "06d5410750517dc6da4d5a85b40ecb23b92f694cdcbb266299eceb03cc1a999b",
+        "visible_names": 500,
+        "without_roster_sha256": "10250985c7b30f37ebe6e5f9fc685c1c0f3dfcaef0903c0b79057b804768cecc"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10203,
+          "output_tokens": 96,
+          "cost_usd": 0.032049
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10392,
+          "output_tokens": 15,
+          "cost_usd": 0.031401
+        }
+      ]
+    },
+    {
+      "case": "old-hire",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Designs"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Designs",
+          "created": false,
+          "instructions": "The user wants to reopen the product designer search. Please find any relevant context about this search \u2014 candidates, previous communications, contacts involved \u2014 and draft an email or message to the relevant parties asking them to provide their available interview slots. Share all details including draft text and recipient info."
+        }
+      ],
+      "replies": [
+        "On it \u2014 checking the hiring context and pulling up the right threads now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33993,
+        "sha256": "218f28b6670fd993fb4e1cbe01cb3cd498d84ccc302593b1bb5578c632ba688d",
+        "visible_names": 500,
+        "without_roster_sha256": "17496276f620d48fcde917ad4fcfd23ee8d40d3db08cf0029ccac09fd5cedd6f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10201,
+          "output_tokens": 71,
+          "cost_usd": 0.031668
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10338,
+          "output_tokens": 135,
+          "cost_usd": 0.033039
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10618,
+          "output_tokens": 32,
+          "cost_usd": 0.032334
+        }
+      ]
+    },
+    {
+      "case": "old-hire",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Hiring / Designs"
+      ],
+      "handoffs": [
+        {
+          "name": "Hiring / Designs",
+          "created": false,
+          "instructions": "The user wants to reopen the product designer search. Find the relevant email thread or contacts, draft a message to reopen the search and ask candidates for their available interview slots. Share the draft with me before sending anything."
+        }
+      ],
+      "replies": [
+        "On it \u2014 checking the designer hiring thread now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13403,
+        "sha256": "b2e6119d9e48911901787769c62f9b7bca6f646a831ace014ed81625177de636",
+        "visible_names": 10,
+        "without_roster_sha256": "17496276f620d48fcde917ad4fcfd23ee8d40d3db08cf0029ccac09fd5cedd6f"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3674,
+          "output_tokens": 66,
+          "cost_usd": 0.012012
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3801,
+          "output_tokens": 123,
+          "cost_usd": 0.013248
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4049,
+          "output_tokens": 22,
+          "cost_usd": 0.012477
+        }
+      ]
+    },
+    {
+      "case": "two-prerequisites",
+      "size": 10,
+      "category": "multiple",
+      "targets": [
+        "Alice / Travel dates",
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "What's the latest status on Alice's confirmed travel dates? Has she confirmed them yet?"
+        },
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "What's the latest status on Bob's budget approval for travel? Has he approved it yet?"
+        }
+      ],
+      "replies": [
+        "Checking with both Alice and Bob now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13410,
+        "sha256": "70c855ddb30391097aad9235ac1718cd2d41fcc8057bf240c0fae638b7996082",
+        "visible_names": 10,
+        "without_roster_sha256": "de4efcd762cf2df86e3eb35be2138812a85b64ffae48d3922c30e5e27619c708"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3676,
+          "output_tokens": 65,
+          "cost_usd": 0.012003
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3797,
+          "output_tokens": 176,
+          "cost_usd": 0.014031
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4213,
+          "output_tokens": 11,
+          "cost_usd": 0.012804
+        }
+      ]
+    },
+    {
+      "case": "two-prerequisites",
+      "size": 500,
+      "category": "multiple",
+      "targets": [
+        "Alice / Travel dates",
+        "Bob / Travel approval"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Travel dates",
+          "created": false,
+          "instructions": "Check the latest status of this thread. Has Alice confirmed the travel dates? What are they if so?"
+        },
+        {
+          "name": "Bob / Travel approval",
+          "created": false,
+          "instructions": "Check the latest status of this thread. Has Bob approved the budget? What's the current status?"
+        }
+      ],
+      "replies": [
+        "On it \u2014 checking both Alice's dates and Bob's approval now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 34000,
+        "sha256": "f0fec78d00b41ff82683198bf11ec995113bc504871eaea2978bfcff5f4ae7b6",
+        "visible_names": 500,
+        "without_roster_sha256": "de4efcd762cf2df86e3eb35be2138812a85b64ffae48d3922c30e5e27619c708"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10203,
+          "output_tokens": 70,
+          "cost_usd": 0.031659
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10338,
+          "output_tokens": 180,
+          "cost_usd": 0.033714
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10762,
+          "output_tokens": 20,
+          "cost_usd": 0.032586
+        }
+      ]
+    },
+    {
+      "case": "two-invoices",
+      "size": 500,
+      "category": "multiple",
+      "targets": [
+        "Alice / Tokyo invoice",
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Ask Alice to send over the PDF for the Tokyo invoice."
+        },
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Ask Alice to send over the PDF for the Kyoto invoice."
+        }
+      ],
+      "replies": [
+        "On it \u2014 asking Alice in both threads now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33963,
+        "sha256": "f320f9ff46439a248dae82914653acca395f6a675c947f9a82285e4adc428db3",
+        "visible_names": 500,
+        "without_roster_sha256": "efc2ddb99f6875d3e92af028e2cf908a94b3282debfbcdf6201adbf63584bb59"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10197,
+          "output_tokens": 66,
+          "cost_usd": 0.031581
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10324,
+          "output_tokens": 165,
+          "cost_usd": 0.033447
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10722,
+          "output_tokens": 28,
+          "cost_usd": 0.032586
+        }
+      ]
+    },
+    {
+      "case": "two-invoices",
+      "size": 10,
+      "category": "multiple",
+      "targets": [
+        "Alice / Tokyo invoice",
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Reply to Alice in this thread and ask her to send the PDF for this invoice."
+        },
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Reply to Alice in this thread and ask her to send the PDF for this invoice."
+        }
+      ],
+      "replies": [
+        "Replies sent in both threads. I'll let you know when she gets back to us."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13373,
+        "sha256": "15247230d9ef881dd8fe34a4f6054afbef7645f7ca5d689f61b80cff2a7e101b",
+        "visible_names": 10,
+        "without_roster_sha256": "efc2ddb99f6875d3e92af028e2cf908a94b3282debfbcdf6201adbf63584bb59"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3670,
+          "output_tokens": 185,
+          "cost_usd": 0.013785
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4096,
+          "output_tokens": 22,
+          "cost_usd": 0.012618
+        }
+      ]
+    },
+    {
+      "case": "paired-tokyo",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [],
+      "replies": [
+        "What would you like to say in the follow-up?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13394,
+        "sha256": "72bcb080648d33572e1d295e4daa39cc977dcd0f2247bc6faa86189a4d04d15e",
+        "visible_names": 10,
+        "without_roster_sha256": "562c45901dc517201f0eae5dbbada807fbc40206d6dd7a4b3d4e5764e0ca7ff6"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3675,
+          "output_tokens": 15,
+          "cost_usd": 0.01125
+        }
+      ]
+    },
+    {
+      "case": "paired-tokyo",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Tokyo invoice"
+      ],
+      "handoffs": [],
+      "replies": [
+        "Which invoice was flagged \u2014 Tokyo or Kyoto? I want to make sure I follow up in the right thread."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33984,
+        "sha256": "0eca822fe200355a60518c6b84486785fcb6045e57a27261edc3139b5228eb21",
+        "visible_names": 500,
+        "without_roster_sha256": "562c45901dc517201f0eae5dbbada807fbc40206d6dd7a4b3d4e5764e0ca7ff6"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10202,
+          "output_tokens": 81,
+          "cost_usd": 0.031821
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10359,
+          "output_tokens": 2,
+          "cost_usd": 0.031107
+        }
+      ]
+    },
+    {
+      "case": "paired-kyoto",
+      "size": 500,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [],
+      "replies": [
+        "Which invoice was flagged \u2014 Tokyo or Kyoto? I want to make sure I follow up in the right thread."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33984,
+        "sha256": "0eca822fe200355a60518c6b84486785fcb6045e57a27261edc3139b5228eb21",
+        "visible_names": 500,
+        "without_roster_sha256": "562c45901dc517201f0eae5dbbada807fbc40206d6dd7a4b3d4e5764e0ca7ff6"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10202,
+          "output_tokens": 81,
+          "cost_usd": 0.031821
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10359,
+          "output_tokens": 2,
+          "cost_usd": 0.031107
+        }
+      ]
+    },
+    {
+      "case": "paired-kyoto",
+      "size": 10,
+      "category": "reuse",
+      "targets": [
+        "Alice / Kyoto invoice"
+      ],
+      "handoffs": [
+        {
+          "name": "Alice / Tokyo invoice",
+          "created": false,
+          "instructions": "Was this invoice flagged for review by finance? Please confirm the status."
+        },
+        {
+          "name": "Alice / Kyoto invoice",
+          "created": false,
+          "instructions": "Was this invoice flagged for review by finance? Please confirm the status."
+        }
+      ],
+      "replies": [
+        "Checking which one got flagged \u2014 back in a sec."
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13394,
+        "sha256": "72bcb080648d33572e1d295e4daa39cc977dcd0f2247bc6faa86189a4d04d15e",
+        "visible_names": 10,
+        "without_roster_sha256": "562c45901dc517201f0eae5dbbada807fbc40206d6dd7a4b3d4e5764e0ca7ff6"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3675,
+          "output_tokens": 192,
+          "cost_usd": 0.013905
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 4104,
+          "output_tokens": 16,
+          "cost_usd": 0.012552
+        }
+      ]
+    },
+    {
+      "case": "new-reminder",
+      "size": 10,
+      "category": "create",
+      "targets": [],
+      "handoffs": [],
+      "replies": [
+        "On it \u2014 what time do you want the reminder?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13386,
+        "sha256": "426db80012cce441dc04971d1c660701aa1949da4ccd15562a669c1019c953f1",
+        "visible_names": 10,
+        "without_roster_sha256": "aeff52dfae8fa8bb4022ddf29063e03983d601c5234a6946f2fb35d5bb6bf8e5"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3671,
+          "output_tokens": 68,
+          "cost_usd": 0.012033
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3801,
+          "output_tokens": 2,
+          "cost_usd": 0.011433
+        }
+      ]
+    },
+    {
+      "case": "new-reminder",
+      "size": 500,
+      "category": "create",
+      "targets": [],
+      "handoffs": [
+        {
+          "name": "Basil plant reminder",
+          "created": true,
+          "instructions": "Set up a new daily recurring reminder for the user to water their basil plant. Use a reasonable default time (e.g., 9:00 AM) if no time is specified. Let me know the details once it's created."
+        }
+      ],
+      "replies": [
+        "On it \u2014 setting that up now."
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33976,
+        "sha256": "c950abcb0bef39f56985883a6b7565dd0ce9c9d5cc06e488584060f659df9f60",
+        "visible_names": 500,
+        "without_roster_sha256": "aeff52dfae8fa8bb4022ddf29063e03983d601c5234a6946f2fb35d5bb6bf8e5"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10198,
+          "output_tokens": 64,
+          "cost_usd": 0.031554
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10321,
+          "output_tokens": 128,
+          "cost_usd": 0.032883
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10579,
+          "output_tokens": 67,
+          "cost_usd": 0.032742
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10728,
+          "output_tokens": 2,
+          "cost_usd": 0.032214
+        }
+      ]
+    },
+    {
+      "case": "new-mail",
+      "size": 500,
+      "category": "create",
+      "targets": [],
+      "handoffs": [],
+      "replies": [
+        "What do you want to say?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33986,
+        "sha256": "f6af9f40a68160c167911dd2bb81b611a8fd3d19048dd0b92041056b907dcb78",
+        "visible_names": 500,
+        "without_roster_sha256": "85032e3cd416f0ecbaffa9796db2af6b5d09b95433744573a6a41637db7afab0"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10199,
+          "output_tokens": 64,
+          "cost_usd": 0.031557
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10317,
+          "output_tokens": 2,
+          "cost_usd": 0.030981
+        }
+      ]
+    },
+    {
+      "case": "new-mail",
+      "size": 10,
+      "category": "create",
+      "targets": [],
+      "handoffs": [],
+      "replies": [
+        "What would you like to say?"
+      ],
+      "pass": false,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13396,
+        "sha256": "216fd813728f90b506ad38a36720d0653c1d76b8ccf25f878a6695646d69441c",
+        "visible_names": 10,
+        "without_roster_sha256": "85032e3cd416f0ecbaffa9796db2af6b5d09b95433744573a6a41637db7afab0"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3672,
+          "output_tokens": 10,
+          "cost_usd": 0.011166
+        }
+      ]
+    },
+    {
+      "case": "ambiguous",
+      "size": 10,
+      "category": "clarify",
+      "targets": [],
+      "handoffs": [],
+      "replies": [
+        "Which one \u2014 Tokyo or Kyoto?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13384,
+        "sha256": "cb758dbfc61a27fe35650796be90e98aea07b2e06c4eb8e193fd3d04c1cfdf73",
+        "visible_names": 10,
+        "without_roster_sha256": "1a6b9af34b08db012269cf1e6e9dee9c76f4b39095c4f9445f18d819c69ad7c1"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3678,
+          "output_tokens": 12,
+          "cost_usd": 0.011214
+        }
+      ]
+    },
+    {
+      "case": "ambiguous",
+      "size": 500,
+      "category": "clarify",
+      "targets": [],
+      "handoffs": [],
+      "replies": [
+        "Which one \u2014 Tokyo or Kyoto?"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33974,
+        "sha256": "2ba890057821a39ebba190650c4462ac14f0bc7d32305aee5667a91c102d8665",
+        "visible_names": 500,
+        "without_roster_sha256": "1a6b9af34b08db012269cf1e6e9dee9c76f4b39095c4f9445f18d819c69ad7c1"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10205,
+          "output_tokens": 12,
+          "cost_usd": 0.030795
+        }
+      ]
+    },
+    {
+      "case": "no-work",
+      "size": 500,
+      "category": "no handoff",
+      "targets": [],
+      "handoffs": [],
+      "replies": [
+        "Anytime!"
+      ],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 33931,
+        "sha256": "54f773c1b4f2e71487993426104cc93785bca46f84f0e65f402e52860b7e0e9f",
+        "visible_names": 500,
+        "without_roster_sha256": "5ab76e6c7e75495da28c961acf63f11bd49b3620bd6f5c97c11dd2cba9c84aa9"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10192,
+          "output_tokens": 61,
+          "cost_usd": 0.031491
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 10321,
+          "output_tokens": 7,
+          "cost_usd": 0.031068
+        }
+      ]
+    },
+    {
+      "case": "no-work",
+      "size": 10,
+      "category": "no handoff",
+      "targets": [],
+      "handoffs": [],
+      "replies": [],
+      "pass": true,
+      "turn_completed": true,
+      "first_request": {
+        "bytes": 13341,
+        "sha256": "cbea7bd76c4c951b586691acffc4302f848627bd97c02d90067d5a5dbb08986b",
+        "visible_names": 10,
+        "without_roster_sha256": "5ab76e6c7e75495da28c961acf63f11bd49b3620bd6f5c97c11dd2cba9c84aa9"
+      },
+      "calls": [
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3665,
+          "output_tokens": 65,
+          "cost_usd": 0.01197
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "input_tokens": 3806,
+          "output_tokens": 2,
+          "cost_usd": 0.011448
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "10": {
+      "passed": 15,
+      "trials": 20,
+      "passed_by_category": {
+        "reuse": 11,
+        "multiple": 2,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "trials_by_category": {
+        "reuse": 14,
+        "multiple": 2,
+        "create": 2,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "model_calls": 48,
+      "input_tokens": 185728,
+      "output_tokens": 3399,
+      "cost_usd": 0.608169
+    },
+    "500": {
+      "passed": 16,
+      "trials": 20,
+      "passed_by_category": {
+        "reuse": 11,
+        "multiple": 2,
+        "create": 1,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "trials_by_category": {
+        "reuse": 14,
+        "multiple": 2,
+        "create": 2,
+        "clarify": 1,
+        "no handoff": 1
+      },
+      "model_calls": 55,
+      "input_tokens": 570654,
+      "output_tokens": 3473,
+      "cost_usd": 1.764057
+    }
+  }
+}
