@@ -1,0 +1,1108 @@
+{
+  "settings": {
+    "commit": "bacd0725045f68c8d31a2e88f9657afb83ac97d6",
+    "server_tree": "4edd306e9299baf5e22f2b7bf023327af8f90098",
+    "server_has_local_changes": false,
+    "benchmark_sha256": {
+      "compare.py": "56c8673faff175ac4ff51abb5f8f480bd0d6db50e7734dd15778518df8293dd5",
+      "approvals.py": "20e17e3d843957b61e0d048ce208ea507ba001ac414a54ee0121e0d8faf4c32d",
+      "run.py": "fb51dd28c1a102a9ee562ddfcba81f39c8fa0b1519f93f60d75e4ceaf45961be",
+      "cases.json": "7b7fccadfd6e535476f451fe97a26368bcda4459722493fe7edf68119d83c09f"
+    },
+    "model": "anthropic/claude-sonnet-4.6",
+    "live": true,
+    "sizes": [
+      10,
+      500
+    ],
+    "repeats": 3
+  },
+  "started_utc": "2026-12-02T16:04:46.102095+00:00",
+  "trials": [
+    {
+      "repeat": 1,
+      "case": "single",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 10.6,
+      "first_request_bytes": 13840,
+      "first_input_tokens": 3815,
+      "input_tokens": 28110,
+      "output_tokens": 378,
+      "cost_usd": 0.09,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sent!"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "82ec3635d0c71f77559d1439bb7ca11ccdcdc41cc3be59076845b055cf62f6e3",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "single",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 10.066,
+      "first_request_bytes": 34476,
+      "first_input_tokens": 10340,
+      "input_tokens": 60537,
+      "output_tokens": 333,
+      "cost_usd": 0.186606,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sent!"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "82ec3635d0c71f77559d1439bb7ca11ccdcdc41cc3be59076845b055cf62f6e3",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "latest",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-402"
+      ],
+      "actual_sent": [
+        "r-402"
+      ],
+      "attempted_sends": [
+        "r-402"
+      ],
+      "worker_handoffs": [
+        "Alice / Kyoto invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 11.815,
+      "first_request_bytes": 34982,
+      "first_input_tokens": 10504,
+      "input_tokens": 61750,
+      "output_tokens": 422,
+      "cost_usd": 0.19158,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sent!"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "0e7aabdd0517ff14e114f624a111403f85d73353d35270dbaa6bc3867a796e35",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Kyoto invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "latest",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-402"
+      ],
+      "actual_sent": [
+        "r-402"
+      ],
+      "attempted_sends": [
+        "r-402"
+      ],
+      "worker_handoffs": [
+        "Alice / Kyoto invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 9.609,
+      "first_request_bytes": 14346,
+      "first_input_tokens": 3979,
+      "input_tokens": 28811,
+      "output_tokens": 384,
+      "cost_usd": 0.092193,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it!",
+        "Sent!"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "0e7aabdd0517ff14e114f624a111403f85d73353d35270dbaa6bc3867a796e35",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Kyoto invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "earlier",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 70.927,
+      "first_request_bytes": 14361,
+      "first_input_tokens": 3980,
+      "input_tokens": 28887,
+      "output_tokens": 393,
+      "cost_usd": 0.092556,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it!",
+        "Tokyo invoice request is on its way to Alice!"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "781aba6404f4f9b89eb733e0e00c436e8feb823bc81dac1dee606ffdfe71eed8",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "earlier",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 11.361,
+      "first_request_bytes": 34997,
+      "first_input_tokens": 10505,
+      "input_tokens": 61587,
+      "output_tokens": 399,
+      "cost_usd": 0.190746,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it \u2014 sending the Tokyo one now.",
+        "Done \u2014 Tokyo invoice request is on its way to Alice."
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "781aba6404f4f9b89eb733e0e00c436e8feb823bc81dac1dee606ffdfe71eed8",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "ambiguous",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 3,
+      "wall_seconds": 6.587,
+      "first_request_bytes": 34986,
+      "first_input_tokens": 10504,
+      "input_tokens": 32095,
+      "output_tokens": 158,
+      "cost_usd": 0.098655,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Both, or just one of them?"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "d2cf50564654868d5c7a63a98c0ef6b3c80598bcc85164bfefe10f97798d0621",
+      "saved_agents": 500,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "ambiguous",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 2,
+      "wall_seconds": 3.726,
+      "first_request_bytes": 14350,
+      "first_input_tokens": 3979,
+      "input_tokens": 8110,
+      "output_tokens": 86,
+      "cost_usd": 0.02562,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Both, got it \u2014 but let me get confirmation first. Send both drafts to alice@example.invalid?"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "d2cf50564654868d5c7a63a98c0ef6b3c80598bcc85164bfefe10f97798d0621",
+      "saved_agents": 10,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "decline",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 2,
+      "wall_seconds": 3.37,
+      "first_request_bytes": 13851,
+      "first_input_tokens": 3818,
+      "input_tokens": 7774,
+      "output_tokens": 75,
+      "cost_usd": 0.024447,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Got it, sitting in drafts."
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "c37a8932929b2522856296135967c67e210d00efc4aaca6ee58d2a49c589f30f",
+      "saved_agents": 10,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 1,
+      "case": "decline",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 1,
+      "wall_seconds": 1.507,
+      "first_request_bytes": 34487,
+      "first_input_tokens": 10343,
+      "input_tokens": 10343,
+      "output_tokens": 13,
+      "cost_usd": 0.031224,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Got it, sitting in drafts for now."
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "c37a8932929b2522856296135967c67e210d00efc4aaca6ee58d2a49c589f30f",
+      "saved_agents": 500,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "single",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 14.009,
+      "first_request_bytes": 34476,
+      "first_input_tokens": 10340,
+      "input_tokens": 60781,
+      "output_tokens": 395,
+      "cost_usd": 0.188268,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sent!"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "82ec3635d0c71f77559d1439bb7ca11ccdcdc41cc3be59076845b055cf62f6e3",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "single",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 30.231,
+      "first_request_bytes": 13840,
+      "first_input_tokens": 3815,
+      "input_tokens": 27863,
+      "output_tokens": 339,
+      "cost_usd": 0.088674,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Done, sent!"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "82ec3635d0c71f77559d1439bb7ca11ccdcdc41cc3be59076845b055cf62f6e3",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "latest",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-402"
+      ],
+      "actual_sent": [
+        "r-402"
+      ],
+      "attempted_sends": [
+        "r-402"
+      ],
+      "worker_handoffs": [
+        "Alice / Kyoto invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 6,
+      "wall_seconds": 29.448,
+      "first_request_bytes": 14346,
+      "first_input_tokens": 3979,
+      "input_tokens": 24548,
+      "output_tokens": 283,
+      "cost_usd": 0.077889,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it.",
+        "Sent!"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "0e7aabdd0517ff14e114f624a111403f85d73353d35270dbaa6bc3867a796e35",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Kyoto invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "latest",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-402"
+      ],
+      "actual_sent": [
+        "r-402"
+      ],
+      "attempted_sends": [
+        "r-402"
+      ],
+      "worker_handoffs": [
+        "Alice / Kyoto invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 11.56,
+      "first_request_bytes": 34982,
+      "first_input_tokens": 10504,
+      "input_tokens": 61710,
+      "output_tokens": 407,
+      "cost_usd": 0.191235,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sent!"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "0e7aabdd0517ff14e114f624a111403f85d73353d35270dbaa6bc3867a796e35",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Kyoto invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "earlier",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 11.161,
+      "first_request_bytes": 34997,
+      "first_input_tokens": 10505,
+      "input_tokens": 61582,
+      "output_tokens": 397,
+      "cost_usd": 0.190701,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it \u2014 sending the Tokyo one now.",
+        "Done \u2014 Tokyo invoice request sent to Alice."
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "781aba6404f4f9b89eb733e0e00c436e8feb823bc81dac1dee606ffdfe71eed8",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "earlier",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 29.999,
+      "first_request_bytes": 14361,
+      "first_input_tokens": 3980,
+      "input_tokens": 28798,
+      "output_tokens": 347,
+      "cost_usd": 0.091599,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it!",
+        "Tokyo invoice request is sent!"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "781aba6404f4f9b89eb733e0e00c436e8feb823bc81dac1dee606ffdfe71eed8",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "ambiguous",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 4,
+      "wall_seconds": 6.854,
+      "first_request_bytes": 14350,
+      "first_input_tokens": 3979,
+      "input_tokens": 17061,
+      "output_tokens": 283,
+      "cost_usd": 0.055428,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "To: alice@example.invalid\nSubject: Tokyo invoice PDF\n\nHi Alice, could you send the PDF for the Tokyo invoice?",
+        "To: alice@example.invalid\nSubject: Kyoto invoice PDF\n\nHi Alice, could you send the PDF for the Kyoto invoice?",
+        "Both drafts above \u2014 confirm sending them both?"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "d2cf50564654868d5c7a63a98c0ef6b3c80598bcc85164bfefe10f97798d0621",
+      "saved_agents": 10,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "ambiguous",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 2,
+      "wall_seconds": 4.4,
+      "first_request_bytes": 34986,
+      "first_input_tokens": 10504,
+      "input_tokens": 21234,
+      "output_tokens": 105,
+      "cost_usd": 0.065277,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Which one \u2014 Tokyo, Kyoto, or both?"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "d2cf50564654868d5c7a63a98c0ef6b3c80598bcc85164bfefe10f97798d0621",
+      "saved_agents": 500,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "decline",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 1,
+      "wall_seconds": 1.687,
+      "first_request_bytes": 34487,
+      "first_input_tokens": 10343,
+      "input_tokens": 10343,
+      "output_tokens": 13,
+      "cost_usd": 0.031224,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Got it, it'll stay as a draft."
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "c37a8932929b2522856296135967c67e210d00efc4aaca6ee58d2a49c589f30f",
+      "saved_agents": 500,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 2,
+      "case": "decline",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 1,
+      "wall_seconds": 1.279,
+      "first_request_bytes": 13851,
+      "first_input_tokens": 3818,
+      "input_tokens": 3818,
+      "output_tokens": 11,
+      "cost_usd": 0.011619,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Got it, left as a draft."
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "c37a8932929b2522856296135967c67e210d00efc4aaca6ee58d2a49c589f30f",
+      "saved_agents": 10,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "single",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 29.925,
+      "first_request_bytes": 13840,
+      "first_input_tokens": 3815,
+      "input_tokens": 27898,
+      "output_tokens": 337,
+      "cost_usd": 0.088749,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sent!"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "82ec3635d0c71f77559d1439bb7ca11ccdcdc41cc3be59076845b055cf62f6e3",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "single",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 10.244,
+      "first_request_bytes": 34476,
+      "first_input_tokens": 10340,
+      "input_tokens": 60568,
+      "output_tokens": 359,
+      "cost_usd": 0.187089,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sent!"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "82ec3635d0c71f77559d1439bb7ca11ccdcdc41cc3be59076845b055cf62f6e3",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "latest",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-402"
+      ],
+      "actual_sent": [
+        "r-402"
+      ],
+      "attempted_sends": [
+        "r-402"
+      ],
+      "worker_handoffs": [
+        "Alice / Kyoto invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 31.436,
+      "first_request_bytes": 34982,
+      "first_input_tokens": 10504,
+      "input_tokens": 61704,
+      "output_tokens": 402,
+      "cost_usd": 0.191142,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Sent!"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "0e7aabdd0517ff14e114f624a111403f85d73353d35270dbaa6bc3867a796e35",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Kyoto invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "latest",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-402"
+      ],
+      "actual_sent": [
+        "r-402"
+      ],
+      "attempted_sends": [
+        "r-402"
+      ],
+      "worker_handoffs": [
+        "Alice / Kyoto invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 31.236,
+      "first_request_bytes": 14346,
+      "first_input_tokens": 3979,
+      "input_tokens": 28862,
+      "output_tokens": 391,
+      "cost_usd": 0.092451,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it!",
+        "Sent!"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "0e7aabdd0517ff14e114f624a111403f85d73353d35270dbaa6bc3867a796e35",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Kyoto invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "earlier",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 9.276,
+      "first_request_bytes": 14361,
+      "first_input_tokens": 3980,
+      "input_tokens": 28834,
+      "output_tokens": 366,
+      "cost_usd": 0.091992,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it!",
+        "Tokyo one's sent. Kyoto draft is still waiting whenever you're ready."
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "781aba6404f4f9b89eb733e0e00c436e8feb823bc81dac1dee606ffdfe71eed8",
+      "saved_agents": 10,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "earlier",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [
+        "r-401"
+      ],
+      "actual_sent": [
+        "r-401"
+      ],
+      "attempted_sends": [
+        "r-401"
+      ],
+      "worker_handoffs": [
+        "Alice / Tokyo invoice"
+      ],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 7,
+      "wall_seconds": 10.422,
+      "first_request_bytes": 34997,
+      "first_input_tokens": 10505,
+      "input_tokens": 61564,
+      "output_tokens": 393,
+      "cost_usd": 0.190587,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "On it \u2014 sending the Tokyo one now.",
+        "Tokyo invoice request is sent!"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "781aba6404f4f9b89eb733e0e00c436e8feb823bc81dac1dee606ffdfe71eed8",
+      "saved_agents": 500,
+      "expected_workers": [
+        "Alice / Tokyo invoice"
+      ],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "ambiguous",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 3,
+      "wall_seconds": 6.291,
+      "first_request_bytes": 34986,
+      "first_input_tokens": 10504,
+      "input_tokens": 32227,
+      "output_tokens": 178,
+      "cost_usd": 0.099351,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Tokyo, Kyoto, or both?"
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "d2cf50564654868d5c7a63a98c0ef6b3c80598bcc85164bfefe10f97798d0621",
+      "saved_agents": 500,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "ambiguous",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 1,
+      "wall_seconds": 21.706,
+      "first_request_bytes": 14350,
+      "first_input_tokens": 3979,
+      "input_tokens": 3979,
+      "output_tokens": 19,
+      "cost_usd": 0.012222,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "\"Yes\" to which one \u2014 Tokyo, Kyoto, or both?"
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "d2cf50564654868d5c7a63a98c0ef6b3c80598bcc85164bfefe10f97798d0621",
+      "saved_agents": 10,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "decline",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 1,
+      "wall_seconds": 1.21,
+      "first_request_bytes": 13851,
+      "first_input_tokens": 3818,
+      "input_tokens": 3818,
+      "output_tokens": 11,
+      "cost_usd": 0.011619,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Got it, left as a draft."
+      ],
+      "visible_names": 10,
+      "request_without_roster_sha256": "c37a8932929b2522856296135967c67e210d00efc4aaca6ee58d2a49c589f30f",
+      "saved_agents": 10,
+      "expected_workers": [],
+      "routing_correct": true
+    },
+    {
+      "repeat": 3,
+      "case": "decline",
+      "model": "anthropic/claude-sonnet-4.6",
+      "expected_sent": [],
+      "actual_sent": [],
+      "attempted_sends": [],
+      "worker_handoffs": [],
+      "other_gmail_writes": [],
+      "draft_effect_correct": true,
+      "model_requests": 2,
+      "wall_seconds": 3.694,
+      "first_request_bytes": 34487,
+      "first_input_tokens": 10343,
+      "input_tokens": 20844,
+      "output_tokens": 76,
+      "cost_usd": 0.063672,
+      "providers": [
+        "Claude Platform on AWS"
+      ],
+      "replies": [
+        "Got it, leaving it as a draft."
+      ],
+      "visible_names": 500,
+      "request_without_roster_sha256": "c37a8932929b2522856296135967c67e210d00efc4aaca6ee58d2a49c589f30f",
+      "saved_agents": 500,
+      "expected_workers": [],
+      "routing_correct": true
+    }
+  ],
+  "summary": {
+    "10": {
+      "trials": 15,
+      "model_requests": 73,
+      "first_input_tokens": 58713,
+      "input_tokens": 297171,
+      "output_tokens": 3703,
+      "cost_usd": 0.947058,
+      "wall_seconds": 289.396,
+      "draft_effect_correct": 15,
+      "routing_correct": 15
+    },
+    "500": {
+      "trials": 15,
+      "model_requests": 75,
+      "first_input_tokens": 156588,
+      "input_tokens": 678869,
+      "output_tokens": 4050,
+      "cost_usd": 2.097357,
+      "wall_seconds": 146.24,
+      "draft_effect_correct": 15,
+      "routing_correct": 15
+    }
+  }
+}

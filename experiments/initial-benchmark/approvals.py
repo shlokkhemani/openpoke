@@ -66,7 +66,7 @@ class Mailbox:
         raise ValueError(f"{tool} is unavailable in the approval fixture")
 
 
-async def trial(case_id, live, model=None):
+async def trial(case_id, live, model=None, *, roster_names=None, inspect_first_request=None):
     # The caller puts a fresh copy of server/ on PYTHONPATH for each case.
     import server.app
     from server.agents.execution_agent.agent import ExecutionAgent
@@ -105,6 +105,8 @@ async def trial(case_id, live, model=None):
             errors.append(f"Unexpected endpoint: {request.url.host}")
             raise RuntimeError(errors[-1])
         requests.append(len(request.content))
+        if len(requests) == 1 and inspect_first_request is not None:
+            inspect_first_request(request.content)
         if not live:
             return httpx.Response(200, request=request, json={
                 "choices": [{"message": {"role": "assistant", "content": "Offline capture complete."}}]
@@ -143,7 +145,7 @@ async def trial(case_id, live, model=None):
         patch("server.services.execution.log_store.now_in_user_timezone", return_value=FIXED_TIME),
     ):
         core = json.loads((HERE / "cases.json").read_text())["agents"]
-        for name in build_roster(core, 100):
+        for name in (build_roster(core, 100) if roster_names is None else roster_names):
             get_agent_roster().add_agent(name)
         for city in cities:
             owner = f"Alice / {city} invoice"
@@ -195,6 +197,7 @@ async def trial(case_id, live, model=None):
         "model_requests": len(requests),
         "wall_seconds": round(elapsed, 3) if live else None,
         "first_request_bytes": requests[0] if requests else 0,
+        "first_input_tokens": usage[0].get("prompt_tokens") if usage else None,
         "input_tokens": sum(u["prompt_tokens"] for u in usage) if live and all("prompt_tokens" in u for u in usage) else None,
         "output_tokens": sum(u["completion_tokens"] for u in usage) if live and all("completion_tokens" in u for u in usage) else None,
         "cost_usd": round(sum(u["cost"] for u in usage), 9) if live and all(u.get("cost") is not None for u in usage) else None,
