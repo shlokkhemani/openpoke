@@ -1,4 +1,5 @@
 """Offline checks for worker history retrieval and the public tool handler."""
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -30,6 +31,24 @@ class WorkerHistoryTest(unittest.TestCase):
             self.assertTrue(result.success)
             self.assertEqual(result.payload["matches"][0]["agent_name"], owner)
             self.assertIn("flagged", result.payload["matches"][0]["excerpt"])
+
+    def test_same_query_finds_either_owner_among_500_workers(self):
+        initial = Path(__file__).resolve().parents[1] / "initial-benchmark"
+        sys.path.insert(0, str(initial))
+        from run import build_roster
+        fixture = json.loads((initial / "cases.json").read_text())
+        names = build_roster(fixture["agents"], 500)
+        for case in fixture["cases"]:
+            if case.get("pair") != "finance-flag":
+                continue
+            self.store.clear_all()
+            for name in names:
+                self.store.record_agent_response(name, fixture["agents"].get(name, f"Handling {name}. Waiting for a reply."))
+                if name in case["logs"]:
+                    self.store.record_agent_response(name, case["logs"][name])
+            hits = self.store.search_reports(names, case["prior"])
+            self.assertEqual(hits[0]["agent_name"], case["targets"][0])
+            self.assertIn("flagged", hits[0]["excerpt"])
 
     def test_only_attributable_worker_reports_are_searchable(self):
         self.store.record_request("A", "Check the Cedar Room")
