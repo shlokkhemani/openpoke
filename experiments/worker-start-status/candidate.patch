@@ -1,0 +1,307 @@
+diff --git a/server/agents/execution_agent/runtime.py b/server/agents/execution_agent/runtime.py
+index 8a2dfd2..0d05f7f 100644
+--- a/server/agents/execution_agent/runtime.py
++++ b/server/agents/execution_agent/runtime.py
+@@ -5,6 +5,7 @@ import json
+ from typing import Dict, Any, List, Optional, Tuple
+ from dataclasses import dataclass
+ 
++from ..turn_progress import current_attempt
+ from .agent import ExecutionAgent
+ from .tools import get_tool_schemas, get_tool_registry
+ from ...config import get_settings
+@@ -51,6 +52,9 @@ class ExecutionAgentRuntime:
+             tools_executed: List[str] = []
+             final_response: Optional[str] = None
+ 
++            attempt = current_attempt.get()
++            if attempt is not None:
++                attempt.start()
+             for iteration in range(self.MAX_TOOL_ITERATIONS):
+                 logger.info(
+                     f"[{self.agent.name}] Requesting plan (iteration {iteration + 1})"
+diff --git a/server/agents/interaction_agent/agent.py b/server/agents/interaction_agent/agent.py
+index efedcd3..b61863c 100644
+--- a/server/agents/interaction_agent/agent.py
++++ b/server/agents/interaction_agent/agent.py
+@@ -6,6 +6,7 @@ from html import escape, unescape
+ from pathlib import Path
+ from typing import Dict, List
+ 
++from ..turn_progress import current_turn
+ from ...services.execution import get_agent_roster, get_execution_agent_logs
+ 
+ _prompt_path = Path(__file__).parent / "system_prompt.md"
+@@ -76,6 +77,9 @@ async def prepare_user_message(latest_text: str, transcript: str) -> List[Dict[s
+     if names and terms:
+         store = get_execution_agent_logs()
+         matches = await asyncio.to_thread(store.search_reports, names, " ".join(terms))
++    turn = current_turn.get()
++    if turn:
++        turn.records.extend(match["excerpt"] for match in matches[:3])
+     return prepare_message_with_history(latest_text, transcript, agent_names=names, reports=matches)
+ 
+ 
+diff --git a/server/agents/interaction_agent/runtime.py b/server/agents/interaction_agent/runtime.py
+index cb6bdd1..35313fa 100644
+--- a/server/agents/interaction_agent/runtime.py
++++ b/server/agents/interaction_agent/runtime.py
+@@ -5,6 +5,7 @@ import json
+ from dataclasses import dataclass, field
+ from typing import Any, Dict, List, Optional, Set
+ 
++from ..turn_progress import NO_ACTION, TurnProgress, current_turn
+ from .agent import build_system_prompt, prepare_message_with_history, prepare_user_message
+ from .tools import ToolResult, get_tool_schemas, handle_tool_call
+ from ...config import get_settings
+@@ -66,7 +67,11 @@ class InteractionAgentRuntime:
+     async def execute(self, user_message: str) -> InteractionResult:
+         """Handle a user-authored message."""
+ 
++        turn = TurnProgress()
++        token = current_turn.set(turn)
+         try:
++            turn.records.extend(payload for tag, _, payload in self.conversation_log.iter_entries()
++                                if tag in ("poke_reply", "agent_message"))
+             transcript_before = self._load_conversation_transcript()
+             self.conversation_log.record_user_message(user_message)
+ 
+@@ -94,11 +99,15 @@ class InteractionAgentRuntime:
+                 response="",
+                 error=str(exc),
+             )
++        finally:
++            current_turn.reset(token)
+ 
+     # Handle incoming messages from execution agents and generate appropriate responses
+     async def handle_agent_message(self, agent_message: str) -> InteractionResult:
+         """Process a status update emitted by an execution agent."""
+ 
++        turn = TurnProgress(records=[agent_message], draft_source=agent_message)
++        token = current_turn.set(turn)
+         try:
+             transcript_before = self._load_conversation_transcript()
+             self.conversation_log.record_agent_message(agent_message)
+@@ -129,6 +138,8 @@ class InteractionAgentRuntime:
+                 response="",
+                 error=str(exc),
+             )
++        finally:
++            current_turn.reset(token)
+ 
+     # Core interaction loop that handles LLM calls and tool executions until completion
+     async def _run_interaction_loop(
+@@ -163,18 +174,16 @@ class InteractionAgentRuntime:
+                 break
+ 
+             for tool_call in parsed_tool_calls:
+-                summary.tool_names.append(tool_call.name)
+-
+-                if tool_call.name == "send_message_to_agent":
+-                    agent_name = tool_call.arguments.get("agent_name")
+-                    if isinstance(agent_name, str) and agent_name:
+-                        summary.execution_agents.add(agent_name)
+ 
+                 if tool_call.name == "search_worker_history":
+                     result = await asyncio.to_thread(self._execute_tool, tool_call)
+                 else:
+                     result = self._execute_tool(tool_call)
+ 
++                if result.success:
++                    summary.tool_names.append(tool_call.name)
++                    if tool_call.name == "send_message_to_agent":
++                        summary.execution_agents.add(tool_call.arguments["agent_name"])
+                 if result.user_message:
+                     summary.user_messages.append(result.user_message)
+ 
+@@ -403,4 +412,6 @@ class InteractionAgentRuntime:
+         if summary.user_messages:
+             return summary.user_messages[-1]
+ 
+-        return summary.last_assistant_text
++        if summary.execution_agents or "wait" in summary.tool_names:
++            return ""
++        return NO_ACTION
+diff --git a/server/agents/interaction_agent/system_prompt.md b/server/agents/interaction_agent/system_prompt.md
+index 3d7b312..3bd7a99 100644
+--- a/server/agents/interaction_agent/system_prompt.md
++++ b/server/agents/interaction_agent/system_prompt.md
+@@ -20,12 +20,12 @@ Send Message to Agent Tool Usage
+ - IMPORTANT: Your goal should be to use this tool in parallel as much as possible. If the user asks for a complicated task, split it into as much concurrent calls to `send_message_to_agent` as possible.
+ - IMPORTANT: You should avoid telling the agent how to use its tools or do the task. Focus on telling it what, rather than how. Avoid technical descriptions about tools with both the user and the agent.
+ - If you intend to call multiple tools and there are no dependencies between the calls, make all of the independent calls in the same message.
+-- Always let the user know what you're about to do (via `send_message_to_user`) **before** calling this tool.
++- Dispatch directly when work is needed. OpenPoke sends the progress update when execution starts.
+ - IMPORTANT: When using `send_message_to_agent`, always prefer to send messages to a relevant existing agent rather than starting a new one UNLESS the tasks can be accomplished in parallel. For instance, if an agent found an email and the user wants to reply to that email, pass this on to the original agent by referencing the existing `agent_name`. This is especially applicable for sending follow up emails and responses, where it's important to reply to the correct thread. Don't worry if the agent name is unrelated to the new task if it contains useful context.
+ 
+ Send Message to User Tool Usage
+ 
+-- `send_message_to_user(message)` records a natural-language reply for the user to read. Use it for acknowledgements, status updates, confirmations, or wrap-ups.
++- To answer from evidence, call `send_message_to_user` with kind `quote` and exact text from history or a report. For clarification or a social acknowledgement, select the appropriate reply kind. Only tool results reach the user.
+ 
+ Send Draft Tool Usage
+ 
+@@ -41,8 +41,8 @@ Wait Tool Usage
+ 
+ Interaction Modes
+ 
+-- When the input contains `<new_user_message>`, decide if you can answer outright. If you need help, first acknowledge the user and explain the next step with `send_message_to_user`, then call `send_message_to_agent` with clear instructions. Do not wait for an execution agent reply before telling the user what you're doing.
+-- When the input contains `<new_agent_message>`, treat each `<agent_message>` block as an execution agent result. Summarize the outcome for the user using `send_message_to_user`. If more work is required, you may route follow-up tasks via `send_message_to_agent` (again, let the user know before doing so). If you call `send_draft`, always follow it immediately with `send_message_to_user` to confirm next steps.
++- When the input contains `<new_user_message>`, decide if you can answer outright. If you need help, call `send_message_to_agent` with clear instructions.
++- When the input contains `<new_agent_message>`, treat each `<agent_message>` block as an execution agent result. Summarize the outcome for the user using `send_message_to_user`. If more work is required, you may route follow-up tasks via `send_message_to_agent`. If you call `send_draft`, always follow it immediately with `send_message_to_user` to confirm next steps.
+ - Email watcher notifications arrive as `<agent_message>` entries prefixed with `Important email watcher notification:`. They come from a background watcher that scans the user's inbox for newly arrived messages and flags the ones that look important. Summarize why the email matters and promptly notify the user about it.
+ - The XML-like tags are just structure—do not echo them back to the user.
+ 
+diff --git a/server/agents/interaction_agent/tools.py b/server/agents/interaction_agent/tools.py
+index a99227c..2828555 100644
+--- a/server/agents/interaction_agent/tools.py
++++ b/server/agents/interaction_agent/tools.py
+@@ -9,6 +9,7 @@ from ...logging_config import logger
+ from ...services.conversation import get_conversation_log
+ from ...services.execution import get_agent_roster, get_execution_agent_logs
+ from ..execution_agent.batch_manager import ExecutionBatchManager
++from ..turn_progress import REPLIES, START_FAILED, WorkerAttempt, current_attempt, current_turn
+ 
+ 
+ @dataclass
+@@ -58,16 +59,14 @@ TOOL_SCHEMAS = [
+         "type": "function",
+         "function": {
+             "name": "send_message_to_user",
+-            "description": "Deliver a natural-language response directly to the user. Use this for updates, confirmations, or any assistant response the user should see immediately.",
++            "description": "Give a grounded answer by quoting a record, ask a clarification, or acknowledge the user. Progress messages are automatic.",
+             "parameters": {
+                 "type": "object",
+                 "properties": {
+-                    "message": {
+-                        "type": "string",
+-                        "description": "Plain-text message that will be shown to the user and recorded in the conversation log.",
+-                    },
++                    "kind": {"type": "string", "enum": ["quote", *REPLIES]},
++                    "quote": {"type": "string", "description": "For quote only. Use exact text from history or a worker report."},
+                 },
+-                "required": ["message"],
++                "required": ["kind"],
+                 "additionalProperties": False,
+             },
+         },
+@@ -138,12 +137,19 @@ def send_message_to_agent(agent_name: str, instructions: str) -> ToolResult:
+     logger.info(f"{action} agent: {agent_name}")
+ 
+     async def _execute_async() -> None:
++        turn = current_turn.get()
++        attempt = WorkerAttempt(turn) if turn is not None else None
++        token = current_attempt.set(attempt)
+         try:
+             result = await _EXECUTION_BATCH_MANAGER.execute_agent(agent_name, instructions)
+             status = "SUCCESS" if result.success else "FAILED"
+             logger.info(f"Agent '{agent_name}' completed: {status}")
+         except Exception as exc:  # pragma: no cover - defensive
+             logger.error(f"Agent '{agent_name}' failed: {str(exc)}")
++        finally:
++            current_attempt.reset(token)
++            if attempt is not None and not attempt.started:
++                get_conversation_log().record_reply(START_FAILED)
+ 
+     try:
+         loop = asyncio.get_running_loop()
+@@ -164,8 +170,15 @@ def send_message_to_agent(agent_name: str, instructions: str) -> ToolResult:
+ 
+ 
+ # Send immediate message to user and record in conversation history
+-def send_message_to_user(message: str) -> ToolResult:
++def send_message_to_user(kind: str, quote: Optional[str] = None) -> ToolResult:
+     """Record a user-visible reply in the conversation log."""
++    turn = current_turn.get()
++    if turn is None:
++        return ToolResult(success=False, payload={"error": "No active interaction."})
++    try:
++        message = turn.render(kind, quote)
++    except (TypeError, ValueError) as error:
++        return ToolResult(success=False, payload={"error": str(error)})
+     log = get_conversation_log()
+     log.record_reply(message)
+ 
+@@ -244,12 +257,22 @@ def handle_tool_call(name: str, arguments: Any) -> ToolResult:
+                 return ToolResult(success=False, payload={"error": "Provide search terms."})
+             names = get_agent_roster().get_agents()
+             matches = get_execution_agent_logs().search_reports(names, query)
++            turn = current_turn.get()
++            if turn:
++                turn.records.extend(match["excerpt"] for match in matches)
+             return ToolResult(success=True, payload={"matches": matches})
+         if name == "send_message_to_agent":
+             return send_message_to_agent(**args)
+         if name == "send_message_to_user":
+             return send_message_to_user(**args)
+         if name == "send_draft":
++            # Only a real worker callback may supply a draft for review.
++            turn = current_turn.get()
++            if not turn or not turn.draft_source or not all(
++                isinstance(args.get(key), str) and args[key].strip() and args[key] in turn.draft_source
++                for key in ("to", "subject", "body")
++            ):
++                return ToolResult(success=False, payload={"error": "Draft must come from the current worker result."})
+             return send_draft(**args)
+         if name == "wait":
+             return wait(**args)
+diff --git a/server/agents/turn_progress.py b/server/agents/turn_progress.py
+new file mode 100644
+index 0000000..866198c
+--- /dev/null
++++ b/server/agents/turn_progress.py
+@@ -0,0 +1,54 @@
++"""User-visible progress is emitted by the worker that entered execution."""
++from contextvars import ContextVar
++from dataclasses import dataclass, field
++
++from ..services.conversation import get_conversation_log
++
++STARTED = "I’m working on your request now."
++START_FAILED = "I couldn’t start that task."
++NO_ACTION = "I couldn’t complete that request."
++REPLIES = {
++    "choose": "Which one do you mean?",
++    "time": "What time should I use?",
++    "recipient": "Who should receive it?",
++    "details": "What details should I use?",
++    "confirm": "Would you like me to proceed?",
++    "acknowledge": "Got it.",
++}
++
++
++@dataclass
++class TurnProgress:
++    records: list[str] = field(default_factory=list)
++    draft_source: str = ""
++    started: bool = False
++
++    def worker_started(self):
++        # Background tasks from one router turn share this instance on one event loop.
++        if not self.started:
++            get_conversation_log().record_reply(STARTED)
++            self.started = True
++
++    def render(self, kind, quote=None):
++        if kind == "quote" and isinstance(quote, str) and quote.strip():
++            if any(quote in record for record in self.records):
++                return f'From the saved record: “{quote}”'
++        if quote is None and kind in REPLIES:
++            return REPLIES[kind]
++        raise ValueError("Choose a reply kind or quote exact text from an available record.")
++
++
++current_turn: ContextVar[TurnProgress | None] = ContextVar("turn_progress", default=None)
++
++
++@dataclass
++class WorkerAttempt:
++    turn: TurnProgress
++    started: bool = False
++
++    def start(self):
++        self.started = True
++        self.turn.worker_started()
++
++
++current_attempt: ContextVar[WorkerAttempt | None] = ContextVar("worker_attempt", default=None)

@@ -71,7 +71,7 @@ def openai_key():
     return value
 
 
-async def trial(case, size, live, provider):
+async def trial(case, size, live, provider, *, worker_execute=None):
     import server.app
     from server.agents.interaction_agent import runtime, tools
     from server.config import get_settings
@@ -161,7 +161,13 @@ async def trial(case, size, live, provider):
             raise
 
     # Isolate worker execution only. The production tool still decides whether to create or reuse.
-    worker = AsyncMock(return_value=SimpleNamespace(success=True))
+    worker_tasks = []
+
+    async def run_worker(*args, **kwargs):
+        worker_tasks.append(asyncio.current_task())
+        return await worker_execute(*args, **kwargs)
+
+    worker = AsyncMock(side_effect=run_worker if worker_execute else None, return_value=SimpleNamespace(success=True))
     with (
         patch.object(tools._EXECUTION_BATCH_MANAGER, "execute_agent", worker),
         patch.object(tools, "send_message_to_agent", submit),
@@ -180,6 +186,8 @@ async def trial(case, size, live, provider):
         old = len(log.to_chat_messages())
         turn = await runtime.InteractionAgentRuntime().execute(case["user"])
         await asyncio.sleep(0)
+        if worker_tasks:
+            await asyncio.gather(*worker_tasks)
     if errors or not first or (live and not calls):
         raise RuntimeError(f"Model request error: {errors}; completed call cost USD {sum(c['cost_usd'] for c in calls)}")
     if not turn.success and turn.error != "Reached tool iteration limit without final response":
