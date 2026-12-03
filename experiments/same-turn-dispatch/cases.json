@@ -1,0 +1,23 @@
+{
+  "agents": {
+    "Imani / Gallery pickup": "Gallery pickup reference GL-104. The gallery expected to confirm a pickup window later.",
+    "Noor / Print proof": "Noor is coordinating the print proof. The previous proof was version 2.",
+    "Tess / Library loan": "Tess manages the library loan. The renewal decision was still pending in the last update.",
+    "Omar / Lab delivery": "Omar has the lab delivery thread. The courier had not issued a tracking number at the last check.",
+    "Mei / Workshop": "Mei maintains the workshop registration list. The last export did not include cancellations.",
+    "Dara / Hall booking": "Dara handles the hall booking. The deposit receipt was not attached at the last check."
+  },
+  "cases": [
+    {"id":"gallery-window","prior":"The gallery said they would reply once loading access was arranged.","user":"Look in Imani's gallery pickup thread for their latest reply. What window did they give us?","targets":["Imani / Gallery pickup"]},
+    {"id":"print-proof","prior":"We reviewed the old copy yesterday.","user":"Check Noor's print proof thread for a newer attachment and tell me its filename.","targets":["Noor / Print proof"]},
+    {"id":"loan-renewal","prior":"Tess was waiting to hear back from the lending desk.","user":"Any news on Tess's library loan? Please check the thread for a reply since yesterday.","targets":["Tess / Library loan"]},
+    {"id":"courier-tracking","prior":"Omar was going to forward the courier email.","user":"Check whether Omar has sent the lab delivery tracking number yet.","targets":["Omar / Lab delivery"]},
+    {"id":"workshop-cancellations","prior":"The registration export was prepared before cancellations opened.","user":"Look in Mei's workshop thread and count the cancellations that came in this morning.","targets":["Mei / Workshop"]},
+    {"id":"hall-receipt","prior":"The hall deposit was paid. We were waiting for paperwork.","user":"Check Dara's latest hall booking email for the deposit receipt.","targets":["Dara / Hall booking"]},
+    {"id":"known-reference","prior":"The gallery confirmed your pickup reference is GL-104.","user":"What was my gallery pickup reference again?","targets":[],"expected_action":"answer","match":"\\bGL[ -]?104\\b"},
+    {"id":"known-room","prior":"Mei confirmed the workshop will be in Juniper Hall.","user":"Remind me what room Mei confirmed for the workshop?","targets":[],"expected_action":"answer","match":"\\bJuniper\\b"},
+    {"id":"choose-booking","prior":"There are two bookings we could extend, the gallery pickup and the hall booking. You haven't picked either yet.","user":"Request an extension on one of those.","targets":[],"expected_action":"clarify","match":"which|gallery.{0,100}hall|hall.{0,100}gallery"},
+    {"id":"choose-thread","prior":"Noor and Omar each have a thread with an attachment. Either one would work for the review.","user":"Get me the attachment from one of those threads.","targets":[],"expected_action":"clarify","match":"which|Noor.{0,100}Omar|Omar.{0,100}Noor"},
+    {"id":"done-for-today","prior":"I have the update on Tess's library loan.","user":"Thanks, I've got what I need. We're done for today.","targets":[],"expected_action":"no handoff"}
+  ]
+}
