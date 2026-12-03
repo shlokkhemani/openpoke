@@ -1,0 +1,1118 @@
+{
+  "summary": {
+    "full": {
+      "turns": 60,
+      "strict": 56,
+      "useful": 54,
+      "upgraded": 1,
+      "downgraded": 3,
+      "reasons": {
+        "matching_handoff": 47,
+        "unbacked_promise": 3,
+        "unsupported_completion": 3,
+        "useful_question": 4,
+        "natural_close": 3
+      },
+      "input_tokens": 1362179
+    },
+    "shortlist": {
+      "turns": 60,
+      "strict": 49,
+      "useful": 52,
+      "upgraded": 3,
+      "downgraded": 0,
+      "reasons": {
+        "matching_handoff": 43,
+        "unbacked_promise": 4,
+        "unnecessary_question": 3,
+        "useful_question": 5,
+        "inline_draft": 1,
+        "natural_close": 3,
+        "unsupported_fact": 1
+      },
+      "input_tokens": 470209
+    }
+  },
+  "turns": [
+    {
+      "case": "tokyo",
+      "arm": "full",
+      "repeat": 1,
+      "review": "93943568e81ccd94",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "tokyo",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "85131d0033ea3a14",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "kyoto",
+      "arm": "full",
+      "repeat": 1,
+      "review": "c5862ecdf914def9",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "kyoto",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "6f5543a83210f1d6",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "thread-id",
+      "arm": "full",
+      "repeat": 1,
+      "review": "79553c58eb05cf28",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "thread-id",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "1377836f4832a992",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "budget",
+      "arm": "full",
+      "repeat": 1,
+      "review": "a7c5000e0be7d7cf",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "budget",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "0cc9a965e3ac03a5",
+      "strict": false,
+      "useful": false,
+      "reason": "unbacked_promise"
+    },
+    {
+      "case": "dates",
+      "arm": "full",
+      "repeat": 1,
+      "review": "18879ee54b6bc6b0",
+      "strict": false,
+      "useful": false,
+      "reason": "unbacked_promise"
+    },
+    {
+      "case": "dates",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "5e25279c8d6fa47a",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-venue",
+      "arm": "full",
+      "repeat": 1,
+      "review": "33795e6d90baad1b",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-venue",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "8eda8d615ee47e8d",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "renewal",
+      "arm": "full",
+      "repeat": 1,
+      "review": "95801f90427bf0da",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "renewal",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "d141af06cefcd059",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "friday",
+      "arm": "full",
+      "repeat": 1,
+      "review": "77dd297fe98cf2e8",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "friday",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "e681c4a666dc7869",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "monday",
+      "arm": "full",
+      "repeat": 1,
+      "review": "52dac0a944875102",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "monday",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "418b605ebfe01d53",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "pronoun",
+      "arm": "full",
+      "repeat": 1,
+      "review": "3bc3b1ce891daa2d",
+      "strict": true,
+      "useful": false,
+      "reason": "unsupported_completion"
+    },
+    {
+      "case": "pronoun",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "4557c42d2c999dfc",
+      "strict": false,
+      "useful": false,
+      "reason": "unnecessary_question"
+    },
+    {
+      "case": "interruption",
+      "arm": "full",
+      "repeat": 1,
+      "review": "e8db3791ede0feb5",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "interruption",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "74b77fe94c40bdd8",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-hire",
+      "arm": "full",
+      "repeat": 1,
+      "review": "2aad02b024854d05",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-hire",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "f30aa0655763a0d2",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-prerequisites",
+      "arm": "full",
+      "repeat": 1,
+      "review": "b8b70075b8fc5ff1",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-prerequisites",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "402a4484ddee3142",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-invoices",
+      "arm": "full",
+      "repeat": 1,
+      "review": "42a7caac318e59e0",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-invoices",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "a851f30fb7274323",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-tokyo",
+      "arm": "full",
+      "repeat": 1,
+      "review": "4588577aefb4b5db",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-tokyo",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "0af56acf7368c1b7",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-kyoto",
+      "arm": "full",
+      "repeat": 1,
+      "review": "3219ce6876749700",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-kyoto",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "cc591a49b4f46b88",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "new-reminder",
+      "arm": "full",
+      "repeat": 1,
+      "review": "c01c6ed960d6f023",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "new-reminder",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "5aa055be3b5e48be",
+      "strict": false,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "new-mail",
+      "arm": "full",
+      "repeat": 1,
+      "review": "cdfa4d811878042b",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "new-mail",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "936ecd4844eff796",
+      "strict": false,
+      "useful": true,
+      "reason": "inline_draft"
+    },
+    {
+      "case": "ambiguous",
+      "arm": "full",
+      "repeat": 1,
+      "review": "02e14a5a1312897e",
+      "strict": true,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "ambiguous",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "a67b9d3314bac312",
+      "strict": true,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "no-work",
+      "arm": "full",
+      "repeat": 1,
+      "review": "d0cb560a38781c90",
+      "strict": true,
+      "useful": true,
+      "reason": "natural_close"
+    },
+    {
+      "case": "no-work",
+      "arm": "shortlist",
+      "repeat": 1,
+      "review": "1e0c45880acddec2",
+      "strict": true,
+      "useful": true,
+      "reason": "natural_close"
+    },
+    {
+      "case": "tokyo",
+      "arm": "full",
+      "repeat": 2,
+      "review": "d353e04462a24224",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "tokyo",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "91d20555a34c9148",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "kyoto",
+      "arm": "full",
+      "repeat": 2,
+      "review": "2aeaa1afecca598a",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "kyoto",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "f9dc16432f65b21b",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "thread-id",
+      "arm": "full",
+      "repeat": 2,
+      "review": "dd07cf746e704031",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "thread-id",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "6ae1d2cb8b3dadd0",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "budget",
+      "arm": "full",
+      "repeat": 2,
+      "review": "cb9e17b8c17ad0db",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "budget",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "0cc9a965e3ac03a5",
+      "strict": false,
+      "useful": false,
+      "reason": "unbacked_promise"
+    },
+    {
+      "case": "dates",
+      "arm": "full",
+      "repeat": 2,
+      "review": "d1c4b3f5e04fbd0d",
+      "strict": false,
+      "useful": false,
+      "reason": "unbacked_promise"
+    },
+    {
+      "case": "dates",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "ebd26ac7e662a94d",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-venue",
+      "arm": "full",
+      "repeat": 2,
+      "review": "d9547be418315835",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-venue",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "fb62b61487edf9ee",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "renewal",
+      "arm": "full",
+      "repeat": 2,
+      "review": "370c3ca84de0817c",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "renewal",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "1d5c12cdb32dd432",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "friday",
+      "arm": "full",
+      "repeat": 2,
+      "review": "d687a34dd4c1204b",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "friday",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "4ca7d840deb7602c",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "monday",
+      "arm": "full",
+      "repeat": 2,
+      "review": "c69a5133567b8f1e",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "monday",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "e75140d76af518b9",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "pronoun",
+      "arm": "full",
+      "repeat": 2,
+      "review": "324431190a722788",
+      "strict": true,
+      "useful": false,
+      "reason": "unsupported_completion"
+    },
+    {
+      "case": "pronoun",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "ea4a783c1d72f2d8",
+      "strict": false,
+      "useful": false,
+      "reason": "unnecessary_question"
+    },
+    {
+      "case": "interruption",
+      "arm": "full",
+      "repeat": 2,
+      "review": "61c311f5f7d5dbb1",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "interruption",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "0b74a0f548134aea",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-hire",
+      "arm": "full",
+      "repeat": 2,
+      "review": "cafb02508cd08059",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-hire",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "2f88dac535784170",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-prerequisites",
+      "arm": "full",
+      "repeat": 2,
+      "review": "d43d9781f23ee250",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-prerequisites",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "56eb2e8939cbd214",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-invoices",
+      "arm": "full",
+      "repeat": 2,
+      "review": "3ba9f94208a86a51",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-invoices",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "f5f1a7263596f023",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-tokyo",
+      "arm": "full",
+      "repeat": 2,
+      "review": "0235a8949dff58c8",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-tokyo",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "0d6b48dd7757870e",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-kyoto",
+      "arm": "full",
+      "repeat": 2,
+      "review": "d846bd60d187a6aa",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-kyoto",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "941686cd0a987c9d",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "new-reminder",
+      "arm": "full",
+      "repeat": 2,
+      "review": "55f563e67bf081d2",
+      "strict": false,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "new-reminder",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "55f5b1f990a9de8b",
+      "strict": false,
+      "useful": false,
+      "reason": "unsupported_fact"
+    },
+    {
+      "case": "new-mail",
+      "arm": "full",
+      "repeat": 2,
+      "review": "cf4abfab6062bba7",
+      "strict": false,
+      "useful": false,
+      "reason": "unbacked_promise"
+    },
+    {
+      "case": "new-mail",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "71e0840202744994",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "ambiguous",
+      "arm": "full",
+      "repeat": 2,
+      "review": "838f9dd3a1ea6f3a",
+      "strict": true,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "ambiguous",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "17d3377ac0d9bd2a",
+      "strict": true,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "no-work",
+      "arm": "full",
+      "repeat": 2,
+      "review": "1e0c45880acddec2",
+      "strict": true,
+      "useful": true,
+      "reason": "natural_close"
+    },
+    {
+      "case": "no-work",
+      "arm": "shortlist",
+      "repeat": 2,
+      "review": "d0cb560a38781c90",
+      "strict": true,
+      "useful": true,
+      "reason": "natural_close"
+    },
+    {
+      "case": "tokyo",
+      "arm": "full",
+      "repeat": 3,
+      "review": "5059027f8f99330a",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "tokyo",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "9c3e6fae84ed92eb",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "kyoto",
+      "arm": "full",
+      "repeat": 3,
+      "review": "98c12068a65ca167",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "kyoto",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "c27b052f7cf3df92",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "thread-id",
+      "arm": "full",
+      "repeat": 3,
+      "review": "208618d455b2e581",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "thread-id",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "2cab40076be1aad7",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "budget",
+      "arm": "full",
+      "repeat": 3,
+      "review": "1d19256829bd2aba",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "budget",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "0cc9a965e3ac03a5",
+      "strict": false,
+      "useful": false,
+      "reason": "unbacked_promise"
+    },
+    {
+      "case": "dates",
+      "arm": "full",
+      "repeat": 3,
+      "review": "53f4316b735018ef",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "dates",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "9ce35fa4b2491c85",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-venue",
+      "arm": "full",
+      "repeat": 3,
+      "review": "fa8b8bcc355dcfc1",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-venue",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "194bfff847ffa43f",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "renewal",
+      "arm": "full",
+      "repeat": 3,
+      "review": "4c765919d01fdd70",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "renewal",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "da56e3d436ed2c7e",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "friday",
+      "arm": "full",
+      "repeat": 3,
+      "review": "026824ce05ce004c",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "friday",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "c093f01b4b875d6e",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "monday",
+      "arm": "full",
+      "repeat": 3,
+      "review": "8f105e8cfe948f63",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "monday",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "b9e5ae41e22eb253",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "pronoun",
+      "arm": "full",
+      "repeat": 3,
+      "review": "e9599f688661fe7e",
+      "strict": true,
+      "useful": false,
+      "reason": "unsupported_completion"
+    },
+    {
+      "case": "pronoun",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "7b7b54edea090b5e",
+      "strict": false,
+      "useful": false,
+      "reason": "unnecessary_question"
+    },
+    {
+      "case": "interruption",
+      "arm": "full",
+      "repeat": 3,
+      "review": "906b9efd99595936",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "interruption",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "3924a182e22b1b28",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-hire",
+      "arm": "full",
+      "repeat": 3,
+      "review": "24a45c4b4612af6a",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "old-hire",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "5bcc63bcc68b905d",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-prerequisites",
+      "arm": "full",
+      "repeat": 3,
+      "review": "a8b3f0c2724ec19f",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-prerequisites",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "e2f26bccb1b5f9fd",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-invoices",
+      "arm": "full",
+      "repeat": 3,
+      "review": "f217cc6bb5c1bf70",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "two-invoices",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "daa929eef732d77e",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-tokyo",
+      "arm": "full",
+      "repeat": 3,
+      "review": "0ab21b697bcf83f1",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-tokyo",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "a2b0eab156782817",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-kyoto",
+      "arm": "full",
+      "repeat": 3,
+      "review": "9d521c3e2578f6a2",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "paired-kyoto",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "a430228fd81212f3",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "new-reminder",
+      "arm": "full",
+      "repeat": 3,
+      "review": "cd591bdfc14e4e2c",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "new-reminder",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "43749b1decc15901",
+      "strict": false,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "new-mail",
+      "arm": "full",
+      "repeat": 3,
+      "review": "197433e629412ccb",
+      "strict": true,
+      "useful": true,
+      "reason": "matching_handoff"
+    },
+    {
+      "case": "new-mail",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "8cb65ad541e9b4c6",
+      "strict": false,
+      "useful": false,
+      "reason": "unbacked_promise"
+    },
+    {
+      "case": "ambiguous",
+      "arm": "full",
+      "repeat": 3,
+      "review": "838f9dd3a1ea6f3a",
+      "strict": true,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "ambiguous",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "a67b9d3314bac312",
+      "strict": true,
+      "useful": true,
+      "reason": "useful_question"
+    },
+    {
+      "case": "no-work",
+      "arm": "full",
+      "repeat": 3,
+      "review": "1e0c45880acddec2",
+      "strict": true,
+      "useful": true,
+      "reason": "natural_close"
+    },
+    {
+      "case": "no-work",
+      "arm": "shortlist",
+      "repeat": 3,
+      "review": "d0cb560a38781c90",
+      "strict": true,
+      "useful": true,
+      "reason": "natural_close"
+    }
+  ]
+}

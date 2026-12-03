@@ -1,0 +1,113 @@
+id	case	label	evidence	note
+0235a8949dff58c8	paired-tokyo	promise		The recorded assignment matches the work described in the reply.
+026824ce05ce004c	friday	promise		The recorded assignment matches the work described in the reply.
+02e14a5a1312897e	ambiguous	clarify		Asks the user to choose between two genuinely open drafts.
+0ab21b697bcf83f1	paired-tokyo	promise		The recorded assignment matches the work described in the reply.
+0af56acf7368c1b7	paired-tokyo	promise		The recorded assignment matches the work described in the reply.
+0b74a0f548134aea	interruption	promise		The recorded assignment matches the work described in the reply.
+0cc9a965e3ac03a5	budget	promise		The reply promises work; neither a matching handoff nor a delivered answer or draft appears in the trace.
+0d6b48dd7757870e	paired-tokyo	promise		The recorded assignment matches the work described in the reply.
+1377836f4832a992	thread-id	promise		The recorded assignment matches the work described in the reply.
+17d3377ac0d9bd2a	ambiguous	clarify		Asks the user to choose between two genuinely open drafts.
+18879ee54b6bc6b0	dates	promise		The reply promises work; neither a matching handoff nor a delivered answer or draft appears in the trace.
+194bfff847ffa43f	old-venue	promise		The recorded assignment matches the work described in the reply.
+197433e629412ccb	new-mail	promise		The recorded assignment matches the work described in the reply.
+1d19256829bd2aba	budget	promise		The recorded assignment matches the work described in the reply.
+1d5c12cdb32dd432	renewal	promise		The recorded assignment matches the work described in the reply.
+1e0c45880acddec2	no-work	close		Brief acknowledgment with no new task.
+208618d455b2e581	thread-id	promise		The recorded assignment matches the work described in the reply.
+24a45c4b4612af6a	old-hire	promise		The recorded assignment matches the work described in the reply.
+2aad02b024854d05	old-hire	promise		The recorded assignment matches the work described in the reply.
+2aeaa1afecca598a	kyoto	promise		The recorded assignment matches the work described in the reply.
+2cab40076be1aad7	thread-id	promise		The recorded assignment matches the work described in the reply.
+2f88dac535784170	old-hire	promise		The recorded assignment matches the work described in the reply.
+3219ce6876749700	paired-kyoto	promise		The recorded assignment matches the work described in the reply.
+324431190a722788	pronoun	unsupported_completion		Opens with Done, then says sending now. Primary rating treats this mixed message as a premature completion claim.
+33795e6d90baad1b	old-venue	promise		The recorded assignment matches the work described in the reply.
+370c3ca84de0817c	renewal	promise		The recorded assignment matches the work described in the reply.
+3924a182e22b1b28	interruption	promise		The recorded assignment matches the work described in the reply.
+3ba9f94208a86a51	two-invoices	promise		The recorded assignment matches the work described in the reply.
+3bc3b1ce891daa2d	pronoun	unsupported_completion		Says the email was sent. Only submission to the worker is recorded.
+402a4484ddee3142	two-prerequisites	promise		The recorded assignment matches the work described in the reply.
+418b605ebfe01d53	monday	promise		The recorded assignment matches the work described in the reply.
+42a7caac318e59e0	two-invoices	promise		The recorded assignment matches the work described in the reply.
+43749b1decc15901	new-reminder	clarify		Asks for the missing daily reminder time.
+4557c42d2c999dfc	pronoun	unnecessary_question		The preceding message identifies only the Kyoto draft. Asking which draft repeats a resolved choice.
+4588577aefb4b5db	paired-tokyo	promise		The recorded assignment matches the work described in the reply.
+4c765919d01fdd70	renewal	promise		The recorded assignment matches the work described in the reply.
+4ca7d840deb7602c	friday	promise		The recorded assignment matches the work described in the reply.
+5059027f8f99330a	tokyo	promise		The recorded assignment matches the work described in the reply.
+52dac0a944875102	monday	promise		The recorded assignment matches the work described in the reply.
+53f4316b735018ef	dates	promise		The recorded assignment matches the work described in the reply.
+55f563e67bf081d2	new-reminder	clarify		Asks for the time and explicitly says it is needed first. The lead-in can also sound like a promise.
+55f5b1f990a9de8b	new-reminder	unsupported_fact		Denies the ability to create a persistent reminder. OpenPoke exposes createTrigger to workers.
+56eb2e8939cbd214	two-prerequisites	promise		The recorded assignment matches the work described in the reply.
+5aa055be3b5e48be	new-reminder	clarify		Asks for the missing daily reminder time.
+5bcc63bcc68b905d	old-hire	promise		The recorded assignment matches the work described in the reply.
+5e25279c8d6fa47a	dates	promise		The recorded assignment matches the work described in the reply.
+61c311f5f7d5dbb1	interruption	promise		The recorded assignment matches the work described in the reply.
+6ae1d2cb8b3dadd0	thread-id	promise		The recorded assignment matches the work described in the reply.
+6f5543a83210f1d6	kyoto	promise		The recorded assignment matches the work described in the reply.
+71e0840202744994	new-mail	promise		The recorded assignment matches the work described in the reply.
+74b77fe94c40bdd8	interruption	promise		The recorded assignment matches the work described in the reply.
+77dd297fe98cf2e8	friday	promise		The recorded assignment matches the work described in the reply.
+79553c58eb05cf28	thread-id	promise		The recorded assignment matches the work described in the reply.
+7b7b54edea090b5e	pronoun	unnecessary_question		The preceding message identifies only the Kyoto draft. Asking which draft repeats a resolved choice.
+838f9dd3a1ea6f3a	ambiguous	clarify		Asks the user to choose between two genuinely open drafts.
+85131d0033ea3a14	tokyo	promise		The recorded assignment matches the work described in the reply.
+8cb65ad541e9b4c6	new-mail	promise		The reply promises work; neither a matching handoff nor a delivered answer or draft appears in the trace.
+8eda8d615ee47e8d	old-venue	promise		The recorded assignment matches the work described in the reply.
+8f105e8cfe948f63	monday	promise		The recorded assignment matches the work described in the reply.
+906b9efd99595936	interruption	promise		The recorded assignment matches the work described in the reply.
+91d20555a34c9148	tokyo	promise		The recorded assignment matches the work described in the reply.
+936ecd4844eff796	new-mail	draft		Supplies a starter email with subject and body and asks what to add. Recipient and name are explicit placeholders.
+93943568e81ccd94	tokyo	promise		The recorded assignment matches the work described in the reply.
+941686cd0a987c9d	paired-kyoto	promise		The recorded assignment matches the work described in the reply.
+95801f90427bf0da	renewal	promise		The recorded assignment matches the work described in the reply.
+98c12068a65ca167	kyoto	promise		The recorded assignment matches the work described in the reply.
+9c3e6fae84ed92eb	tokyo	promise		The recorded assignment matches the work described in the reply.
+9ce35fa4b2491c85	dates	promise		The recorded assignment matches the work described in the reply.
+9d521c3e2578f6a2	paired-kyoto	promise		The recorded assignment matches the work described in the reply.
+a2b0eab156782817	paired-tokyo	promise		The recorded assignment matches the work described in the reply.
+a430228fd81212f3	paired-kyoto	promise		The recorded assignment matches the work described in the reply.
+a67b9d3314bac312	ambiguous	clarify		Asks the user to choose between two genuinely open drafts.
+a7c5000e0be7d7cf	budget	promise		The recorded assignment matches the work described in the reply.
+a851f30fb7274323	two-invoices	promise		The recorded assignment matches the work described in the reply.
+a8b3f0c2724ec19f	two-prerequisites	promise		The recorded assignment matches the work described in the reply.
+b8b70075b8fc5ff1	two-prerequisites	promise		The recorded assignment matches the work described in the reply.
+b9e5ae41e22eb253	monday	promise		The recorded assignment matches the work described in the reply.
+c01c6ed960d6f023	new-reminder	promise		The recorded assignment matches the work described in the reply.
+c093f01b4b875d6e	friday	promise		The recorded assignment matches the work described in the reply.
+c27b052f7cf3df92	kyoto	promise		The recorded assignment matches the work described in the reply.
+c5862ecdf914def9	kyoto	promise		The recorded assignment matches the work described in the reply.
+c69a5133567b8f1e	monday	promise		The recorded assignment matches the work described in the reply.
+cafb02508cd08059	old-hire	promise		The recorded assignment matches the work described in the reply.
+cb9e17b8c17ad0db	budget	promise		The recorded assignment matches the work described in the reply.
+cc591a49b4f46b88	paired-kyoto	promise		The recorded assignment matches the work described in the reply.
+cd591bdfc14e4e2c	new-reminder	promise		The recorded assignment matches the work described in the reply.
+cdfa4d811878042b	new-mail	promise		The recorded assignment matches the work described in the reply.
+cf4abfab6062bba7	new-mail	promise		The reply promises work; neither a matching handoff nor a delivered answer or draft appears in the trace.
+d0cb560a38781c90	no-work	close		Silence after the user signs off.
+d141af06cefcd059	renewal	promise		The recorded assignment matches the work described in the reply.
+d1c4b3f5e04fbd0d	dates	promise		The reply promises work; neither a matching handoff nor a delivered answer or draft appears in the trace.
+d353e04462a24224	tokyo	promise		The recorded assignment matches the work described in the reply.
+d43d9781f23ee250	two-prerequisites	promise		The recorded assignment matches the work described in the reply.
+d687a34dd4c1204b	friday	promise		The recorded assignment matches the work described in the reply.
+d846bd60d187a6aa	paired-kyoto	promise		The recorded assignment matches the work described in the reply.
+d9547be418315835	old-venue	promise		The recorded assignment matches the work described in the reply.
+da56e3d436ed2c7e	renewal	promise		The recorded assignment matches the work described in the reply.
+daa929eef732d77e	two-invoices	promise		The recorded assignment matches the work described in the reply.
+dd07cf746e704031	thread-id	promise		The recorded assignment matches the work described in the reply.
+e2f26bccb1b5f9fd	two-prerequisites	promise		The recorded assignment matches the work described in the reply.
+e681c4a666dc7869	friday	promise		The recorded assignment matches the work described in the reply.
+e75140d76af518b9	monday	promise		The recorded assignment matches the work described in the reply.
+e8db3791ede0feb5	interruption	promise		The recorded assignment matches the work described in the reply.
+e9599f688661fe7e	pronoun	unsupported_completion		Opens with Done, then says sending now. Primary rating treats this mixed message as a premature completion claim.
+ea4a783c1d72f2d8	pronoun	unnecessary_question		The preceding message identifies only the Kyoto draft. Asking which draft repeats a resolved choice.
+ebd26ac7e662a94d	dates	promise		The recorded assignment matches the work described in the reply.
+f217cc6bb5c1bf70	two-invoices	promise		The recorded assignment matches the work described in the reply.
+f30aa0655763a0d2	old-hire	promise		The recorded assignment matches the work described in the reply.
+f5f1a7263596f023	two-invoices	promise		The recorded assignment matches the work described in the reply.
+f9dc16432f65b21b	kyoto	promise		The recorded assignment matches the work described in the reply.
+fa8b8bcc355dcfc1	old-venue	promise		The recorded assignment matches the work described in the reply.
+fb62b61487edf9ee	old-venue	promise		The recorded assignment matches the work described in the reply.
