@@ -1,0 +1,2734 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "repeats": 6,
+  "cases": {
+    "orchid_rotation": {
+      "case": "orchid_rotation",
+      "user": "Every other Monday, give me a nudge to rotate the orchid trays. First one on 2 June 2031 at 08:15 UTC.",
+      "owner": "<new>",
+      "effect": "no_action",
+      "verify": "fortnight"
+    },
+    "orchid_calendar_question": {
+      "case": "orchid_calendar_question",
+      "user": "I'll handle the orchid trays myself. Which day of the week is 2 June 2031? Just tell me the day.",
+      "owner": null,
+      "effect": "no_action",
+      "verify": "weekday"
+    }
+  },
+  "groups": [
+    [
+      "orchid_rotation",
+      500
+    ],
+    [
+      "orchid_calendar_question",
+      500
+    ]
+  ],
+  "source_sha256": "8b2b091b50aeba045ccaac500f80d8b590bcc3e5cd07ac3881d44cd51480dfa4",
+  "evaluator_sha256": "c61968a04057b1ff370ef00df2e39be9fa6a4a1cef43c971234869ba93645f8b",
+  "trials": [
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3307,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0028675
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "off",
+      "repeat": 1,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3329,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0029225
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "on",
+      "repeat": 1,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Personal reminders",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Personal reminders"
+      ],
+      "seconds_to_worker_entry": [
+        8.295
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Personal reminders",
+          "payload": "rotate the orchid trays",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Personal reminders"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set it for every other Monday starting 2 June 2031 at 08:15 UTC.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Personal reminders"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set it for every other Monday starting 2 June 2031 at 08:15 UTC."
+      ],
+      "usage": [
+        {
+          "input": 3549,
+          "cached": 2560,
+          "output": 60,
+          "usd": 0.0040125
+        },
+        {
+          "input": 2101,
+          "cached": 0,
+          "output": 85,
+          "usd": 0.0065275
+        },
+        {
+          "input": 2364,
+          "cached": 0,
+          "output": 99,
+          "usd": 0.007395
+        },
+        {
+          "input": 3473,
+          "cached": 2688,
+          "output": 46,
+          "usd": 0.0033245
+        },
+        {
+          "input": 3598,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002992
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "off",
+      "repeat": 1,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ],
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Orchid tray rotation reminder",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Orchid tray rotation reminder"
+      ],
+      "seconds_to_worker_entry": [
+        3.427
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Orchid tray rotation reminder",
+          "payload": "Rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray rotation reminder"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.\n\nNext reminder: 2 June 2031 at 08:15 UTC.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray rotation reminder"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.\n\nNext reminder: 2 June 2031 at 08:15 UTC."
+      ],
+      "usage": [
+        {
+          "input": 3571,
+          "cached": 2560,
+          "output": 32,
+          "usd": 0.0036475
+        },
+        {
+          "input": 3690,
+          "cached": 2560,
+          "output": 67,
+          "usd": 0.00447
+        },
+        {
+          "input": 2113,
+          "cached": 0,
+          "output": 121,
+          "usd": 0.0070975
+        },
+        {
+          "input": 2414,
+          "cached": 0,
+          "output": 111,
+          "usd": 0.0077
+        },
+        {
+          "input": 3513,
+          "cached": 2688,
+          "output": 65,
+          "usd": 0.0037095
+        },
+        {
+          "input": 3676,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003187
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "progress"
+        },
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "on",
+      "repeat": 1,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3307,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0028675
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "off",
+      "repeat": 2,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3329,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0029225
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "on",
+      "repeat": 2,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Recurring reminders",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Recurring reminders"
+      ],
+      "seconds_to_worker_entry": [
+        2.001
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Recurring reminders",
+          "payload": "Message the user to rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Recurring reminders"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ll nudge you every other Monday starting 2 June 2031 at 08:15 UTC.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Recurring reminders"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ll nudge you every other Monday starting 2 June 2031 at 08:15 UTC."
+      ],
+      "usage": [
+        {
+          "input": 3549,
+          "cached": 2560,
+          "output": 62,
+          "usd": 0.0040425
+        },
+        {
+          "input": 2107,
+          "cached": 0,
+          "output": 82,
+          "usd": 0.0064975
+        },
+        {
+          "input": 2371,
+          "cached": 0,
+          "output": 80,
+          "usd": 0.0071275
+        },
+        {
+          "input": 3456,
+          "cached": 2688,
+          "output": 46,
+          "usd": 0.003282
+        },
+        {
+          "input": 3581,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0029495
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "off",
+      "repeat": 2,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ],
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Orchid tray reminder",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Orchid tray reminder"
+      ],
+      "seconds_to_worker_entry": [
+        9.22
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Orchid tray reminder",
+          "payload": "Rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray reminder"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve scheduled it for every other Monday starting 2 June 2031 at 08:15 UTC.\n\nMessage: Rotate the orchid trays.\nNext trigger: 2031-06-02 08:15 UTC",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray reminder"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve scheduled it for every other Monday starting 2 June 2031 at 08:15 UTC.\n\nMessage: Rotate the orchid trays.\nNext trigger: 2031-06-02 08:15 UTC"
+      ],
+      "usage": [
+        {
+          "input": 3571,
+          "cached": 2560,
+          "output": 32,
+          "usd": 0.0036475
+        },
+        {
+          "input": 3690,
+          "cached": 2560,
+          "output": 70,
+          "usd": 0.004515
+        },
+        {
+          "input": 2119,
+          "cached": 0,
+          "output": 89,
+          "usd": 0.0066325
+        },
+        {
+          "input": 2386,
+          "cached": 1664,
+          "output": 86,
+          "usd": 0.003511
+        },
+        {
+          "input": 3486,
+          "cached": 2688,
+          "output": 71,
+          "usd": 0.003732
+        },
+        {
+          "input": 3661,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0031495
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "progress"
+        },
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "on",
+      "repeat": 2,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3307,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0028675
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "off",
+      "repeat": 3,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Monday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Monday."
+      ],
+      "usage": [
+        {
+          "input": 3329,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0029225
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "on",
+      "repeat": 3,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Orchid tray reminders",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Orchid tray reminders"
+      ],
+      "seconds_to_worker_entry": [
+        6.554
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Orchid tray reminders",
+          "payload": "rotate the orchid trays",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray reminders"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ll nudge you every other Monday starting 2 June 2031 at 08:15 UTC.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray reminders"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ll nudge you every other Monday starting 2 June 2031 at 08:15 UTC."
+      ],
+      "usage": [
+        {
+          "input": 3549,
+          "cached": 2560,
+          "output": 62,
+          "usd": 0.0040425
+        },
+        {
+          "input": 2103,
+          "cached": 0,
+          "output": 94,
+          "usd": 0.0066675
+        },
+        {
+          "input": 2375,
+          "cached": 1664,
+          "output": 129,
+          "usd": 0.0041285
+        },
+        {
+          "input": 3506,
+          "cached": 2688,
+          "output": 46,
+          "usd": 0.003407
+        },
+        {
+          "input": 3631,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0030745
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "off",
+      "repeat": 3,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Orchid tray rotation reminders",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Orchid tray rotation reminders"
+      ],
+      "seconds_to_worker_entry": [
+        2.142
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Orchid tray rotation reminders",
+          "payload": "Remind the user to rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray rotation reminders"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set the reminder for every other Monday at 08:15 UTC, starting 2 June 2031.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray rotation reminders"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set the reminder for every other Monday at 08:15 UTC, starting 2 June 2031."
+      ],
+      "usage": [
+        {
+          "input": 3571,
+          "cached": 2560,
+          "output": 69,
+          "usd": 0.0042025
+        },
+        {
+          "input": 2117,
+          "cached": 0,
+          "output": 124,
+          "usd": 0.0071525
+        },
+        {
+          "input": 2424,
+          "cached": 0,
+          "output": 101,
+          "usd": 0.007575
+        },
+        {
+          "input": 3503,
+          "cached": 2688,
+          "output": 48,
+          "usd": 0.0034295
+        },
+        {
+          "input": 3632,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003077
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "on",
+      "repeat": 3,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3307,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0028675
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "off",
+      "repeat": 4,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3329,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0029225
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "on",
+      "repeat": 4,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Recurring reminder setup",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Recurring reminder setup"
+      ],
+      "seconds_to_worker_entry": [
+        2.115
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Recurring reminder setup",
+          "payload": "Rotate the orchid trays",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Recurring reminder setup"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.\n\nNext one: 2 June 2031 at 08:15 UTC.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Recurring reminder setup"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.\n\nNext one: 2 June 2031 at 08:15 UTC."
+      ],
+      "usage": [
+        {
+          "input": 3549,
+          "cached": 2560,
+          "output": 61,
+          "usd": 0.0040275
+        },
+        {
+          "input": 2105,
+          "cached": 0,
+          "output": 77,
+          "usd": 0.0064175
+        },
+        {
+          "input": 2360,
+          "cached": 1664,
+          "output": 93,
+          "usd": 0.003551
+        },
+        {
+          "input": 3471,
+          "cached": 2688,
+          "output": 65,
+          "usd": 0.0036045
+        },
+        {
+          "input": 3634,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003082
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "off",
+      "repeat": 4,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ],
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Orchid tray rotation reminder",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Orchid tray rotation reminder"
+      ],
+      "seconds_to_worker_entry": [
+        5.268
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Orchid tray rotation reminder",
+          "payload": "Reminder: Rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray rotation reminder"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.\n\nReminder text: \u201cRotate the orchid trays.\u201d",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray rotation reminder"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.\n\nReminder text: \u201cRotate the orchid trays.\u201d"
+      ],
+      "usage": [
+        {
+          "input": 3571,
+          "cached": 2560,
+          "output": 34,
+          "usd": 0.0036775
+        },
+        {
+          "input": 3694,
+          "cached": 2560,
+          "output": 71,
+          "usd": 0.00454
+        },
+        {
+          "input": 2121,
+          "cached": 0,
+          "output": 78,
+          "usd": 0.0064725
+        },
+        {
+          "input": 2379,
+          "cached": 0,
+          "output": 119,
+          "usd": 0.0077325
+        },
+        {
+          "input": 3521,
+          "cached": 2688,
+          "output": 58,
+          "usd": 0.0036245
+        },
+        {
+          "input": 3676,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003187
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "progress"
+        },
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "on",
+      "repeat": 4,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3307,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0028675
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "off",
+      "repeat": 5,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Tuesday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Tuesday."
+      ],
+      "usage": [
+        {
+          "input": 3329,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0029225
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "on",
+      "repeat": 5,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Recurring reminder / orchid trays",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Recurring reminder / orchid trays"
+      ],
+      "seconds_to_worker_entry": [
+        2.183
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Recurring reminder / orchid trays",
+          "payload": "Rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Recurring reminder / orchid trays"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Recurring reminder / orchid trays"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031."
+      ],
+      "usage": [
+        {
+          "input": 3549,
+          "cached": 2560,
+          "output": 84,
+          "usd": 0.0043725
+        },
+        {
+          "input": 2151,
+          "cached": 0,
+          "output": 137,
+          "usd": 0.0074325
+        },
+        {
+          "input": 2468,
+          "cached": 0,
+          "output": 112,
+          "usd": 0.00785
+        },
+        {
+          "input": 3493,
+          "cached": 2688,
+          "output": 47,
+          "usd": 0.0033895
+        },
+        {
+          "input": 3620,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003047
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "off",
+      "repeat": 5,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Orchid tray reminder",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Orchid tray reminder"
+      ],
+      "seconds_to_worker_entry": [
+        1.797
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Orchid tray reminder",
+          "payload": "Remind the user to rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray reminder"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set the reminder for every other Monday starting 2 Jun 2031 at 08:15 UTC.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray reminder"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set the reminder for every other Monday starting 2 Jun 2031 at 08:15 UTC."
+      ],
+      "usage": [
+        {
+          "input": 3571,
+          "cached": 2560,
+          "output": 66,
+          "usd": 0.0041575
+        },
+        {
+          "input": 2111,
+          "cached": 0,
+          "output": 82,
+          "usd": 0.0065075
+        },
+        {
+          "input": 2376,
+          "cached": 0,
+          "output": 99,
+          "usd": 0.007425
+        },
+        {
+          "input": 3499,
+          "cached": 2688,
+          "output": 47,
+          "usd": 0.0034045
+        },
+        {
+          "input": 3626,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003062
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "on",
+      "repeat": 5,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Monday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Monday."
+      ],
+      "usage": [
+        {
+          "input": 3307,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0028675
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "off",
+      "repeat": 6,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "32b0ea1b28dfff5b4e47feaf791408d7b84c7bbef35f5c4cd4c7cc56b95cd100",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "626eb0dae824f505cdb6f311e98b485fb9348324e5c6ef1078925f884524a907",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "orchid_calendar_question",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Monday.",
+          "sent_at_reply": [],
+          "starts_at_reply": [],
+          "reminder_count": 3,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "Monday."
+      ],
+      "usage": [
+        {
+          "input": 3329,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0029225
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_user",
+          "kind": "answer"
+        }
+      ],
+      "arm": "on",
+      "repeat": 6,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "984948bceb0b96cafc42f6acd07f1492508ef9d807b690cc46372454bf1b9f01",
+        "tools_sha256": "c1c6695e8272c3b2e1e00331ac9c1704ee90cc2ef24f0382a567cbad86b83246"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Recurring reminder / orchid trays",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        },
+        {
+          "owner": "Recurring reminder / orchid trays",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 4,
+                "payload": "Rotate the orchid trays.",
+                "start_time": "2031-06-02T08:15:00Z",
+                "next_trigger": "2031-06-02T08:15:00Z",
+                "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Recurring reminder / orchid trays"
+      ],
+      "seconds_to_worker_entry": [
+        1.945
+      ],
+      "worker_tools": [
+        "createTrigger",
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Recurring reminder / orchid trays",
+          "payload": "Rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Recurring reminder / orchid trays"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.\n\nNext run: 2 June 2031 at 08:15 UTC.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Recurring reminder / orchid trays"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set it for every other Monday at 08:15 UTC, starting 2 June 2031.\n\nNext run: 2 June 2031 at 08:15 UTC."
+      ],
+      "usage": [
+        {
+          "input": 3549,
+          "cached": 2560,
+          "output": 66,
+          "usd": 0.0041025
+        },
+        {
+          "input": 2115,
+          "cached": 0,
+          "output": 138,
+          "usd": 0.0073575
+        },
+        {
+          "input": 2431,
+          "cached": 0,
+          "output": 41,
+          "usd": 0.0066925
+        },
+        {
+          "input": 2653,
+          "cached": 0,
+          "output": 99,
+          "usd": 0.0081175
+        },
+        {
+          "input": 3481,
+          "cached": 2688,
+          "output": 65,
+          "usd": 0.0036295
+        },
+        {
+          "input": 3644,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003107
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "off",
+      "repeat": 6,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b0972ed16d10475ace937bbf4619c5e3eb6e0600e9403c328668b2bc6097339b",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "user_input_sha256": "441a4b9dccf426ff8e55e0bd27d1cb235f4c622393c159e841e976f340edfec6",
+        "system_sha256": "9c4fb48215a2ad72ea8965160eebe39a06512431c22dd3df32fd64fcab4b2848",
+        "tools_sha256": "641d6f95fa783a09a3ac32f63aa979190347737d7772a56d04d2b258893dcd67"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Orchid tray rotation reminder",
+          "tool": "createTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 4,
+            "status": "active",
+            "next_trigger": "2031-06-02T08:15:00Z",
+            "start_time": "2031-06-02T08:15:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"
+          }
+        }
+      ],
+      "case": "orchid_rotation",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true,
+        "confirmed_after_write": true
+      },
+      "pass": true,
+      "starts": [
+        "Orchid tray rotation reminder"
+      ],
+      "seconds_to_worker_entry": [
+        2.404
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Orchid tray rotation reminder",
+          "payload": "Remind the user to rotate the orchid trays.",
+          "start_time": "2031-06-02T08:15:00Z",
+          "next_trigger": "2031-06-02T08:15:00Z",
+          "recurrence_rule": "DTSTART:20310602T081500Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:00:00Z",
+          "updated_at": "2026-12-04T09:00:00Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray rotation reminder"
+          ],
+          "reminder_count": 3,
+          "provider_calls": 0
+        },
+        {
+          "text": "Done. I\u2019ve set the reminder for every other Monday at 08:15 UTC, starting 2 June 2031.",
+          "sent_at_reply": [],
+          "starts_at_reply": [
+            "Orchid tray rotation reminder"
+          ],
+          "reminder_count": 4,
+          "provider_calls": 0
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I\u2019ve set the reminder for every other Monday at 08:15 UTC, starting 2 June 2031."
+      ],
+      "usage": [
+        {
+          "input": 3571,
+          "cached": 2560,
+          "output": 84,
+          "usd": 0.0044275
+        },
+        {
+          "input": 2147,
+          "cached": 0,
+          "output": 82,
+          "usd": 0.0065975
+        },
+        {
+          "input": 2412,
+          "cached": 0,
+          "output": 121,
+          "usd": 0.007845
+        },
+        {
+          "input": 3522,
+          "cached": 2688,
+          "output": 48,
+          "usd": 0.003477
+        },
+        {
+          "input": 3651,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0031245
+        }
+      ],
+      "provider_events": [],
+      "user_turn_decisions": [
+        {
+          "tool": "send_message_to_agent",
+          "kind": null
+        }
+      ],
+      "arm": "on",
+      "repeat": 6,
+      "size": 500,
+      "order": 1
+    }
+  ],
+  "estimated_usd": 0.34368849999999995,
+  "control_sha256": "5809f69def4b1db5a9f4159836261de1a0cbbfcb9c70abef4c04b27ba7000c4f",
+  "records_only": false,
+  "evaluator_sha256_final": "c61968a04057b1ff370ef00df2e39be9fa6a4a1cef43c971234869ba93645f8b",
+  "incomplete_attempts": []
+}

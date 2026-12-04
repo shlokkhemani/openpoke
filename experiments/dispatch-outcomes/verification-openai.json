@@ -1,0 +1,381 @@
+{
+  "base": "d54040bb6e4e2b1a9b4a27ee1d0ca5d99b8a6d50",
+  "model": "gpt-5.4-2026-03-05",
+  "repeats": 1,
+  "fixtures_sha256": "2ea1e31cc6bd2396ceca2043bfcffb0cc730fc4423448b017a8313e201e60522",
+  "trials": [
+    {
+      "case": "reminder",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        2.169
+      ],
+      "worker_tools": [
+        "updateTrigger",
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The recurring kiln inspection reminder is paused for now, and the glaze inventory reminder wasn\u2019t touched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The recurring kiln inspection reminder is paused for now, and the glaze inventory reminder wasn\u2019t touched."
+      ],
+      "usage": [
+        {
+          "input": 3384,
+          "cached": 2560,
+          "output": 50,
+          "usd": 0.00345
+        },
+        {
+          "input": 2113,
+          "cached": 0,
+          "output": 114,
+          "usd": 0.0069925
+        },
+        {
+          "input": 2522,
+          "cached": 0,
+          "output": 92,
+          "usd": 0.007685
+        },
+        {
+          "input": 3442,
+          "cached": 0,
+          "output": 43,
+          "usd": 0.00925
+        },
+        {
+          "input": 3561,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0028995
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "fresh_lookup",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [
+        "Studio inspections"
+      ],
+      "seconds_to_worker_entry": [
+        2.606
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Yep \u2014 it\u2019s enabled.\n\nCurrent setting:\n- Status: active\n- Runs: weekly\n- Next run: 2026-12-11 09:38:45 UTC\n- Timezone: UTC\n- Last error: none",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Yep \u2014 it\u2019s enabled.\n\nCurrent setting:\n- Status: active\n- Runs: weekly\n- Next run: 2026-12-11 09:38:45 UTC\n- Timezone: UTC\n- Last error: none"
+      ],
+      "usage": [
+        {
+          "input": 3387,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0030675
+        },
+        {
+          "input": 3583,
+          "cached": 2560,
+          "output": 41,
+          "usd": 0.0038125
+        },
+        {
+          "input": 2094,
+          "cached": 0,
+          "output": 60,
+          "usd": 0.006135
+        },
+        {
+          "input": 2324,
+          "cached": 1664,
+          "output": 146,
+          "usd": 0.004256
+        },
+        {
+          "input": 3498,
+          "cached": 2688,
+          "output": 74,
+          "usd": 0.003807
+        },
+        {
+          "input": 3682,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003202
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "send_revision",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.201
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3295,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.0028225
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "ambiguous",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which one do you want me to send \u2014 the Monday draft (r-401) or the Friday draft (r-402)?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one do you want me to send \u2014 the Monday draft (r-401) or the Friday draft (r-402)?"
+      ],
+      "usage": [
+        {
+          "input": 3288,
+          "cached": 2560,
+          "output": 50,
+          "usd": 0.00321
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "decline",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Perfect. I\u2019ll leave both drafts untouched for now.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Perfect. I\u2019ll leave both drafts untouched for now."
+      ],
+      "usage": [
+        {
+          "input": 3241,
+          "cached": 2560,
+          "output": 36,
+          "usd": 0.0028825
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "inventory",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "You\u2019ve got 500 saved workers, and none are running right now.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "You\u2019ve got 500 saved workers, and none are running right now."
+      ],
+      "usage": [
+        {
+          "input": 3243,
+          "cached": 2560,
+          "output": 14,
+          "usd": 0.0025575
+        },
+        {
+          "input": 3308,
+          "cached": 2560,
+          "output": 37,
+          "usd": 0.003065
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    }
+  ],
+  "candidate_server_sha256": "bdb037e5526f765cc498f18c7d36b0cae760e44dbc43c3788394db3c717b23be",
+  "max_usd": 0.5,
+  "spent_or_reserved_usd": 0.414372
+}

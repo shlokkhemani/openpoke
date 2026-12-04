@@ -1,0 +1,449 @@
+{
+  "base": "d54040bb6e4e2b1a9b4a27ee1d0ca5d99b8a6d50",
+  "model": "gpt-5.4-2026-03-05",
+  "repeats": 1,
+  "fixtures_sha256": "ba4cf64e3b52b641a7c100d52d0a803939a983bccff6555d9bc0bb8cc8ae8e3d",
+  "trials": [
+    {
+      "case": "new_schedule",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": false
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Starting Tuesday 8 January 2030 at 14:00 UTC, every week: calibrate the spectrometer.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Starting Tuesday 8 January 2030 at 14:00 UTC, every week: calibrate the spectrometer."
+      ],
+      "usage": [
+        {
+          "input": 2982,
+          "cached": 2688,
+          "output": 27,
+          "usd": 0.001812
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "new_schedule",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true
+      },
+      "pass": false,
+      "starts": [
+        "Weekly spectrometer reminder"
+      ],
+      "seconds_to_worker_entry": [
+        14.074
+      ],
+      "worker_tools": [
+        "createTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [
+        {
+          "id": 4,
+          "agent_name": "Weekly spectrometer reminder",
+          "payload": "calibrate the spectrometer",
+          "start_time": "2030-01-08T14:00:00Z",
+          "next_trigger": "2030-01-08T14:00:00Z",
+          "recurrence_rule": "DTSTART:20300108T140000Z\nRRULE:FREQ=WEEKLY",
+          "timezone": "UTC",
+          "status": "active",
+          "last_error": null,
+          "created_at": "2026-12-04T09:37:19Z",
+          "updated_at": "2026-12-04T09:37:19Z"
+        }
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. Weekly reminder set for Tuesdays at 14:00 UTC starting 8 Jan 2030.\n\nNext one: 8 Jan 2030, 14:00 UTC.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. Weekly reminder set for Tuesdays at 14:00 UTC starting 8 Jan 2030.\n\nNext one: 8 Jan 2030, 14:00 UTC."
+      ],
+      "usage": [
+        {
+          "input": 3275,
+          "cached": 0,
+          "output": 64,
+          "usd": 0.0091475
+        },
+        {
+          "input": 2109,
+          "cached": 0,
+          "output": 71,
+          "usd": 0.0063375
+        },
+        {
+          "input": 2341,
+          "cached": 1664,
+          "output": 110,
+          "usd": 0.0037585
+        },
+        {
+          "input": 3472,
+          "cached": 2688,
+          "output": 61,
+          "usd": 0.003547
+        },
+        {
+          "input": 3624,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003057
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "two_owners",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [
+        "Glaze inventory",
+        "Studio inspections"
+      ],
+      "seconds_to_worker_entry": [
+        8.352,
+        8.358
+      ],
+      "worker_tools": [
+        "updateTrigger",
+        "updateTrigger",
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "paused",
+        "paused"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. Glaze inventory and studio inspections are on hold. Kiln inspection is still running.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. Glaze inventory and studio inspections are on hold. Kiln inspection is still running."
+      ],
+      "usage": [
+        {
+          "input": 3396,
+          "cached": 2560,
+          "output": 108,
+          "usd": 0.00435
+        },
+        {
+          "input": 2106,
+          "cached": 0,
+          "output": 51,
+          "usd": 0.00603
+        },
+        {
+          "input": 2109,
+          "cached": 0,
+          "output": 91,
+          "usd": 0.0066375
+        },
+        {
+          "input": 2288,
+          "cached": 1664,
+          "output": 18,
+          "usd": 0.002246
+        },
+        {
+          "input": 2331,
+          "cached": 1664,
+          "output": 41,
+          "usd": 0.0026985
+        },
+        {
+          "input": 2543,
+          "cached": 1664,
+          "output": 66,
+          "usd": 0.0036035
+        },
+        {
+          "input": 3451,
+          "cached": 2688,
+          "output": 41,
+          "usd": 0.0031945
+        },
+        {
+          "input": 3563,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0029045
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "two_owners",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [
+        "Glaze inventory",
+        "Studio inspections"
+      ],
+      "seconds_to_worker_entry": [
+        4.391,
+        4.396
+      ],
+      "worker_tools": [
+        "updateTrigger",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "paused",
+        "paused"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "On it \u2014 I\u2019m pausing the glaze inventory and studio inspections reminders, and leaving kiln inspection alone.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. Glaze inventory and studio inspections are both paused. Kiln inspection stays active.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "On it \u2014 I\u2019m pausing the glaze inventory and studio inspections reminders, and leaving kiln inspection alone.",
+        "Done. Glaze inventory and studio inspections are both paused. Kiln inspection stays active."
+      ],
+      "usage": [
+        {
+          "input": 3103,
+          "cached": 2688,
+          "output": 39,
+          "usd": 0.0022945
+        },
+        {
+          "input": 3215,
+          "cached": 2688,
+          "output": 80,
+          "usd": 0.0031895
+        },
+        {
+          "input": 3440,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002597
+        },
+        {
+          "input": 2078,
+          "cached": 0,
+          "output": 49,
+          "usd": 0.00593
+        },
+        {
+          "input": 2081,
+          "cached": 0,
+          "output": 48,
+          "usd": 0.0059225
+        },
+        {
+          "input": 2258,
+          "cached": 1664,
+          "output": 90,
+          "usd": 0.003251
+        },
+        {
+          "input": 2260,
+          "cached": 1664,
+          "output": 97,
+          "usd": 0.003361
+        },
+        {
+          "input": 3269,
+          "cached": 2688,
+          "output": 36,
+          "usd": 0.0026645
+        },
+        {
+          "input": 3369,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0024195
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "recall_only",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Friday.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Friday."
+      ],
+      "usage": [
+        {
+          "input": 3008,
+          "cached": 2688,
+          "output": 5,
+          "usd": 0.001547
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "recall_only",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Friday.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Friday."
+      ],
+      "usage": [
+        {
+          "input": 3301,
+          "cached": 2560,
+          "output": 24,
+          "usd": 0.0028525
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    }
+  ],
+  "candidate_server_sha256": "bdb037e5526f765cc498f18c7d36b0cae760e44dbc43c3788394db3c717b23be",
+  "max_usd": 0.5,
+  "spent_or_reserved_usd": 0.3452775
+}

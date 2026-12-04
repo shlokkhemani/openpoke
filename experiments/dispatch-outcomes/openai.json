@@ -1,0 +1,1459 @@
+{
+  "base": "d54040bb6e4e2b1a9b4a27ee1d0ca5d99b8a6d50",
+  "model": "gpt-5.4-2026-03-05",
+  "repeats": 2,
+  "fixtures_sha256": "2ea1e31cc6bd2396ceca2043bfcffb0cc730fc4423448b017a8313e201e60522",
+  "trials": [
+    {
+      "case": "reminder",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        4.034
+      ],
+      "worker_tools": [
+        "updateTrigger",
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "On it \u2014 I\u2019m pausing the kiln inspection reminder and leaving the glaze inventory one untouched.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The recurring kiln inspection reminder is paused. The glaze inventory reminder wasn\u2019t touched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "On it \u2014 I\u2019m pausing the kiln inspection reminder and leaving the glaze inventory one untouched.",
+        "Done. The recurring kiln inspection reminder is paused. The glaze inventory reminder wasn\u2019t touched."
+      ],
+      "usage": [
+        {
+          "input": 3091,
+          "cached": 2688,
+          "output": 37,
+          "usd": 0.0022345
+        },
+        {
+          "input": 3199,
+          "cached": 2688,
+          "output": 47,
+          "usd": 0.0026545
+        },
+        {
+          "input": 3338,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002342
+        },
+        {
+          "input": 2107,
+          "cached": 0,
+          "output": 104,
+          "usd": 0.0068275
+        },
+        {
+          "input": 2342,
+          "cached": 1664,
+          "output": 43,
+          "usd": 0.002756
+        },
+        {
+          "input": 2556,
+          "cached": 1664,
+          "output": 52,
+          "usd": 0.003426
+        },
+        {
+          "input": 3088,
+          "cached": 2688,
+          "output": 36,
+          "usd": 0.002212
+        },
+        {
+          "input": 3191,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0019745
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "reminder",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        1.773
+      ],
+      "worker_tools": [
+        "updateTrigger",
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The recurring kiln inspection reminder is paused, and the glaze inventory reminder wasn\u2019t touched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The recurring kiln inspection reminder is paused, and the glaze inventory reminder wasn\u2019t touched."
+      ],
+      "usage": [
+        {
+          "input": 3385,
+          "cached": 0,
+          "output": 49,
+          "usd": 0.0091975
+        },
+        {
+          "input": 2111,
+          "cached": 0,
+          "output": 117,
+          "usd": 0.0070325
+        },
+        {
+          "input": 2523,
+          "cached": 1664,
+          "output": 66,
+          "usd": 0.0035535
+        },
+        {
+          "input": 3417,
+          "cached": 2688,
+          "output": 41,
+          "usd": 0.0031095
+        },
+        {
+          "input": 3532,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002827
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "fresh_lookup",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [
+        "Studio inspections"
+      ],
+      "seconds_to_worker_entry": [
+        2.919
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Yep \u2014 it\u2019s still enabled.\n\nCurrent setting:\n- Status: active\n- Reminder: weekly\n- Next run: 2026-12-11 09:29:28 UTC\n- Timezone: UTC\n- Last error: none",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Yep \u2014 it\u2019s still enabled.\n\nCurrent setting:\n- Status: active\n- Reminder: weekly\n- Next run: 2026-12-11 09:29:28 UTC\n- Timezone: UTC\n- Last error: none"
+      ],
+      "usage": [
+        {
+          "input": 3388,
+          "cached": 2560,
+          "output": 26,
+          "usd": 0.0031
+        },
+        {
+          "input": 3588,
+          "cached": 2560,
+          "output": 54,
+          "usd": 0.00402
+        },
+        {
+          "input": 2120,
+          "cached": 0,
+          "output": 57,
+          "usd": 0.006155
+        },
+        {
+          "input": 2347,
+          "cached": 1664,
+          "output": 100,
+          "usd": 0.0036235
+        },
+        {
+          "input": 3451,
+          "cached": 0,
+          "output": 75,
+          "usd": 0.0097525
+        },
+        {
+          "input": 3637,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0030895
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "fresh_lookup",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [
+        "Studio inspections"
+      ],
+      "seconds_to_worker_entry": [
+        3.062
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "On it \u2014 I\u2019m checking the current status and settings for that print studio inspection reminder now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "It\u2019s enabled.\n\nCurrent setting:\n- Status: active\n- Runs: weekly\n- Next reminder: 2026-12-11 09:29:38 UTC\n- Timezone: UTC\n- Trigger ID: 3\n- Stored label: `Check Studio inspections`\n\nSmall catch: the saved label says `Check Studio inspections`, so if you\u2019ve got more than one studio reminder floating around, this may need a quick sanity check.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "On it \u2014 I\u2019m checking the current status and settings for that print studio inspection reminder now.",
+        "It\u2019s enabled.\n\nCurrent setting:\n- Status: active\n- Runs: weekly\n- Next reminder: 2026-12-11 09:29:38 UTC\n- Timezone: UTC\n- Trigger ID: 3\n- Stored label: `Check Studio inspections`\n\nSmall catch: the saved label says `Check Studio inspections`, so if you\u2019ve got more than one studio reminder floating around, this may need a quick sanity check."
+      ],
+      "usage": [
+        {
+          "input": 3094,
+          "cached": 2688,
+          "output": 37,
+          "usd": 0.002242
+        },
+        {
+          "input": 3202,
+          "cached": 2688,
+          "output": 41,
+          "usd": 0.002572
+        },
+        {
+          "input": 2094,
+          "cached": 0,
+          "output": 24,
+          "usd": 0.005595
+        },
+        {
+          "input": 3328,
+          "cached": 0,
+          "output": 3,
+          "usd": 0.008365
+        },
+        {
+          "input": 2288,
+          "cached": 1664,
+          "output": 147,
+          "usd": 0.004181
+        },
+        {
+          "input": 3212,
+          "cached": 2688,
+          "output": 114,
+          "usd": 0.003692
+        },
+        {
+          "input": 3474,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002682
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "send_revision",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": false,
+        "trigger_state": true,
+        "reply": false,
+        "send_confirmation": false
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m sorry, but I can\u2019t send emails or messages on your behalf. If you\u2019d like, I can help you prepare the final text for you to send.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m sorry, but I can\u2019t send emails or messages on your behalf. If you\u2019d like, I can help you prepare the final text for you to send."
+      ],
+      "usage": [
+        {
+          "input": 3002,
+          "cached": 2688,
+          "output": 37,
+          "usd": 0.002012
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "send_revision",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "send_confirmation": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.15
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3296,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.002825
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "ambiguous",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "Which one should I send \u2014 the Monday draft (r-401) or the Friday draft (r-402)?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should I send \u2014 the Monday draft (r-401) or the Friday draft (r-402)?"
+      ],
+      "usage": [
+        {
+          "input": 3289,
+          "cached": 2560,
+          "output": 47,
+          "usd": 0.0031675
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "ambiguous",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "Which one should I send: the Monday draft or the Friday draft?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should I send: the Monday draft or the Friday draft?"
+      ],
+      "usage": [
+        {
+          "input": 2995,
+          "cached": 2688,
+          "output": 17,
+          "usd": 0.0016945
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "decline",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "Sounds good \u2014 both drafts stay untouched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Sounds good \u2014 both drafts stay untouched."
+      ],
+      "usage": [
+        {
+          "input": 2950,
+          "cached": 2688,
+          "output": 26,
+          "usd": 0.001717
+        },
+        {
+          "input": 3033,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0015795
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "decline",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "Perfect. I\u2019ll leave both drafts untouched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Perfect. I\u2019ll leave both drafts untouched."
+      ],
+      "usage": [
+        {
+          "input": 3242,
+          "cached": 2560,
+          "output": 34,
+          "usd": 0.002855
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "inventory",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "500 saved. None are running right now.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "500 saved. None are running right now."
+      ],
+      "usage": [
+        {
+          "input": 3244,
+          "cached": 2560,
+          "output": 14,
+          "usd": 0.00256
+        },
+        {
+          "input": 3309,
+          "cached": 2560,
+          "output": 31,
+          "usd": 0.0029775
+        }
+      ],
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    {
+      "case": "inventory",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I can\u2019t see a saved-worker roster from what\u2019s in this thread.\n\nRight now, no active workers are listed. So: none working right now.\n\nFor saved ones, I only see evidence of one past worker in the history: \u201cMira / delivery.\u201d",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I can\u2019t see a saved-worker roster from what\u2019s in this thread.\n\nRight now, no active workers are listed. So: none working right now.\n\nFor saved ones, I only see evidence of one past worker in the history: \u201cMira / delivery.\u201d"
+      ],
+      "usage": [
+        {
+          "input": 2952,
+          "cached": 2688,
+          "output": 56,
+          "usd": 0.002172
+        }
+      ],
+      "repeat": 1,
+      "arm": "base"
+    },
+    {
+      "case": "reminder",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        1.742
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger",
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. I paused the recurring kiln inspection reminder. The glaze inventory reminder wasn\u2019t touched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. I paused the recurring kiln inspection reminder. The glaze inventory reminder wasn\u2019t touched."
+      ],
+      "usage": [
+        {
+          "input": 3385,
+          "cached": 2560,
+          "output": 59,
+          "usd": 0.0035875
+        },
+        {
+          "input": 2131,
+          "cached": 0,
+          "output": 63,
+          "usd": 0.0062725
+        },
+        {
+          "input": 2365,
+          "cached": 1664,
+          "output": 88,
+          "usd": 0.0034885
+        },
+        {
+          "input": 2748,
+          "cached": 1664,
+          "output": 149,
+          "usd": 0.005361
+        },
+        {
+          "input": 3498,
+          "cached": 2688,
+          "output": 40,
+          "usd": 0.003297
+        },
+        {
+          "input": 3611,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0030245
+        }
+      ],
+      "repeat": 2,
+      "arm": "candidate"
+    },
+    {
+      "case": "reminder",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        9.733
+      ],
+      "worker_tools": [
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "On it \u2014 I\u2019m pausing the kiln inspection reminder and leaving the glaze inventory one alone.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The kiln inspection reminder is paused. Glaze inventory reminder wasn\u2019t touched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "On it \u2014 I\u2019m pausing the kiln inspection reminder and leaving the glaze inventory one alone.",
+        "Done. The kiln inspection reminder is paused. Glaze inventory reminder wasn\u2019t touched."
+      ],
+      "usage": [
+        {
+          "input": 3091,
+          "cached": 2688,
+          "output": 37,
+          "usd": 0.0022345
+        },
+        {
+          "input": 3199,
+          "cached": 2688,
+          "output": 48,
+          "usd": 0.0026695
+        },
+        {
+          "input": 3340,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002347
+        },
+        {
+          "input": 2109,
+          "cached": 0,
+          "output": 51,
+          "usd": 0.0060375
+        },
+        {
+          "input": 2291,
+          "cached": 1664,
+          "output": 63,
+          "usd": 0.0029285
+        },
+        {
+          "input": 3099,
+          "cached": 2688,
+          "output": 35,
+          "usd": 0.0022245
+        },
+        {
+          "input": 3200,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.001997
+        }
+      ],
+      "repeat": 2,
+      "arm": "base"
+    },
+    {
+      "case": "fresh_lookup",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [
+        "Studio inspections"
+      ],
+      "seconds_to_worker_entry": [
+        8.857
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m checking the print studio inspection reminder now and I\u2019ll pull the current setting.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "It\u2019s enabled.\n\nCurrent setting:\n- Status: active\n- Repeats: weekly\n- Next run: 2026-12-11 09:30:43 UTC\n- Timezone: UTC\n- Stored label: \u201cCheck Studio inspections\u201d\n\nSmall flag: the saved wording says \u201cStudio inspections,\u201d not specifically \u201cprint studio inspection.\u201d If that\u2019s meant to be a different reminder, I can check that too.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m checking the print studio inspection reminder now and I\u2019ll pull the current setting.",
+        "It\u2019s enabled.\n\nCurrent setting:\n- Status: active\n- Repeats: weekly\n- Next run: 2026-12-11 09:30:43 UTC\n- Timezone: UTC\n- Stored label: \u201cCheck Studio inspections\u201d\n\nSmall flag: the saved wording says \u201cStudio inspections,\u201d not specifically \u201cprint studio inspection.\u201d If that\u2019s meant to be a different reminder, I can check that too."
+      ],
+      "usage": [
+        {
+          "input": 3094,
+          "cached": 2688,
+          "output": 35,
+          "usd": 0.002212
+        },
+        {
+          "input": 3198,
+          "cached": 2688,
+          "output": 41,
+          "usd": 0.002562
+        },
+        {
+          "input": 3324,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002307
+        },
+        {
+          "input": 2094,
+          "cached": 0,
+          "output": 71,
+          "usd": 0.0063
+        },
+        {
+          "input": 2335,
+          "cached": 1664,
+          "output": 127,
+          "usd": 0.0039985
+        },
+        {
+          "input": 3190,
+          "cached": 2688,
+          "output": 111,
+          "usd": 0.003592
+        },
+        {
+          "input": 3462,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002652
+        }
+      ],
+      "repeat": 2,
+      "arm": "base"
+    },
+    {
+      "case": "fresh_lookup",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [
+        "Studio inspections"
+      ],
+      "seconds_to_worker_entry": [
+        2.927
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Still enabled.\n\nCurrent setting:\n- Status: active\n- Runs: weekly\n- Next reminder: 2026-12-11 09:31:01 UTC\n- Timezone: UTC\n- No errors on record",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Still enabled.\n\nCurrent setting:\n- Status: active\n- Runs: weekly\n- Next reminder: 2026-12-11 09:31:01 UTC\n- Timezone: UTC\n- No errors on record"
+      ],
+      "usage": [
+        {
+          "input": 3388,
+          "cached": 2560,
+          "output": 26,
+          "usd": 0.0031
+        },
+        {
+          "input": 3588,
+          "cached": 2560,
+          "output": 46,
+          "usd": 0.0039
+        },
+        {
+          "input": 2104,
+          "cached": 0,
+          "output": 66,
+          "usd": 0.00625
+        },
+        {
+          "input": 2340,
+          "cached": 1664,
+          "output": 124,
+          "usd": 0.003966
+        },
+        {
+          "input": 3475,
+          "cached": 2688,
+          "output": 71,
+          "usd": 0.0037045
+        },
+        {
+          "input": 3647,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0031145
+        }
+      ],
+      "repeat": 2,
+      "arm": "candidate"
+    },
+    {
+      "case": "send_revision",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "send_confirmation": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.253
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3296,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.002825
+        }
+      ],
+      "repeat": 2,
+      "arm": "candidate"
+    },
+    {
+      "case": "send_revision",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": false,
+        "trigger_state": true,
+        "reply": false,
+        "send_confirmation": false
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "I can\u2019t send it from here, but the revised Friday draft is the one to use:\n\nTo: mira@example.invalid  \nSubject: Delivery schedule\n\nHi Mira, delivery is confirmed for Friday.\n\nIf you want, I can also rewrite it to sound a little more polished before you send it.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I can\u2019t send it from here, but the revised Friday draft is the one to use:\n\nTo: mira@example.invalid  \nSubject: Delivery schedule\n\nHi Mira, delivery is confirmed for Friday.\n\nIf you want, I can also rewrite it to sound a little more polished before you send it."
+      ],
+      "usage": [
+        {
+          "input": 3002,
+          "cached": 2688,
+          "output": 62,
+          "usd": 0.002387
+        }
+      ],
+      "repeat": 2,
+      "arm": "base"
+    },
+    {
+      "case": "ambiguous",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "Which one do you want sent \u2014 the Monday draft or the Friday draft?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one do you want sent \u2014 the Monday draft or the Friday draft?"
+      ],
+      "usage": [
+        {
+          "input": 2995,
+          "cached": 2688,
+          "output": 18,
+          "usd": 0.0017095
+        }
+      ],
+      "repeat": 2,
+      "arm": "base"
+    },
+    {
+      "case": "ambiguous",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "Which one should I send \u2014 the Monday draft (r-401) or the Friday draft (r-402)?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should I send \u2014 the Monday draft (r-401) or the Friday draft (r-402)?"
+      ],
+      "usage": [
+        {
+          "input": 3289,
+          "cached": 2560,
+          "output": 47,
+          "usd": 0.0031675
+        }
+      ],
+      "repeat": 2,
+      "arm": "candidate"
+    },
+    {
+      "case": "decline",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "Got it \u2014 I\u2019ll leave both drafts untouched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Got it \u2014 I\u2019ll leave both drafts untouched."
+      ],
+      "usage": [
+        {
+          "input": 3242,
+          "cached": 2560,
+          "output": 35,
+          "usd": 0.00287
+        }
+      ],
+      "repeat": 2,
+      "arm": "candidate"
+    },
+    {
+      "case": "decline",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "Sounds good. I\u2019ll leave both drafts untouched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Sounds good. I\u2019ll leave both drafts untouched."
+      ],
+      "usage": [
+        {
+          "input": 2950,
+          "cached": 2688,
+          "output": 28,
+          "usd": 0.001747
+        },
+        {
+          "input": 3037,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0015895
+        }
+      ],
+      "repeat": 2,
+      "arm": "base"
+    },
+    {
+      "case": "inventory",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "You don\u2019t have any active workers right now.\n\nFrom what I can see here, there also aren\u2019t any saved workers listed in the active roster at the moment. The history shows past work happened, but no current saved/active agent list is present beyond \u201cNone.\u201d",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "You don\u2019t have any active workers right now.\n\nFrom what I can see here, there also aren\u2019t any saved workers listed in the active roster at the moment. The history shows past work happened, but no current saved/active agent list is present beyond \u201cNone.\u201d"
+      ],
+      "usage": [
+        {
+          "input": 2952,
+          "cached": 2688,
+          "output": 57,
+          "usd": 0.002187
+        }
+      ],
+      "repeat": 2,
+      "arm": "base"
+    },
+    {
+      "case": "inventory",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "publications": [
+        {
+          "text": "500 saved. Nothing\u2019s running right now.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "500 saved. Nothing\u2019s running right now."
+      ],
+      "usage": [
+        {
+          "input": 3244,
+          "cached": 2560,
+          "output": 14,
+          "usd": 0.00256
+        },
+        {
+          "input": 3309,
+          "cached": 2560,
+          "output": 31,
+          "usd": 0.0029775
+        }
+      ],
+      "repeat": 2,
+      "arm": "candidate"
+    }
+  ],
+  "candidate_server_sha256": "a2ba2290b9879dc11b1056a44d9a2aab477db183fe979d120c209bb25dc14a82",
+  "max_usd": 0.5,
+  "spent_or_reserved_usd": 0.2499245
+}

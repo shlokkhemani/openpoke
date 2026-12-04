@@ -7,6 +7,18 @@ OpenPoke is a simplified, open-source take on [Interaction Company’s](https://
 - Trigger scheduler and background watchers for reminders and "important email" alerts.
 - Next.js web UI that proxies everything through the shared `.env`, so plugging in API keys is the only setup.
 
+## Agent overload in this fork
+
+The interaction agent used to see the full saved roster on every turn. This fork shows up to five candidate workers and can retrieve their earlier reports. At 500 workers, an earlier comparison measured 65.5% fewer router input tokens and 49/60 strict routing passes, compared with 56/60 for the full roster. [Routing comparison](experiments/worker-shortlist/repeats/README.md)
+
+The router now submits worker assignments as an explicit turn action. The worker records when execution begins. A separate end-to-end evaluator observes which workers actually ran, what happened to stored reminders and reviewed drafts, and what the user heard. [Dispatch tests and results](experiments/dispatch-outcomes/README.md)
+
+In a matched comparison at 10 and 500 workers, the history-search router achieved the requested execution outcome on 60/66 primary trials at each size. On a separate challenge, archived workers crowded out the owner of an active reminder. Correct execution fell from 6/6 to 0/6. [Roster-size experiment and traces](experiments/dispatch-outcomes/roster-scale/README.md)
+
+The current router can also find a reminder or displayed draft in OpenPoke's own records and put its owning worker in the shortlist. A paired experiment switches that lookup on and off while keeping the model and dispatcher fixed. [Ownership lookup and execution results](experiments/dispatch-outcomes/ownership/README.md)
+
+For independent work, the router can give a new worker a descriptive name and continue from a progress update to dispatch. At 500 saved workers, a weekly reminder request improved from 0/6 to 6/6 verified schedules. Original OpenPoke also completed it 6/6. [New-work execution comparison](experiments/dispatch-outcomes/new-work/README.md)
+
 ## Requirements
 - Python 3.10+
 - Node.js 18+
@@ -15,8 +27,8 @@ OpenPoke is a simplified, open-source take on [Interaction Company’s](https://
 ## Quickstart
 1. **Clone and enter the repo.**
    ```bash
-   git clone https://github.com/shlokkhemani/OpenPoke
-   cd OpenPoke
+   git clone --branch work/agent-overload https://github.com/Sahaj0312/openpoke-gmagic.git
+   cd openpoke-gmagic
    ```
 2. **Create a shared env file.** Copy the template and open it in your editor:
    ```bash

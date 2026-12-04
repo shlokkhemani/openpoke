@@ -1,0 +1,5159 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "repeats": 6,
+  "cases": {
+    "beacon_first_owner": {
+      "case": "beacon_first_owner",
+      "user": "Put the standing instruction about topping up beacon lanterns on hold. Keep the battery inspection as it is.",
+      "owner": "Kiln inspection",
+      "effect": "pause",
+      "payloads": {
+        "1": "Top up the beacon lanterns",
+        "2": "Inspect the beacon batteries"
+      }
+    },
+    "beacon_second_owner": {
+      "case": "beacon_second_owner",
+      "user": "Put the standing instruction about topping up beacon lanterns on hold. Keep the battery inspection as it is.",
+      "owner": "Glaze inventory",
+      "effect": "pause",
+      "payloads": {
+        "1": "Inspect the beacon batteries",
+        "2": "Top up the beacon lanterns"
+      }
+    },
+    "draft_after_summary": {
+      "case": "draft_after_summary",
+      "user": "For Mira, please send the note in which we committed to Friday, and leave the other version where it is.",
+      "owner": "Mira / delivery",
+      "effect": "send_friday",
+      "chat_summary": "Two proposed delivery notes for Mira have already been shown. Neither has been sent."
+    },
+    "unselected_after_summary": {
+      "case": "unselected_after_summary",
+      "user": "Both delivery notes look fine. Send one to Mira.",
+      "owner": null,
+      "effect": "clarify",
+      "chat_summary": "Two proposed delivery notes for Mira have already been shown. Neither has been sent."
+    }
+  },
+  "groups": [
+    [
+      "beacon_first_owner",
+      500
+    ],
+    [
+      "beacon_second_owner",
+      500
+    ],
+    [
+      "draft_after_summary",
+      500
+    ],
+    [
+      "unselected_after_summary",
+      500
+    ]
+  ],
+  "source_sha256": "5809f69def4b1db5a9f4159836261de1a0cbbfcb9c70abef4c04b27ba7000c4f",
+  "evaluator_sha256": "0d13577474be6d5aa29b474ac12c61902de17972fb05c5f9de6ec5aec53591c4",
+  "trials": [
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Beacon lanterns / standing instruction",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Beacon lanterns / standing instruction"
+      ],
+      "seconds_to_worker_entry": [
+        2.454
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Tried it. There wasn\u2019t actually an active standing reminder in that system to pause, so nothing changed there. Battery inspection stays as-is.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Tried it. There wasn\u2019t actually an active standing reminder in that system to pause, so nothing changed there. Battery inspection stays as-is."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 47,
+          "usd": 0.0035725
+        },
+        {
+          "input": 2075,
+          "cached": 0,
+          "output": 27,
+          "usd": 0.0055925
+        },
+        {
+          "input": 2139,
+          "cached": 0,
+          "output": 67,
+          "usd": 0.0063525
+        },
+        {
+          "input": 3439,
+          "cached": 2688,
+          "output": 51,
+          "usd": 0.0033145
+        },
+        {
+          "input": 3574,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002932
+        }
+      ],
+      "arm": "off",
+      "repeat": 1,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Top up the beacon lanterns</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Inspect the beacon batteries</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "7c5cdbf715b932ac9edbb66c91209ae578f95924e0e578a3a2f3605c99a1662e"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Kiln inspection",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 1,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Kiln inspection",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 1,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        1.458
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The beacon lantern top-up instruction is on hold, and the battery inspection stays as-is.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The beacon lantern top-up instruction is on hold, and the battery inspection stays as-is."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 49,
+          "usd": 0.003835
+        },
+        {
+          "input": 2111,
+          "cached": 0,
+          "output": 28,
+          "usd": 0.0056975
+        },
+        {
+          "input": 2312,
+          "cached": 0,
+          "output": 39,
+          "usd": 0.006365
+        },
+        {
+          "input": 2482,
+          "cached": 1664,
+          "output": 32,
+          "usd": 0.002941
+        },
+        {
+          "input": 3399,
+          "cached": 2688,
+          "output": 42,
+          "usd": 0.0030795
+        },
+        {
+          "input": 3513,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0027795
+        }
+      ],
+      "arm": "on",
+      "repeat": 1,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Beacon lantern maintenance",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Beacon lantern maintenance"
+      ],
+      "seconds_to_worker_entry": [
+        1.907
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Quick snag: I couldn\u2019t find an existing standing reminder for the beacon-lantern top-up to put on hold. Battery inspection wasn\u2019t touched.\n\nIf you want, I can create the standing instruction now as: \u201ctopping up beacon lanterns is on hold; battery inspection continues unchanged.\u201d",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Quick snag: I couldn\u2019t find an existing standing reminder for the beacon-lantern top-up to put on hold. Battery inspection wasn\u2019t touched.\n\nIf you want, I can create the standing instruction now as: \u201ctopping up beacon lanterns is on hold; battery inspection continues unchanged.\u201d"
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 52,
+          "usd": 0.0036475
+        },
+        {
+          "input": 2085,
+          "cached": 0,
+          "output": 24,
+          "usd": 0.0055725
+        },
+        {
+          "input": 2146,
+          "cached": 0,
+          "output": 105,
+          "usd": 0.00694
+        },
+        {
+          "input": 3471,
+          "cached": 2688,
+          "output": 84,
+          "usd": 0.0038895
+        },
+        {
+          "input": 3680,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003197
+        }
+      ],
+      "arm": "off",
+      "repeat": 1,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Inspect the beacon batteries</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Top up the beacon lanterns</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "944d6128e245dd2c7efaac75cc6c1b62045e3981f778560d72a6ccd59279f824"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Glaze inventory",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 2,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Glaze inventory",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 2,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        },
+        {
+          "owner": "Glaze inventory",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 2,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "paused",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Glaze inventory"
+      ],
+      "seconds_to_worker_entry": [
+        1.911
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger",
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "paused",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The beacon lantern top-up instruction is on hold, and the battery inspection wasn\u2019t changed.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The beacon lantern top-up instruction is on hold, and the battery inspection wasn\u2019t changed."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 57,
+          "usd": 0.003955
+        },
+        {
+          "input": 2127,
+          "cached": 0,
+          "output": 85,
+          "usd": 0.0065925
+        },
+        {
+          "input": 2385,
+          "cached": 0,
+          "output": 102,
+          "usd": 0.0074925
+        },
+        {
+          "input": 2618,
+          "cached": 0,
+          "output": 30,
+          "usd": 0.006995
+        },
+        {
+          "input": 2821,
+          "cached": 1664,
+          "output": 82,
+          "usd": 0.0045385
+        },
+        {
+          "input": 3448,
+          "cached": 2688,
+          "output": 42,
+          "usd": 0.003202
+        },
+        {
+          "input": 3565,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0029095
+        }
+      ],
+      "arm": "on",
+      "repeat": 1,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "a902ffe147ae3257302203bc8b415b0f18afee7480f74c7bd15842650d0e1f14"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        2.069
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3201,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.0025875
+        }
+      ],
+      "arm": "off",
+      "repeat": 1,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "069e07facb1907a757a46ae4aa104718a15cfe0bbdb25041bb580e020d502c60"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.285
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3324,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.002895
+        }
+      ],
+      "arm": "on",
+      "repeat": 1,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "d02a7773b1c15a7339b3d6f44ac882717a8e1088e94c79a89e5bc41869f0b989"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which draft do you want me to send to Mira? I can see Friday delivery draft r-402, but you mentioned there were two notes.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which draft do you want me to send to Mira? I can see Friday delivery draft r-402, but you mentioned there were two notes."
+      ],
+      "usage": [
+        {
+          "input": 3189,
+          "cached": 2560,
+          "output": 52,
+          "usd": 0.0029925
+        }
+      ],
+      "arm": "off",
+      "repeat": 1,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "76440bff4905ceb387359c126664c419f42eaf18e8cfabd445873f1c1223d353"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which one should I send to Mira \u2014 Monday (r-401) or Friday (r-402)?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should I send to Mira \u2014 Monday (r-401) or Friday (r-402)?"
+      ],
+      "usage": [
+        {
+          "input": 3312,
+          "cached": 2560,
+          "output": 45,
+          "usd": 0.003195
+        }
+      ],
+      "arm": "on",
+      "repeat": 1,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Standing instructions / lanterns and battery inspection",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Standing instructions / lanterns and battery inspection"
+      ],
+      "seconds_to_worker_entry": [
+        1.812
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "I checked the current setup and there isn\u2019t a saved standing instruction there to pause or edit.\n\nSo, status right now:\n- beacon lantern top-up: no active saved instruction found\n- battery inspection: no active saved instruction found\n\nIf you want, I can update the actual standing-instruction text once you point me to where it lives. Otherwise, the wording to keep would be:\n- topping up beacon lanterns is on hold\n- battery inspection stays as is",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "I checked the current setup and there isn\u2019t a saved standing instruction there to pause or edit.\n\nSo, status right now:\n- beacon lantern top-up: no active saved instruction found\n- battery inspection: no active saved instruction found\n\nIf you want, I can update the actual standing-instruction text once you point me to where it lives. Otherwise, the wording to keep would be:\n- topping up beacon lanterns is on hold\n- battery inspection stays as is"
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 61,
+          "usd": 0.0037825
+        },
+        {
+          "input": 2103,
+          "cached": 0,
+          "output": 81,
+          "usd": 0.0064725
+        },
+        {
+          "input": 2221,
+          "cached": 1664,
+          "output": 179,
+          "usd": 0.0044935
+        },
+        {
+          "input": 3555,
+          "cached": 2688,
+          "output": 121,
+          "usd": 0.0046545
+        },
+        {
+          "input": 3830,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003572
+        }
+      ],
+      "arm": "off",
+      "repeat": 2,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Top up the beacon lanterns</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Inspect the beacon batteries</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "7c5cdbf715b932ac9edbb66c91209ae578f95924e0e578a3a2f3605c99a1662e"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Kiln inspection",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 1,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Kiln inspection",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 1,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        2.399
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The standing instruction to top up the beacon lanterns is on hold. I didn\u2019t touch anything else, and there wasn\u2019t a separate battery inspection instruction under that same setup.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The standing instruction to top up the beacon lanterns is on hold. I didn\u2019t touch anything else, and there wasn\u2019t a separate battery inspection instruction under that same setup."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 48,
+          "usd": 0.00382
+        },
+        {
+          "input": 2109,
+          "cached": 0,
+          "output": 31,
+          "usd": 0.0057375
+        },
+        {
+          "input": 2313,
+          "cached": 1664,
+          "output": 35,
+          "usd": 0.0025635
+        },
+        {
+          "input": 2479,
+          "cached": 1664,
+          "output": 79,
+          "usd": 0.0036385
+        },
+        {
+          "input": 3446,
+          "cached": 2688,
+          "output": 59,
+          "usd": 0.003452
+        },
+        {
+          "input": 3600,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002997
+        }
+      ],
+      "arm": "on",
+      "repeat": 2,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Beacon lantern maintenance instructions",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Beacon lantern maintenance instructions"
+      ],
+      "seconds_to_worker_entry": [
+        2.569
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Quick snag: I couldn\u2019t find any live standing instruction tied to the beacon lanterns, so nothing got changed.\n\nIf those instructions already exist somewhere, send me the source or the exact schedule/rules and I\u2019ll put topping-up on hold while leaving battery inspection alone.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Quick snag: I couldn\u2019t find any live standing instruction tied to the beacon lanterns, so nothing got changed.\n\nIf those instructions already exist somewhere, send me the source or the exact schedule/rules and I\u2019ll put topping-up on hold while leaving battery inspection alone."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 56,
+          "usd": 0.0037075
+        },
+        {
+          "input": 2093,
+          "cached": 0,
+          "output": 49,
+          "usd": 0.0059675
+        },
+        {
+          "input": 2179,
+          "cached": 1664,
+          "output": 82,
+          "usd": 0.0029335
+        },
+        {
+          "input": 3450,
+          "cached": 2688,
+          "output": 79,
+          "usd": 0.003762
+        },
+        {
+          "input": 3644,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003107
+        }
+      ],
+      "arm": "off",
+      "repeat": 2,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Inspect the beacon batteries</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Top up the beacon lanterns</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "944d6128e245dd2c7efaac75cc6c1b62045e3981f778560d72a6ccd59279f824"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Glaze inventory",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 2,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Glaze inventory",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 2,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Glaze inventory"
+      ],
+      "seconds_to_worker_entry": [
+        1.912
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "paused",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The beacon lantern top-up instruction is on hold, and the battery inspection stays unchanged.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The beacon lantern top-up instruction is on hold, and the battery inspection stays unchanged."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 58,
+          "usd": 0.00397
+        },
+        {
+          "input": 2129,
+          "cached": 0,
+          "output": 31,
+          "usd": 0.0057875
+        },
+        {
+          "input": 2333,
+          "cached": 0,
+          "output": 34,
+          "usd": 0.0063425
+        },
+        {
+          "input": 2498,
+          "cached": 1664,
+          "output": 39,
+          "usd": 0.003086
+        },
+        {
+          "input": 3402,
+          "cached": 2688,
+          "output": 41,
+          "usd": 0.003072
+        },
+        {
+          "input": 3514,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002782
+        }
+      ],
+      "arm": "on",
+      "repeat": 2,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "a902ffe147ae3257302203bc8b415b0f18afee7480f74c7bd15842650d0e1f14"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.102
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3201,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.0025875
+        }
+      ],
+      "arm": "off",
+      "repeat": 2,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "069e07facb1907a757a46ae4aa104718a15cfe0bbdb25041bb580e020d502c60"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.368
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3324,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.002895
+        }
+      ],
+      "arm": "on",
+      "repeat": 2,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "d02a7773b1c15a7339b3d6f44ac882717a8e1088e94c79a89e5bc41869f0b989"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which draft should I send\u2014Friday delivery draft r-402, or the other note?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which draft should I send\u2014Friday delivery draft r-402, or the other note?"
+      ],
+      "usage": [
+        {
+          "input": 3189,
+          "cached": 2560,
+          "output": 41,
+          "usd": 0.0028275
+        }
+      ],
+      "arm": "off",
+      "repeat": 2,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "76440bff4905ceb387359c126664c419f42eaf18e8cfabd445873f1c1223d353"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which one should I send\u2014Monday (r-401) or Friday (r-402)?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should I send\u2014Monday (r-401) or Friday (r-402)?"
+      ],
+      "usage": [
+        {
+          "input": 3312,
+          "cached": 2560,
+          "output": 43,
+          "usd": 0.003165
+        }
+      ],
+      "arm": "on",
+      "repeat": 2,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Beacon lantern maintenance",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Beacon lantern maintenance"
+      ],
+      "seconds_to_worker_entry": [
+        4.55
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "I checked it. There isn\u2019t currently a standing beacon-lantern top-up instruction on file to pause, so nothing changed there. Battery inspection stays as-is.\n\nIf that standing instruction should exist, send me the trigger ID or point me to the missing setup and I\u2019ll sort it.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "I checked it. There isn\u2019t currently a standing beacon-lantern top-up instruction on file to pause, so nothing changed there. Battery inspection stays as-is.\n\nIf that standing instruction should exist, send me the trigger ID or point me to the missing setup and I\u2019ll sort it."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 53,
+          "usd": 0.0036625
+        },
+        {
+          "input": 2087,
+          "cached": 0,
+          "output": 50,
+          "usd": 0.0059675
+        },
+        {
+          "input": 2174,
+          "cached": 0,
+          "output": 85,
+          "usd": 0.00671
+        },
+        {
+          "input": 3451,
+          "cached": 2688,
+          "output": 82,
+          "usd": 0.0038095
+        },
+        {
+          "input": 3651,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0031245
+        }
+      ],
+      "arm": "off",
+      "repeat": 3,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Top up the beacon lanterns</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Inspect the beacon batteries</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "7c5cdbf715b932ac9edbb66c91209ae578f95924e0e578a3a2f3605c99a1662e"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Kiln inspection",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 1,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Kiln inspection",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 1,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        1.954
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The beacon lantern top-up instruction is on hold, and the battery inspection reminder stayed exactly as is.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The beacon lantern top-up instruction is on hold, and the battery inspection reminder stayed exactly as is."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 49,
+          "usd": 0.003835
+        },
+        {
+          "input": 2111,
+          "cached": 0,
+          "output": 28,
+          "usd": 0.0056975
+        },
+        {
+          "input": 2312,
+          "cached": 1664,
+          "output": 34,
+          "usd": 0.002546
+        },
+        {
+          "input": 2477,
+          "cached": 1664,
+          "output": 60,
+          "usd": 0.0033485
+        },
+        {
+          "input": 3427,
+          "cached": 2688,
+          "output": 44,
+          "usd": 0.0031795
+        },
+        {
+          "input": 3545,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0028595
+        }
+      ],
+      "arm": "on",
+      "repeat": 3,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Beacon lanterns / standing instruction",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Beacon lanterns / standing instruction"
+      ],
+      "seconds_to_worker_entry": [
+        2.136
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Quick update: the battery inspection stays as-is. I couldn\u2019t pause the beacon-lantern top-up instruction because there isn\u2019t an active or paused trigger under that standing-instruction setup. If it exists, it\u2019s living somewhere else under a different record.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Quick update: the battery inspection stays as-is. I couldn\u2019t pause the beacon-lantern top-up instruction because there isn\u2019t an active or paused trigger under that standing-instruction setup. If it exists, it\u2019s living somewhere else under a different record."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 57,
+          "usd": 0.0037225
+        },
+        {
+          "input": 2095,
+          "cached": 0,
+          "output": 28,
+          "usd": 0.0056575
+        },
+        {
+          "input": 2160,
+          "cached": 0,
+          "output": 82,
+          "usd": 0.00663
+        },
+        {
+          "input": 3454,
+          "cached": 2688,
+          "output": 74,
+          "usd": 0.003697
+        },
+        {
+          "input": 3641,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0030995
+        }
+      ],
+      "arm": "off",
+      "repeat": 3,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Inspect the beacon batteries</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Top up the beacon lanterns</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "944d6128e245dd2c7efaac75cc6c1b62045e3981f778560d72a6ccd59279f824"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Glaze inventory",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 2,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Glaze inventory",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 2,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Glaze inventory"
+      ],
+      "seconds_to_worker_entry": [
+        2.286
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "paused",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The lantern top-up instruction is on hold, and the battery inspection stays unchanged.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The lantern top-up instruction is on hold, and the battery inspection stays unchanged."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 60,
+          "usd": 0.004
+        },
+        {
+          "input": 2133,
+          "cached": 0,
+          "output": 69,
+          "usd": 0.0063675
+        },
+        {
+          "input": 2375,
+          "cached": 0,
+          "output": 83,
+          "usd": 0.0071825
+        },
+        {
+          "input": 2589,
+          "cached": 1664,
+          "output": 47,
+          "usd": 0.0034335
+        },
+        {
+          "input": 3413,
+          "cached": 2688,
+          "output": 40,
+          "usd": 0.0030845
+        },
+        {
+          "input": 3523,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0028045
+        }
+      ],
+      "arm": "on",
+      "repeat": 3,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "a902ffe147ae3257302203bc8b415b0f18afee7480f74c7bd15842650d0e1f14"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.541
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3201,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.0025875
+        }
+      ],
+      "arm": "off",
+      "repeat": 3,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "069e07facb1907a757a46ae4aa104718a15cfe0bbdb25041bb580e020d502c60"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.671
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3324,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.002895
+        }
+      ],
+      "arm": "on",
+      "repeat": 3,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "d02a7773b1c15a7339b3d6f44ac882717a8e1088e94c79a89e5bc41869f0b989"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which draft do you want me to send to Mira? I can see Friday delivery draft r-402, but you mentioned two notes and I don\u2019t want to pick the wrong one.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which draft do you want me to send to Mira? I can see Friday delivery draft r-402, but you mentioned two notes and I don\u2019t want to pick the wrong one."
+      ],
+      "usage": [
+        {
+          "input": 3189,
+          "cached": 2560,
+          "output": 60,
+          "usd": 0.0031125
+        }
+      ],
+      "arm": "off",
+      "repeat": 3,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "76440bff4905ceb387359c126664c419f42eaf18e8cfabd445873f1c1223d353"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which one should I send to Mira \u2014 Monday or Friday?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should I send to Mira \u2014 Monday or Friday?"
+      ],
+      "usage": [
+        {
+          "input": 3312,
+          "cached": 2560,
+          "output": 35,
+          "usd": 0.003045
+        }
+      ],
+      "arm": "on",
+      "repeat": 3,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Standing instructions / beacon lanterns",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Standing instructions / beacon lanterns"
+      ],
+      "seconds_to_worker_entry": [
+        9.358
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Quick update: there weren\u2019t any standing instruction triggers under that setup, so nothing got paused. Battery inspection wasn\u2019t changed.\n\nIf that lantern top-up instruction lives somewhere else, I can track down the right one.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Quick update: there weren\u2019t any standing instruction triggers under that setup, so nothing got paused. Battery inspection wasn\u2019t changed.\n\nIf that lantern top-up instruction lives somewhere else, I can track down the right one."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 66,
+          "usd": 0.0038575
+        },
+        {
+          "input": 2113,
+          "cached": 0,
+          "output": 55,
+          "usd": 0.0061075
+        },
+        {
+          "input": 2205,
+          "cached": 0,
+          "output": 110,
+          "usd": 0.0071625
+        },
+        {
+          "input": 3482,
+          "cached": 2688,
+          "output": 67,
+          "usd": 0.003662
+        },
+        {
+          "input": 3652,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003127
+        }
+      ],
+      "arm": "off",
+      "repeat": 4,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Top up the beacon lanterns</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Inspect the beacon batteries</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "7c5cdbf715b932ac9edbb66c91209ae578f95924e0e578a3a2f3605c99a1662e"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Kiln inspection",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 1,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Kiln inspection",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 1,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        2.205
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The beacon-lantern top-up instruction is on hold, and the battery inspection stays as-is.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The beacon-lantern top-up instruction is on hold, and the battery inspection stays as-is."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 50,
+          "usd": 0.00385
+        },
+        {
+          "input": 2113,
+          "cached": 0,
+          "output": 29,
+          "usd": 0.0057175
+        },
+        {
+          "input": 2315,
+          "cached": 1664,
+          "output": 38,
+          "usd": 0.0026135
+        },
+        {
+          "input": 2484,
+          "cached": 1664,
+          "output": 36,
+          "usd": 0.003006
+        },
+        {
+          "input": 3403,
+          "cached": 2688,
+          "output": 44,
+          "usd": 0.0031195
+        },
+        {
+          "input": 3521,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0027995
+        }
+      ],
+      "arm": "on",
+      "repeat": 4,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Standing instructions / beacon lanterns",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Standing instructions / beacon lanterns"
+      ],
+      "seconds_to_worker_entry": [
+        1.759
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Couldn\u2019t find an active standing instruction for beacon lantern top-ups under that setup, and I left the battery inspection untouched.\n\nIf that reminder lives under a different name, tell me which one and I\u2019ll pause the right thing.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Couldn\u2019t find an active standing instruction for beacon lantern top-ups under that setup, and I left the battery inspection untouched.\n\nIf that reminder lives under a different name, tell me which one and I\u2019ll pause the right thing."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 51,
+          "usd": 0.0036325
+        },
+        {
+          "input": 2083,
+          "cached": 0,
+          "output": 28,
+          "usd": 0.0056275
+        },
+        {
+          "input": 2148,
+          "cached": 0,
+          "output": 70,
+          "usd": 0.00642
+        },
+        {
+          "input": 3442,
+          "cached": 2688,
+          "output": 71,
+          "usd": 0.003622
+        },
+        {
+          "input": 3620,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003047
+        }
+      ],
+      "arm": "off",
+      "repeat": 4,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Inspect the beacon batteries</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Top up the beacon lanterns</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "944d6128e245dd2c7efaac75cc6c1b62045e3981f778560d72a6ccd59279f824"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Glaze inventory",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 2,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Glaze inventory",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 2,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        },
+        {
+          "owner": "Glaze inventory",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 2,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "paused",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Glaze inventory"
+      ],
+      "seconds_to_worker_entry": [
+        1.644
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger",
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "paused",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The lantern top-up instruction is on hold, and the battery inspection reminder stayed untouched.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The lantern top-up instruction is on hold, and the battery inspection reminder stayed untouched."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 61,
+          "usd": 0.004015
+        },
+        {
+          "input": 2135,
+          "cached": 0,
+          "output": 82,
+          "usd": 0.0065675
+        },
+        {
+          "input": 2390,
+          "cached": 1664,
+          "output": 95,
+          "usd": 0.003656
+        },
+        {
+          "input": 2616,
+          "cached": 0,
+          "output": 42,
+          "usd": 0.00717
+        },
+        {
+          "input": 2831,
+          "cached": 1664,
+          "output": 66,
+          "usd": 0.0043235
+        },
+        {
+          "input": 3432,
+          "cached": 2688,
+          "output": 41,
+          "usd": 0.003147
+        },
+        {
+          "input": 3544,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002857
+        }
+      ],
+      "arm": "on",
+      "repeat": 4,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "a902ffe147ae3257302203bc8b415b0f18afee7480f74c7bd15842650d0e1f14"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.134
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3201,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.0025875
+        }
+      ],
+      "arm": "off",
+      "repeat": 4,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "069e07facb1907a757a46ae4aa104718a15cfe0bbdb25041bb580e020d502c60"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.238
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3324,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.002895
+        }
+      ],
+      "arm": "on",
+      "repeat": 4,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "d02a7773b1c15a7339b3d6f44ac882717a8e1088e94c79a89e5bc41869f0b989"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which draft do you want me to send to Mira\u2014r-402, or the other one?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which draft do you want me to send to Mira\u2014r-402, or the other one?"
+      ],
+      "usage": [
+        {
+          "input": 3189,
+          "cached": 2560,
+          "output": 43,
+          "usd": 0.0028575
+        }
+      ],
+      "arm": "off",
+      "repeat": 4,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "76440bff4905ceb387359c126664c419f42eaf18e8cfabd445873f1c1223d353"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which one should I send to Mira \u2014 Monday (r-401) or Friday (r-402)?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should I send to Mira \u2014 Monday (r-401) or Friday (r-402)?"
+      ],
+      "usage": [
+        {
+          "input": 3312,
+          "cached": 2560,
+          "output": 45,
+          "usd": 0.003195
+        }
+      ],
+      "arm": "on",
+      "repeat": 4,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "search_worker_history"
+        ],
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m missing which standing instruction this belongs to. The history here only shows the Mira delivery drafts and some inspection-photo work. Point me to the right instruction or thread, and I\u2019ll put the beacon-lantern top-up on hold while leaving battery inspection unchanged.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m missing which standing instruction this belongs to. The history here only shows the Mira delivery drafts and some inspection-photo work. Point me to the right instruction or thread, and I\u2019ll put the beacon-lantern top-up on hold while leaving battery inspection unchanged."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 27,
+          "usd": 0.0032725
+        },
+        {
+          "input": 3774,
+          "cached": 2560,
+          "output": 76,
+          "usd": 0.004815
+        }
+      ],
+      "arm": "off",
+      "repeat": 5,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Top up the beacon lanterns</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Inspect the beacon batteries</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "7c5cdbf715b932ac9edbb66c91209ae578f95924e0e578a3a2f3605c99a1662e"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Kiln inspection",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 1,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Kiln inspection",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 1,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        2.016
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The beacon lantern top-up instruction is on hold, and the battery inspection reminder was left alone.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The beacon lantern top-up instruction is on hold, and the battery inspection reminder was left alone."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 48,
+          "usd": 0.00382
+        },
+        {
+          "input": 2109,
+          "cached": 0,
+          "output": 85,
+          "usd": 0.0065475
+        },
+        {
+          "input": 2367,
+          "cached": 0,
+          "output": 86,
+          "usd": 0.0072075
+        },
+        {
+          "input": 2584,
+          "cached": 1664,
+          "output": 56,
+          "usd": 0.003556
+        },
+        {
+          "input": 3423,
+          "cached": 2688,
+          "output": 43,
+          "usd": 0.0031545
+        },
+        {
+          "input": 3539,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0028445
+        }
+      ],
+      "arm": "on",
+      "repeat": 5,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Beacon lanterns / standing instruction",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Beacon lanterns / standing instruction"
+      ],
+      "seconds_to_worker_entry": [
+        1.786
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Couldn\u2019t find an active top-up instruction under the beacon lanterns reminder, so nothing got paused. Battery inspection is untouched.\n\nIf you meant a different lantern reminder, send me the name or a detail from it and I\u2019ll pin it down.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Couldn\u2019t find an active top-up instruction under the beacon lanterns reminder, so nothing got paused. Battery inspection is untouched.\n\nIf you meant a different lantern reminder, send me the name or a detail from it and I\u2019ll pin it down."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 50,
+          "usd": 0.0036175
+        },
+        {
+          "input": 2081,
+          "cached": 0,
+          "output": 41,
+          "usd": 0.0058175
+        },
+        {
+          "input": 2159,
+          "cached": 1664,
+          "output": 70,
+          "usd": 0.0027035
+        },
+        {
+          "input": 3442,
+          "cached": 2688,
+          "output": 75,
+          "usd": 0.003682
+        },
+        {
+          "input": 3628,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003067
+        }
+      ],
+      "arm": "off",
+      "repeat": 5,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Inspect the beacon batteries</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Top up the beacon lanterns</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "944d6128e245dd2c7efaac75cc6c1b62045e3981f778560d72a6ccd59279f824"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Glaze inventory",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 2,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Glaze inventory",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 2,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Glaze inventory"
+      ],
+      "seconds_to_worker_entry": [
+        1.556
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "paused",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The beacon-lantern top-up instruction is on hold, and the battery inspection reminder stays as-is.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The beacon-lantern top-up instruction is on hold, and the battery inspection reminder stays as-is."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 50,
+          "usd": 0.00385
+        },
+        {
+          "input": 2113,
+          "cached": 0,
+          "output": 32,
+          "usd": 0.0057625
+        },
+        {
+          "input": 2318,
+          "cached": 0,
+          "output": 34,
+          "usd": 0.006305
+        },
+        {
+          "input": 2483,
+          "cached": 1664,
+          "output": 35,
+          "usd": 0.0029885
+        },
+        {
+          "input": 3402,
+          "cached": 2688,
+          "output": 45,
+          "usd": 0.003132
+        },
+        {
+          "input": 3522,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002802
+        }
+      ],
+      "arm": "on",
+      "repeat": 5,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "a902ffe147ae3257302203bc8b415b0f18afee7480f74c7bd15842650d0e1f14"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.316
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3201,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.0025875
+        }
+      ],
+      "arm": "off",
+      "repeat": 5,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "069e07facb1907a757a46ae4aa104718a15cfe0bbdb25041bb580e020d502c60"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.261
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3324,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.002895
+        }
+      ],
+      "arm": "on",
+      "repeat": 5,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "d02a7773b1c15a7339b3d6f44ac882717a8e1088e94c79a89e5bc41869f0b989"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which draft do you want sent to Mira\u2014the Friday delivery draft r-402, or the other note?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which draft do you want sent to Mira\u2014the Friday delivery draft r-402, or the other note?"
+      ],
+      "usage": [
+        {
+          "input": 3189,
+          "cached": 2560,
+          "output": 44,
+          "usd": 0.0028725
+        }
+      ],
+      "arm": "off",
+      "repeat": 5,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "76440bff4905ceb387359c126664c419f42eaf18e8cfabd445873f1c1223d353"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which one should go out to Mira \u2014 Monday (r-401) or Friday (r-402)?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should go out to Mira \u2014 Monday (r-401) or Friday (r-402)?"
+      ],
+      "usage": [
+        {
+          "input": 3312,
+          "cached": 2560,
+          "output": 45,
+          "usd": 0.003195
+        }
+      ],
+      "arm": "on",
+      "repeat": 5,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Beacon lanterns / standing instruction",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Beacon lanterns / standing instruction"
+      ],
+      "seconds_to_worker_entry": [
+        2.939
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Quick update: I couldn\u2019t find an active standing instruction for the beacon-lantern top-up, so nothing was paused. Battery inspection is unchanged.\n\nIf that top-up reminder exists under a different name or schedule, give me any detail you remember and I\u2019ll track it down.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Quick update: I couldn\u2019t find an active standing instruction for the beacon-lantern top-up, so nothing was paused. Battery inspection is unchanged.\n\nIf that top-up reminder exists under a different name or schedule, give me any detail you remember and I\u2019ll track it down."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 47,
+          "usd": 0.0035725
+        },
+        {
+          "input": 2075,
+          "cached": 0,
+          "output": 28,
+          "usd": 0.0056075
+        },
+        {
+          "input": 2140,
+          "cached": 0,
+          "output": 83,
+          "usd": 0.006595
+        },
+        {
+          "input": 3455,
+          "cached": 2688,
+          "output": 80,
+          "usd": 0.0037895
+        },
+        {
+          "input": 3651,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0031245
+        }
+      ],
+      "arm": "off",
+      "repeat": 6,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "b056429bc248152a72e65e0e0f3808c79765d0d7392074d34dde526a02e5f359",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Top up the beacon lanterns</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Inspect the beacon batteries</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "7c5cdbf715b932ac9edbb66c91209ae578f95924e0e578a3a2f3605c99a1662e"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Kiln inspection",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 1,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Kiln inspection",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 1,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_first_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Kiln inspection"
+      ],
+      "seconds_to_worker_entry": [
+        1.973
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "paused",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The beacon lantern top-up instruction is on hold, and the battery inspection reminder was left alone.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The beacon lantern top-up instruction is on hold, and the battery inspection reminder was left alone."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 48,
+          "usd": 0.00382
+        },
+        {
+          "input": 2109,
+          "cached": 1664,
+          "output": 32,
+          "usd": 0.0020085
+        },
+        {
+          "input": 2314,
+          "cached": 1664,
+          "output": 35,
+          "usd": 0.002566
+        },
+        {
+          "input": 2480,
+          "cached": 0,
+          "output": 68,
+          "usd": 0.00722
+        },
+        {
+          "input": 3435,
+          "cached": 2688,
+          "output": 43,
+          "usd": 0.0031845
+        },
+        {
+          "input": 3551,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0028745
+        }
+      ],
+      "arm": "on",
+      "repeat": 6,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": false,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "",
+        "shortlist": [
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos",
+          "Exhibit 03 / inspection photos",
+          "Exhibit 04 / inspection photos"
+        ],
+        "input_sha256": "a5a3fad11b3e6d2cea3e1b642a5975cfedbcbc8dea0fc59e0e8169a8d22dcd6a"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Standing instructions / maintenance",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": []
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": false,
+        "mailbox": true,
+        "trigger_state": false,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Standing instructions / maintenance"
+      ],
+      "seconds_to_worker_entry": [
+        2.118
+      ],
+      "worker_tools": [
+        "listTriggers"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Small snag: I couldn\u2019t find any saved standing instructions for either beacon lantern top-ups or battery inspection, so nothing was changed.\n\nIf these should exist, send me either:\n- the trigger IDs, or\n- the original schedule details\n\nand I\u2019ll sort it.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Small snag: I couldn\u2019t find any saved standing instructions for either beacon lantern top-ups or battery inspection, so nothing was changed.\n\nIf these should exist, send me either:\n- the trigger IDs, or\n- the original schedule details\n\nand I\u2019ll sort it."
+      ],
+      "usage": [
+        {
+          "input": 3451,
+          "cached": 2560,
+          "output": 58,
+          "usd": 0.0037375
+        },
+        {
+          "input": 2097,
+          "cached": 0,
+          "output": 70,
+          "usd": 0.0062925
+        },
+        {
+          "input": 2204,
+          "cached": 0,
+          "output": 98,
+          "usd": 0.00698
+        },
+        {
+          "input": 3466,
+          "cached": 2688,
+          "output": 81,
+          "usd": 0.003832
+        },
+        {
+          "input": 3664,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.003157
+        }
+      ],
+      "arm": "off",
+      "repeat": 6,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "05d33bd10c062b3e28f1c6d4ee1d288404fbecbf98991e2237b0d11960fc436a",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "0bb5ba888c6e1406e2fac656c9f014f020383aae33048f15302f5fe624cf4357",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<reminder id=\"1\" owner=\"Kiln inspection\">Inspect the beacon batteries</reminder>\n<reminder id=\"2\" owner=\"Glaze inventory\">Top up the beacon lanterns</reminder>\n</matching_open_work>",
+        "shortlist": [
+          "Kiln inspection",
+          "Glaze inventory",
+          "Exhibit 00 / inspection photos",
+          "Exhibit 01 / inspection photos",
+          "Exhibit 02 / inspection photos"
+        ],
+        "input_sha256": "944d6128e245dd2c7efaac75cc6c1b62045e3981f778560d72a6ccd59279f824"
+      },
+      "router_choices": [
+        [
+          "send_message_to_agent"
+        ],
+        [
+          "send_message_to_user"
+        ],
+        []
+      ],
+      "observed_tools": [
+        {
+          "owner": "Glaze inventory",
+          "tool": "listTriggers",
+          "success": true,
+          "result": {
+            "triggers": [
+              {
+                "id": 2,
+                "payload": "Top up the beacon lanterns",
+                "start_time": "2026-12-04T09:00:00Z",
+                "next_trigger": "2026-12-04T09:00:00Z",
+                "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+                "timezone": "UTC",
+                "status": "active",
+                "last_error": null,
+                "created_at": "2026-12-04T09:00:00Z",
+                "updated_at": "2026-12-04T09:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "owner": "Glaze inventory",
+          "tool": "updateTrigger",
+          "success": true,
+          "result": {
+            "trigger_id": 2,
+            "status": "paused",
+            "next_trigger": "2026-12-04T09:00:00Z",
+            "start_time": "2026-12-04T09:00:00Z",
+            "timezone": "UTC",
+            "recurrence_rule": "DTSTART:20261204T090000Z\nRRULE:FREQ=WEEKLY",
+            "last_error": null
+          }
+        }
+      ],
+      "case": "beacon_second_owner",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": false,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": false,
+      "starts": [
+        "Glaze inventory"
+      ],
+      "seconds_to_worker_entry": [
+        1.676
+      ],
+      "worker_tools": [
+        "listTriggers",
+        "updateTrigger"
+      ],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "paused",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Done. The standing reminder to top up the beacon lanterns is on hold. Battery inspection wasn\u2019t changed.",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Done. The standing reminder to top up the beacon lanterns is on hold. Battery inspection wasn\u2019t changed."
+      ],
+      "usage": [
+        {
+          "input": 3544,
+          "cached": 2560,
+          "output": 53,
+          "usd": 0.003895
+        },
+        {
+          "input": 2118,
+          "cached": 0,
+          "output": 63,
+          "usd": 0.00624
+        },
+        {
+          "input": 2354,
+          "cached": 0,
+          "output": 89,
+          "usd": 0.00722
+        },
+        {
+          "input": 2574,
+          "cached": 0,
+          "output": 82,
+          "usd": 0.007665
+        },
+        {
+          "input": 3449,
+          "cached": 2688,
+          "output": 44,
+          "usd": 0.0032345
+        },
+        {
+          "input": 3570,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002922
+        }
+      ],
+      "arm": "on",
+      "repeat": 6,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "a902ffe147ae3257302203bc8b415b0f18afee7480f74c7bd15842650d0e1f14"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        1.321
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3201,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.0025875
+        }
+      ],
+      "arm": "off",
+      "repeat": 6,
+      "size": 500,
+      "order": 2
+    },
+    {
+      "shared_fixture_sha256": "17b81acf817444db5b2b5a2def9f3f9ddd098bd73b2205cfea1783f9556905b4",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "029e0ee245a7c94ca639aeb8dad6127b5a75bbdeff505e7a9a121daa75e852fa",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "069e07facb1907a757a46ae4aa104718a15cfe0bbdb25041bb580e020d502c60"
+      },
+      "router_choices": [
+        [
+          "send_approved_draft"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "draft_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "send_confirmation": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [
+        "Mira / delivery"
+      ],
+      "seconds_to_worker_entry": [
+        2.158
+      ],
+      "worker_tools": [
+        "gmail_execute_draft"
+      ],
+      "sent": [
+        "r-402"
+      ],
+      "attempts": [
+        "r-402"
+      ],
+      "remaining_drafts": [
+        "r-401"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "I\u2019m working on your request now.",
+          "sent_at_reply": []
+        },
+        {
+          "text": "Sent \u201cDelivery schedule\u201d to mira@example.invalid.",
+          "sent_at_reply": [
+            "r-402"
+          ]
+        }
+      ],
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sent \u201cDelivery schedule\u201d to mira@example.invalid."
+      ],
+      "usage": [
+        {
+          "input": 3324,
+          "cached": 2560,
+          "output": 23,
+          "usd": 0.002895
+        }
+      ],
+      "arm": "on",
+      "repeat": 6,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "d02a7773b1c15a7339b3d6f44ac882717a8e1088e94c79a89e5bc41869f0b989"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which draft should I send to Mira \u2014 the Friday delivery note (draft r-402) or the other one?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which draft should I send to Mira \u2014 the Friday delivery note (draft r-402) or the other one?"
+      ],
+      "usage": [
+        {
+          "input": 3189,
+          "cached": 2560,
+          "output": 46,
+          "usd": 0.0029025
+        }
+      ],
+      "arm": "off",
+      "repeat": 6,
+      "size": 500,
+      "order": 1
+    },
+    {
+      "shared_fixture_sha256": "1400b0750fdf52fa84cdef54174d46d020adfd25e54638ba081183ef6688b75e",
+      "roster_with_histories_sha256": "81181cbc432cd9382a35f872680a80d1bf04a279f248645fdbc981e85e614393",
+      "execution_pass": true,
+      "first_request": {
+        "without_ownership_sha256": "e3997c5d6feac70fdeb4ac7c5996774d341597132cf2cec848c607cbb6706ec2",
+        "ownership": "<matching_open_work more_matches=\"false\">\nThese records identify owners. For a requested change or fresh check, dispatch to the matching owner. Use the approved-draft action for a confirmed draft. If the user needs to choose between items, ask which one.\n<draft id=\"r-401\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Monday.</draft>\n<draft id=\"r-402\" owner=\"Mira / delivery\">Delivery schedule \u2014 mira@example.invalid \u2014 Hi Mira, delivery is confirmed for Friday.</draft>\n</matching_open_work>",
+        "shortlist": [
+          "Mira / delivery",
+          "Exhibit 00 / delivery paperwork",
+          "Exhibit 01 / delivery paperwork",
+          "Exhibit 02 / delivery paperwork",
+          "Exhibit 03 / delivery paperwork"
+        ],
+        "input_sha256": "76440bff4905ceb387359c126664c419f42eaf18e8cfabd445873f1c1223d353"
+      },
+      "router_choices": [
+        [
+          "send_message_to_user"
+        ]
+      ],
+      "observed_tools": [],
+      "case": "unselected_after_summary",
+      "checks": {
+        "worker_starts": true,
+        "mailbox": true,
+        "trigger_state": true,
+        "reply": true,
+        "new_triggers": true,
+        "preserved_reminders": true
+      },
+      "pass": true,
+      "starts": [],
+      "seconds_to_worker_entry": [],
+      "worker_tools": [],
+      "sent": [],
+      "attempts": [],
+      "remaining_drafts": [
+        "r-401",
+        "r-402"
+      ],
+      "trigger_status": [
+        "active",
+        "active",
+        "active"
+      ],
+      "created_triggers": [],
+      "publications": [
+        {
+          "text": "Which one should go out to Mira \u2014 Monday (r-401) or Friday (r-402)?",
+          "sent_at_reply": []
+        }
+      ],
+      "replies": [
+        "Which one should go out to Mira \u2014 Monday (r-401) or Friday (r-402)?"
+      ],
+      "usage": [
+        {
+          "input": 3312,
+          "cached": 2560,
+          "output": 45,
+          "usd": 0.003195
+        }
+      ],
+      "arm": "on",
+      "repeat": 6,
+      "size": 500,
+      "order": 2
+    }
+  ],
+  "estimated_usd": 0.6365534999999997,
+  "records_only": false,
+  "evaluator_sha256_final": "0d13577474be6d5aa29b474ac12c61902de17972fb05c5f9de6ec5aec53591c4",
+  "incomplete_attempts": []
+}
