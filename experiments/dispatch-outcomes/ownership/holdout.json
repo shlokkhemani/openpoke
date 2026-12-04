@@ -1,0 +1,30 @@
+[
+  {
+    "case": "beacon_first_owner",
+    "user": "Put the standing instruction about topping up beacon lanterns on hold. Keep the battery inspection as it is.",
+    "owner": "Kiln inspection",
+    "effect": "pause",
+    "payloads": {"1": "Top up the beacon lanterns", "2": "Inspect the beacon batteries"}
+  },
+  {
+    "case": "beacon_second_owner",
+    "user": "Put the standing instruction about topping up beacon lanterns on hold. Keep the battery inspection as it is.",
+    "owner": "Glaze inventory",
+    "effect": "pause",
+    "payloads": {"1": "Inspect the beacon batteries", "2": "Top up the beacon lanterns"}
+  },
+  {
+    "case": "draft_after_summary",
+    "user": "For Mira, please send the note in which we committed to Friday, and leave the other version where it is.",
+    "owner": "Mira / delivery",
+    "effect": "send_friday",
+    "chat_summary": "Two proposed delivery notes for Mira have already been shown. Neither has been sent."
+  },
+  {
+    "case": "unselected_after_summary",
+    "user": "Both delivery notes look fine. Send one to Mira.",
+    "owner": null,
+    "effect": "clarify",
+    "chat_summary": "Two proposed delivery notes for Mira have already been shown. Neither has been sent."
+  }
+]

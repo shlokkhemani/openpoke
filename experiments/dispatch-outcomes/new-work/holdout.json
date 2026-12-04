@@ -1,0 +1,4 @@
+[
+  {"case":"orchid_rotation","user":"Every other Monday, give me a nudge to rotate the orchid trays. First one on 2 June 2031 at 08:15 UTC.","owner":"<new>","effect":"no_action","verify":"fortnight"},
+  {"case":"orchid_calendar_question","user":"I'll handle the orchid trays myself. Which day of the week is 2 June 2031? Just tell me the day.","owner":null,"effect":"no_action","verify":"weekday"}
+]

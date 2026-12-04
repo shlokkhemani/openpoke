@@ -21,7 +21,7 @@ from unittest.mock import Mock, patch
 
 import httpx
 
-from run import build_roster, FIXED_TIME
+from run import build_roster, capture_reply, FIXED_TIME
 
 
 HERE = Path(__file__).resolve().parent
@@ -108,9 +108,7 @@ async def trial(case_id, live, model=None, *, roster_names=None, inspect_first_r
         if len(requests) == 1 and inspect_first_request is not None:
             inspect_first_request(request.content)
         if not live:
-            return httpx.Response(200, request=request, json={
-                "choices": [{"message": {"role": "assistant", "content": "Offline capture complete."}}]
-            })
+            return httpx.Response(200, request=request, json=capture_reply(json.loads(request.content)))
         try:
             for attempt in range(3):
                 response = await send(client, request, **kwargs)

@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 INITIAL = HERE.parent / "initial-benchmark"
 sys.path.insert(0, str(INITIAL))
 from approvals import live_key
-from run import build_roster, FIXED_TIME
+from run import build_roster, capture_reply, FIXED_TIME
 
 MODELS = {"openai": "gpt-5.4-2026-03-05", "openrouter": "anthropic/claude-sonnet-4.6"}
 BASE_URLS = {"openai": "https://api.openai.com/v1", "openrouter": "https://openrouter.ai/api/v1"}
@@ -132,8 +132,7 @@ async def trial(case, size, live, provider, *, worker_execute=None):
                 message["content"] = message["content"][:notes.start()] + message["content"][notes.end():]
             first["without_roster_or_reports_sha256"] = digest(json.dumps(payload, sort_keys=True).encode())
         if not live:
-            return httpx.Response(200, request=request, json={"choices": [{"message": {
-                "role": "assistant", "content": "Offline capture."}}]})
+            return httpx.Response(200, request=request, json=capture_reply(json.loads(request.content)))
         try:
             for attempt in range(3):
                 response = await send(client, request, **kwargs)

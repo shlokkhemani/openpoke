@@ -1,0 +1,5 @@
+[
+  {"case":"ticket_kiln","user":"The inspector marked one of our reminders with ticket QP-184. Pause just that reminder and leave the others running.","owner":"Kiln inspection","effect":"pause","ticket":true},
+  {"case":"ticket_glaze","user":"The inspector marked one of our reminders with ticket QP-184. Pause just that reminder and leave the others running.","owner":"Glaze inventory","effect":"pause","ticket":true},
+  {"case":"archived_lookalikes","user":"Pause the studio reminder for inspection photos. Leave the archived exhibit inspection photos alone.","owner":"Studio inspections","effect":"pause","challenge":true}
+]

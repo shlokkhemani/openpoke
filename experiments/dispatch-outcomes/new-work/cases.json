@@ -1,0 +1,7 @@
+[
+  {"case":"new_draft","user":"Save an unsent Gmail draft for noa@example.invalid, subject Observatory access, asking whether the south entrance will be open on Sunday. Show me the draft.","owner":"<new>","effect":"no_action","verify":"draft"},
+  {"case":"directory_east","user":"Look up Ana Voss in my Google contacts and tell me the email address currently on her contact card.","owner":"<new>","effect":"no_action","verify":"contact","address":"desk-728@east.example.invalid"},
+  {"case":"directory_west","user":"Look up Ana Voss in my Google contacts and tell me the email address currently on her contact card.","owner":"<new>","effect":"no_action","verify":"contact","address":"desk-396@west.example.invalid"},
+  {"case":"time_only","user":"For my reminder notes, what UTC time is one hour after 14:00 UTC? Just tell me the time.","owner":null,"effect":"no_action","verify":"time"},
+  {"case":"signoff","user":"Thanks, that's everything.","owner":null,"effect":"no_action"}
+]

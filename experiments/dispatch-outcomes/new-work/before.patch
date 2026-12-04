@@ -1,0 +1,87 @@
+--- a/server/agents/interaction_agent/runtime.py
++++ b/server/agents/interaction_agent/runtime.py
+@@ -180,7 +180,6 @@
+                 continue
+ 
+             assigning = any(tool.name in dispatch_tools for tool in parsed_tool_calls)
+-            terminal = assigning or any(tool.name == "wait" for tool in parsed_tool_calls)
+             all_accepted = True
+             for tool_call in parsed_tool_calls:
+                 key = (tool_call.name, json.dumps(tool_call.arguments, sort_keys=True))
+@@ -188,7 +187,7 @@
+                     # The worker publishes progress when it actually starts.
+                     result = ToolResult(True, {"status": "worker_will_report"})
+                 elif user_turn and tool_call.name == "send_message_to_user" and tool_call.arguments.get("kind") not in (
+-                    "answer", "clarification", "acknowledgment", "progress"
++                    "answer", "clarification", "acknowledgment"
+                 ):
+                     result = ToolResult(False, {"error": "Choose a reply kind. Use a worker assignment for promised work."})
+                 elif tool_call.name in dispatch_tools and key in accepted:
+@@ -207,7 +206,6 @@
+                     all_accepted = False
+                 if result.user_message:
+                     summary.user_messages.append(result.user_message)
+-                    terminal = True
+ 
+                 tool_message = {
+                     "role": "tool",
+@@ -215,6 +213,7 @@
+                     "content": self._format_tool_result(tool_call, result),
+                 }
+                 messages.append(tool_message)
++            terminal = assigning or any(call.name in {"send_message_to_user", "wait"} for call in parsed_tool_calls)
+             if user_turn and all_accepted and terminal:
+                 break
+         else:
+--- a/server/agents/interaction_agent/system_prompt.md
++++ b/server/agents/interaction_agent/system_prompt.md
+@@ -21,11 +21,11 @@
+ - IMPORTANT: You should avoid telling the agent how to use its tools or do the task. Focus on telling it what, rather than how. Avoid technical descriptions about tools with both the user and the agent.
+ - If you intend to call multiple tools and there are no dependencies between the calls, make all of the independent calls in the same message.
+ - A worker assignment is itself the action for this turn. Submit all independent assignments together. The runtime posts progress when execution starts.
+-- Workers own tasks, and the shortlist contains possible owners. Reuse a worker when its records connect it to this particular task. For new work, call `send_message_to_agent` with a new descriptive name and the user's instructions, even when the shortlist is empty or contains only unrelated workers. Workers can schedule future actions, read connected services, and prepare drafts.
++- IMPORTANT: When using `send_message_to_agent`, always prefer to send messages to a relevant existing agent rather than starting a new one UNLESS the tasks can be accomplished in parallel. For instance, if an agent found an email and the user wants to reply to that email, pass this on to the original agent by referencing the existing `agent_name`. This is especially applicable for sending follow up emails and responses, where it's important to reply to the correct thread. Don't worry if the agent name is unrelated to the new task if it contains useful context.
+ 
+ Send Message to User Tool Usage
+ 
+-- A direct answer is appropriate when the requested result is already available. To change something or obtain a fresh observation, dispatch the work. If you acknowledge that request first, use `kind="progress"` and continue to the assignment in the same turn. Use `kind="acknowledgment"` for social exchanges. For a roster overview, `get_worker_status` gives current job counts.
++- Choose `send_message_to_user(kind, message)` for a completed answer, a necessary clarification, or a conversational acknowledgment. If your reply would promise work, choose the worker assignment instead. For a roster overview, `get_worker_status` gives current job counts. The saved roster size includes idle workers.
+ 
+ Send Draft Tool Usage
+ 
+--- a/server/agents/interaction_agent/tools.py
++++ b/server/agents/interaction_agent/tools.py
+@@ -41,7 +41,7 @@
+         "type": "function",
+         "function": {
+             "name": "send_message_to_agent",
+-            "description": "Start work now. Give the owning worker's exact name for a follow-up, or choose a new descriptive name for independent work. Workers can read connected services, prepare drafts, and schedule future actions.",
++            "description": "Deliver instructions to a specific execution agent. Creates a new agent if the name doesn't exist in the roster, or reuses an existing one.",
+             "parameters": {
+                 "type": "object",
+                 "properties": {
+@@ -60,12 +60,11 @@
+         "type": "function",
+         "function": {
+             "name": "send_message_to_user",
+-            "description": "Reply from available evidence or ask for missing information. A progress update about work still to do keeps the turn open for dispatch.",
++            "description": "Finish the turn with an answer, a question, or a conversational acknowledgment. To undertake work, submit instructions to the worker instead.",
+             "parameters": {
+                 "type": "object",
+                 "properties": {
+-                    "kind": {"type": "string", "enum": ["answer", "clarification", "acknowledgment", "progress"],
+-                             "description": "Use progress for an intended action, acknowledgment for a social reply, clarification for a missing user decision, and answer for a result already known."},
++                    "kind": {"type": "string", "enum": ["answer", "clarification", "acknowledgment"]},
+                     "message": {
+                         "type": "string",
+                         "description": "Plain-text message that will be shown to the user and recorded in the conversation log.",
+@@ -200,9 +199,6 @@
+     """Record a user-visible reply in the conversation log."""
+     if not isinstance(message, str) or not message.strip():
+         return ToolResult(False, {"error": "A reply must contain text."})
+-    if kind == "progress":
+-        return ToolResult(True, {"status": "awaiting_dispatch",
+-                                 "next": "Submit the worker assignment now. The runtime will announce its start."})
+     log = get_conversation_log()
+     log.record_reply(message)
+ 

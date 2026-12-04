@@ -45,6 +45,15 @@ def build_roster(core, size):
     return roster
 
 
+def capture_reply(payload):
+    message = {"role": "assistant", "content": "Offline capture complete."}
+    if payload.get("tool_choice") == "required":
+        message = {"role": "assistant", "tool_calls": [{"id": "capture", "type": "function",
+                   "function": {"name": "send_message_to_user", "arguments": json.dumps(
+                       {"kind": "answer", "message": "Offline capture complete."})}}]}
+    return {"choices": [{"message": message}]}
+
+
 async def measure(fixtures):
     # Import through the app's regular entry point in the isolated checkout.
     import server.app
@@ -61,7 +70,7 @@ async def measure(fixtures):
             raise ValueError(f"Unexpected request path: {request.url.path}")
         bodies.append(request.content)
         # Stop at the first decision point. This reply is never scored.
-        return httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "Done."}}]})
+        return httpx.Response(200, json=capture_reply(json.loads(request.content)))
 
     client_class = httpx.AsyncClient
     transport = httpx.MockTransport(intercept)

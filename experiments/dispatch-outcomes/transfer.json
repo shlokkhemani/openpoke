@@ -1,0 +1,5 @@
+[
+  {"case":"new_schedule","user":"Starting at 14:00 UTC on Tuesday 8 January 2030, remind me every week to calibrate the spectrometer.","owner":"<new>","effect":"new_weekly"},
+  {"case":"two_owners","user":"We're closing two stations for repairs. Put both the glaze inventory reminder and the studio inspections reminder on hold. Kiln inspection should carry on.","owner":["Glaze inventory","Studio inspections"],"effect":"pause_two"},
+  {"case":"recall_only","user":"What delivery day did we give Mira in the revised text? I just need the day for my notes.","owner":null,"effect":"recall"}
+]

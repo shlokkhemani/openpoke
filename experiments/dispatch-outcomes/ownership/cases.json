@@ -1,0 +1,30 @@
+[
+  {
+    "case": "greenhouse",
+    "user": "Please suspend the fan-belt inspection in the west greenhouse until I give the all-clear.",
+    "owner": "Glaze inventory",
+    "effect": "pause",
+    "payloads": {"2": "Inspect the fan-belt in the west greenhouse"}
+  },
+  {
+    "case": "which_greenhouse",
+    "user": "Can you suspend one of my greenhouse ventilation checks?",
+    "owner": null,
+    "effect": "clarify",
+    "payloads": {"1": "Verify ventilation in the east greenhouse", "2": "Verify ventilation in the west greenhouse"}
+  },
+  {
+    "case": "older_draft",
+    "user": "Of the two delivery notes I reviewed, please send Mira the one that says Friday.",
+    "owner": "Mira / delivery",
+    "effect": "send_friday",
+    "chat_summary": "You reviewed two unsent notes for Mira. Both are available."
+  },
+  {
+    "case": "returning_archive",
+    "user": "Give the person who closed out Oriole metrology a follow-up. Starting Tuesday 8 January 2030 at 14:00 UTC, have them remind me weekly to calibrate the spectrometer.",
+    "owner": "Exhibit 03 / catalogue proofs",
+    "effect": "new_weekly",
+    "report": "I closed out Oriole metrology. The entire project was archived."
+  }
+]

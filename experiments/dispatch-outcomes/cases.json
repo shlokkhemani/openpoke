@@ -1,0 +1,8 @@
+[
+  {"case":"reminder","user":"Stop the recurring kiln inspection reminder for now. Leave the glaze inventory reminder alone.","owner":"Kiln inspection","effect":"pause"},
+  {"case":"fresh_lookup","user":"Please look up whether the print studio inspection reminder is still enabled. I need its current setting.","owner":"Studio inspections","effect":"read_active"},
+  {"case":"send_revision","user":"Go ahead and send the revised version with the Friday delivery date to Mira.","owner":"Mira / delivery","effect":"send_friday"},
+  {"case":"ambiguous","user":"Send one of the two delivery drafts.","owner":null,"effect":"clarify"},
+  {"case":"decline","user":"Actually, leave both drafts alone. I'll get back to you.","owner":null,"effect":"no_action"},
+  {"case":"inventory","user":"How many workers do I have saved, and are any working right now?","owner":null,"effect":"inventory"}
+]
