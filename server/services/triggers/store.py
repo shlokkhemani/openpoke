@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sqlite3
 import threading
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -100,6 +101,13 @@ class TriggerStore:
                 (agent_name,),
             ).fetchall()
         return [self._row_to_record(row) for row in rows]
+
+    def iter_open_reminders(self):
+        """Read ownership directly from the scheduler, including resumable reminders."""
+        with closing(self._connect()) as conn:
+            yield from conn.execute(
+                "SELECT id, agent_name, payload FROM triggers WHERE status IN ('active', 'paused')"
+            )
 
     def fetch_due(
         self, agent_name: Optional[str], before_iso: str

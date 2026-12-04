@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Dict, List
 
 from ...services.execution import get_agent_roster, get_execution_agent_logs
+from ...services.work_lookup import WorkReference, find_open_work
 
 _prompt_path = Path(__file__).parent / "system_prompt.md"
 SYSTEM_PROMPT = _prompt_path.read_text(encoding="utf-8").strip()
@@ -36,9 +37,12 @@ def _words(text: str) -> set[str]:
     return set(re.findall(r"[^\W_]+", text.casefold()))
 
 
-def _shortlist(names: list[str], message: str, transcript: str, matches: list[dict[str, str]]) -> list[str]:
-    # Keep the owners of the shown notes. Fill any remaining slots using the same word-overlap rule.
-    selected = [m["agent_name"] for m in matches[:3]]
+def _shortlist(names: list[str], message: str, transcript: str, matches: list[dict[str, str]],
+               references: list[WorkReference]) -> list[str]:
+    # Reserve room for the three historical notes even when every live item has a different owner.
+    owners = list(dict.fromkeys(item.owner for item in references if item.owner in names))
+    reports = [m["agent_name"] for m in matches[:3]]
+    selected = list(dict.fromkeys(owners[:2] + reports + owners[2:]))[:_SHORTLIST_LIMIT]
     excerpts = {m["agent_name"]: _words(m["excerpt"]) for m in matches}
     words = _words(message)
     current = words - _QUERY_STOP_WORDS
@@ -76,7 +80,9 @@ async def prepare_user_message(latest_text: str, transcript: str) -> List[Dict[s
     if names and terms:
         store = get_execution_agent_logs()
         matches = await asyncio.to_thread(store.search_reports, names, " ".join(terms))
-    return prepare_message_with_history(latest_text, transcript, agent_names=names, reports=matches)
+    references, more = await asyncio.to_thread(find_open_work, latest_text, set(terms)) if terms else ([], False)
+    return prepare_message_with_history(latest_text, transcript, agent_names=names, reports=matches,
+                                        work_references=references, more_work_matches=more)
 
 
 # Build structured message with conversation history, active agents, and current turn
@@ -87,14 +93,17 @@ def prepare_message_with_history(
     *,
     agent_names: list[str] | None = None,
     reports: list[dict[str, str]] | None = None,
+    work_references: list[WorkReference] | None = None,
+    more_work_matches: bool = False,
 ) -> List[Dict[str, str]]:
     """Compose a message that bundles history, roster, and the latest turn."""
     sections: List[str] = []
 
     sections.append(_render_conversation_history(transcript))
     names = _load_agent_names() if agent_names is None else agent_names
-    shortlist = _shortlist(names, latest_text, transcript, reports or [])
-    sections.append(f"<active_agents>\n{_render_active_agents(shortlist)}\n</active_agents>")
+    shortlist = _shortlist(names, latest_text, transcript, reports or [], work_references or [])
+    counts = f'<roster total_saved="{len(names)}" shown="{len(shortlist)}" />'
+    sections.append(f"<active_agents>\n{counts}\n{_render_active_agents(shortlist)}\n</active_agents>")
     if reports:
         lines = [
             f'<report agent="{escape(r["agent_name"])}" timestamp="{escape(r["timestamp"])}">'
@@ -102,6 +111,18 @@ def prepare_message_with_history(
             for r in reports[:3]
         ]
         sections.append("<worker_reports>\n" + "\n".join(lines) + "\n</worker_reports>")
+    if work_references:
+        lines = [
+            f'<{item.kind} id="{escape(item.identifier)}" owner="{escape(item.owner)}">'
+            f'{escape(item.description)}</{item.kind}>'
+            for item in work_references
+        ]
+        more = str(more_work_matches).lower()
+        guidance = ("These records identify owners. For a requested change or fresh check, "
+                    "dispatch to the matching owner. Use the approved-draft action for a confirmed draft. "
+                    "If the user needs to choose between items, ask which one.")
+        sections.append(f'<matching_open_work more_matches="{more}">\n{guidance}\n'
+                        + "\n".join(lines) + "\n</matching_open_work>")
     sections.append(_render_current_turn(latest_text, message_type))
 
     content = "\n\n".join(sections)
@@ -119,7 +140,7 @@ def _render_conversation_history(transcript: str) -> str:
 # Format currently active execution agents into XML tags for LLM awareness
 def _render_active_agents(agents: list[str]) -> str:
     if not agents:
-        return "None"
+        return ""
 
     rendered: List[str] = []
     for agent_name in agents:

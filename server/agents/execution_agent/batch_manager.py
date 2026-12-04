@@ -8,6 +8,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional
 
+from ..dispatch import current_turn
+from ...services.conversation import get_conversation_log
+from ...services.gmail.drafts import Draft
 from .runtime import ExecutionAgentRuntime, ExecutionResult
 from ...logging_config import logger
 
@@ -41,7 +44,7 @@ class ExecutionBatchManager:
         self.timeout_seconds = timeout_seconds
         self._pending: Dict[str, PendingExecution] = {}
         self._batch_lock = asyncio.Lock()
-        self._batch_state: Optional[_BatchState] = None
+        self._batches: Dict[str, _BatchState] = {}
 
     # Run execution agent with timeout handling and batch coordination for interaction agent
     async def execute_agent(
@@ -49,6 +52,8 @@ class ExecutionBatchManager:
         agent_name: str,
         instructions: str,
         request_id: Optional[str] = None,
+        *,
+        approved_draft: Optional[Draft] = None,
     ) -> ExecutionResult:
         """Execute an agent asynchronously and buffer the result for batch dispatch."""
 
@@ -60,8 +65,9 @@ class ExecutionBatchManager:
         try:
             logger.info(f"[{agent_name}] Execution started")
             runtime = ExecutionAgentRuntime(agent_name=agent_name)
+            work = runtime.send_approved_draft(approved_draft) if approved_draft else runtime.execute(instructions)
             result = await asyncio.wait_for(
-                runtime.execute(instructions),
+                work,
                 timeout=self.timeout_seconds,
             )
             status = "SUCCESS" if result.success else "FAILED"
@@ -85,7 +91,12 @@ class ExecutionBatchManager:
         finally:
             self._pending.pop(request_id, None)
 
-        await self._complete_execution(batch_id, result, agent_name)
+        if approved_draft:
+            message = result.response if result.error is None else (
+                "I couldn’t confirm the draft was sent. Please check Sent before retrying."
+            )
+            get_conversation_log().record_reply(message)
+        await self._complete_execution(batch_id, result, agent_name, include_result=approved_draft is None)
         return result
 
     # Add execution request to current batch or create new batch if none exists
@@ -98,13 +109,10 @@ class ExecutionBatchManager:
         """Attach a new execution to the active batch, opening one when required."""
 
         async with self._batch_lock:
-            if self._batch_state is None:
-                batch_id = str(uuid.uuid4())
-                self._batch_state = _BatchState(batch_id=batch_id)
-            else:
-                batch_id = self._batch_state.batch_id
-
-            self._batch_state.pending += 1
+            turn = current_turn.get()
+            batch_id = turn.id if turn else request_id
+            state = self._batches.setdefault(batch_id, _BatchState(batch_id=batch_id))
+            state.pending += 1
             self._pending[request_id] = PendingExecution(
                 request_id=request_id,
                 agent_name=agent_name,
@@ -120,25 +128,27 @@ class ExecutionBatchManager:
         batch_id: str,
         result: ExecutionResult,
         agent_name: str,
+        *, include_result: bool = True,
     ) -> None:
         """Record the execution result and dispatch when the batch drains."""
 
         dispatch_payload: Optional[str] = None
 
         async with self._batch_lock:
-            state = self._batch_state
-            if state is None or state.batch_id != batch_id:
+            state = self._batches.get(batch_id)
+            if state is None:
                 logger.warning(f"[{agent_name}] Dropping result for unknown batch")
                 return
 
-            state.results.append(result)
+            if include_result:
+                state.results.append(result)
             state.pending -= 1
 
             if state.pending == 0:
                 dispatch_payload = self._format_batch_payload(state.results)
                 agent_names = [entry.agent_name for entry in state.results]
                 logger.info(f"Execution batch completed: {', '.join(agent_names)}")
-                self._batch_state = None
+                del self._batches[batch_id]
 
         if dispatch_payload:
             await self._dispatch_to_interaction_agent(dispatch_payload)
@@ -164,7 +174,7 @@ class ExecutionBatchManager:
 
         self._pending.clear()
         async with self._batch_lock:
-            self._batch_state = None
+            self._batches.clear()
 
     # Format multiple execution results into single message for interaction agent
     def _format_batch_payload(self, results: List[ExecutionResult]) -> str:
@@ -172,7 +182,7 @@ class ExecutionBatchManager:
 
         entries: List[str] = []
         for result in results:
-            status = "SUCCESS" if result.success else "FAILED"
+            status = "WORKER REPORT" if result.success else "FAILED"
             response_text = (result.response or "(no response provided)").strip()
             entries.append(f"[{status}] {result.agent_name}: {response_text}")
         return "\n".join(entries)
@@ -191,3 +201,7 @@ class ExecutionBatchManager:
             return
 
         loop.create_task(runtime.handle_agent_message(payload))
+
+
+# Chat assignments and scheduled jobs share one process-level view of active work.
+execution_batch_manager = ExecutionBatchManager()

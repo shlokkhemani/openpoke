@@ -1,10 +1,13 @@
 """Simplified Execution Agent Runtime."""
 
+import asyncio
 import inspect
 import json
 from typing import Dict, Any, List, Optional, Tuple
 from dataclasses import dataclass
 
+from ..dispatch import current_turn
+from ...services.gmail import drafts, execute_gmail_tool, get_active_gmail_user_id
 from .agent import ExecutionAgent
 from .tools import get_tool_schemas, get_tool_registry
 from ...config import get_settings
@@ -46,10 +49,15 @@ class ExecutionAgentRuntime:
             # Build system prompt with history
             system_prompt = self.agent.build_system_prompt_with_history()
 
+            turn = current_turn.get()
+            if turn is not None:
+                turn.worker_started()
+
             # Start conversation with the instruction
             messages = [{"role": "user", "content": instructions}]
             tools_executed: List[str] = []
             final_response: Optional[str] = None
+            created_drafts = []
 
             for iteration in range(self.MAX_TOOL_ITERATIONS):
                 logger.info(
@@ -102,6 +110,10 @@ class ExecutionAgentRuntime:
                     if success:
                         logger.info(f"[{self.agent.name}] Tool {tool_name} completed successfully")
                         record_payload = self._safe_json_dump(result)
+                        if tool_name == "gmail_create_draft":
+                            draft_id = drafts.receipt_id(result)
+                            if draft_id:
+                                created_drafts.append(draft_id)
                     else:
                         error_detail = result.get("error") if isinstance(result, dict) else str(result)
                         logger.warning(f"[{self.agent.name}] Tool {tool_name} failed: {error_detail}")
@@ -126,6 +138,8 @@ class ExecutionAgentRuntime:
             if final_response is None:
                 raise RuntimeError("LLM did not return a final response")
 
+            if created_drafts:
+                final_response += "\nGmail draft creation receipts: " + ", ".join(created_drafts)
             self.agent.record_response(final_response)
 
             return ExecutionResult(
@@ -147,6 +161,32 @@ class ExecutionAgentRuntime:
                 response=failure_text,
                 error=error_msg
             )
+
+    async def send_approved_draft(self, draft: drafts.Draft) -> ExecutionResult:
+        """An approved, identified provider operation needs no further model decision."""
+        turn = current_turn.get()
+        if turn is None or turn.superseded or draft.account != get_active_gmail_user_id():
+            return ExecutionResult(self.agent.name, False, "The approval changed before sending. No send was started.")
+        if self.agent.name != draft.owner or not drafts.transition(draft, "shown", "sending"):
+            return ExecutionResult(self.agent.name, False, "This draft is no longer awaiting approval.")
+        turn.worker_started()
+        arguments = {"draft_id": draft.draft_id}
+        try:
+            receipt = await asyncio.to_thread(execute_gmail_tool, "GMAIL_SEND_DRAFT", draft.account, arguments=arguments)
+        except asyncio.CancelledError:
+            drafts.transition(draft, "sending", "unconfirmed")
+            raise
+        except Exception as exc:
+            receipt = {"error": str(exc)}
+        confirmed = bool(drafts.receipt_id(receipt))
+        # A timeout can occur after Gmail accepts a send. Leave unconfirmed attempts
+        # out of the retryable state until the mailbox is reconciled.
+        drafts.transition(draft, "sending", "sent" if confirmed else "unconfirmed")
+        self.agent.record_tool_execution("gmail_execute_draft", json.dumps(arguments), self._safe_json_dump(receipt))
+        message = (f"Sent “{draft.subject}” to {draft.recipient}." if confirmed
+                   else f"I couldn’t confirm whether “{draft.subject}” was sent. Please check Sent before retrying.")
+        self.agent.record_response(message)
+        return ExecutionResult(self.agent.name, confirmed, message, tools_executed=["gmail_execute_draft"])
 
     # Execute OpenRouter API call with system prompt, messages, and optional tool schemas
     async def _make_llm_call(self, system_prompt: str, messages: List[Dict], with_tools: bool) -> Dict:
@@ -231,6 +271,8 @@ class ExecutionAgentRuntime:
             result = tool_func(**arguments)
             if inspect.isawaitable(result):
                 result = await result
+            if isinstance(result, dict) and (result.get("error") or result.get("successful") is False):
+                return False, result
             return True, result
         except Exception as e:
             return False, {"error": str(e)}

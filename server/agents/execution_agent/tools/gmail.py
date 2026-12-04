@@ -6,6 +6,7 @@ import json
 from typing import Any, Callable, Dict, List, Optional
 
 from server.services.execution import get_execution_agent_logs
+from server.services.gmail import drafts
 from server.services.gmail import execute_gmail_tool, get_active_gmail_user_id
 
 _GMAIL_AGENT_NAME = "gmail-execution-agent"
@@ -354,6 +355,8 @@ def gmail_create_draft(
     is_html: Optional[bool] = None,
     thread_id: Optional[str] = None,
     attachment: Optional[Dict[str, Any]] = None,
+    *,
+    _owner: Optional[str] = None,
 ) -> Dict[str, Any]:
     arguments: Dict[str, Any] = {
         "recipient_email": recipient_email,
@@ -369,7 +372,15 @@ def gmail_create_draft(
     composio_user_id = get_active_gmail_user_id()
     if not composio_user_id:
         return {"error": "Gmail not connected. Please connect Gmail in settings first."}
-    return _execute("GMAIL_CREATE_EMAIL_DRAFT", composio_user_id, arguments)
+    result = _execute("GMAIL_CREATE_EMAIL_DRAFT", composio_user_id, arguments)
+    draft_id = drafts.receipt_id(result)
+    if _owner and draft_id:
+        details = [f"{label}: {', '.join(addresses)}" for label, addresses in
+                   (("Also to", extra_recipients), ("Cc", cc), ("Bcc", bcc)) if addresses]
+        if attachment:
+            details.append(f"Attachment: {attachment.get('name') or '(unnamed attachment)'}")
+        drafts.remember(composio_user_id, draft_id, _owner, recipient_email, subject, body, "\n".join(details))
+    return result
 
 
 # Send a previously created Gmail draft using Composio
@@ -380,6 +391,8 @@ def gmail_execute_draft(
     composio_user_id = get_active_gmail_user_id()
     if not composio_user_id:
         return {"error": "Gmail not connected. Please connect Gmail in settings first."}
+    if drafts.find(composio_user_id, draft_id):
+        return {"error": "This draft requires the user to approve its displayed version in chat."}
     return _execute("GMAIL_SEND_DRAFT", composio_user_id, arguments)
 
 
@@ -517,11 +530,14 @@ def gmail_search_people(
 
 
 # Return Gmail tool callables
-def build_registry(agent_name: str) -> Dict[str, Callable[..., Any]]:  # noqa: ARG001
+def build_registry(agent_name: str) -> Dict[str, Callable[..., Any]]:
     """Return Gmail tool callables."""
     
+    def create_owned_draft(**arguments):
+        return gmail_create_draft(**arguments, _owner=agent_name)
+
     return {
-        "gmail_create_draft": gmail_create_draft,
+        "gmail_create_draft": create_owned_draft,
         "gmail_execute_draft": gmail_execute_draft,
         "gmail_delete_draft": gmail_delete_draft,
         "gmail_forward_email": gmail_forward_email,

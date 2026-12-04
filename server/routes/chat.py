@@ -25,6 +25,9 @@ def chat_history() -> ChatHistoryResponse:
 @router.delete("/history", response_model=ChatHistoryClearResponse)
 def clear_history() -> ChatHistoryClearResponse:
     from ..services import get_execution_agent_logs, get_agent_roster
+    from ..services.gmail import drafts
+
+    drafts.clear()
 
     # Clear conversation log
     log = get_conversation_log()

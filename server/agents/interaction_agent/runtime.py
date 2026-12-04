@@ -5,6 +5,7 @@ import json
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set
 
+from ..dispatch import begin_user_turn, current_turn
 from .agent import build_system_prompt, prepare_message_with_history, prepare_user_message
 from .tools import ToolResult, get_tool_schemas, handle_tool_call
 from ...config import get_settings
@@ -66,6 +67,7 @@ class InteractionAgentRuntime:
     async def execute(self, user_message: str) -> InteractionResult:
         """Handle a user-authored message."""
 
+        token = current_turn.set(begin_user_turn())
         try:
             transcript_before = self._load_conversation_transcript()
             self.conversation_log.record_user_message(user_message)
@@ -89,16 +91,22 @@ class InteractionAgentRuntime:
 
         except Exception as exc:
             logger.error("Interaction agent failed", extra={"error": str(exc)})
+            message = "I couldn’t finish processing that request."
+            self.conversation_log.record_reply(message)
             return InteractionResult(
                 success=False,
-                response="",
+                response=message,
                 error=str(exc),
             )
+        finally:
+            current_turn.reset(token)
 
     # Handle incoming messages from execution agents and generate appropriate responses
     async def handle_agent_message(self, agent_message: str) -> InteractionResult:
         """Process a status update emitted by an execution agent."""
 
+        # Callbacks run in child tasks that inherit ContextVars from the original user.
+        token = current_turn.set(None)
         try:
             transcript_before = self._load_conversation_transcript()
             self.conversation_log.record_agent_message(agent_message)
@@ -129,6 +137,8 @@ class InteractionAgentRuntime:
                 response="",
                 error=str(exc),
             )
+        finally:
+            current_turn.reset(token)
 
     # Core interaction loop that handles LLM calls and tool executions until completion
     async def _run_interaction_loop(
@@ -140,12 +150,15 @@ class InteractionAgentRuntime:
 
         summary = _LoopSummary()
 
+        user_turn = current_turn.get() is not None
+        dispatch_tools = {"send_message_to_agent", "send_approved_draft"}
+        accepted = {}
         for iteration in range(self.MAX_TOOL_ITERATIONS):
             response = await self._make_llm_call(system_prompt, messages)
             assistant_message = self._extract_assistant_message(response)
 
             assistant_content = (assistant_message.get("content") or "").strip()
-            if assistant_content:
+            if assistant_content and not user_turn:
                 summary.last_assistant_text = assistant_content
 
             raw_tool_calls = assistant_message.get("tool_calls") or []
@@ -160,23 +173,41 @@ class InteractionAgentRuntime:
             messages.append(assistant_entry)
 
             if not parsed_tool_calls:
-                break
+                if not user_turn:
+                    break
+                # Some providers can return plain text even with a required tool.
+                messages.append({"role": "user", "content": "Choose a reply, question, or worker assignment using a tool."})
+                continue
 
+            assigning = any(tool.name in dispatch_tools for tool in parsed_tool_calls)
+            terminal = assigning or any(tool.name == "wait" for tool in parsed_tool_calls)
+            all_accepted = True
             for tool_call in parsed_tool_calls:
-                summary.tool_names.append(tool_call.name)
-
-                if tool_call.name == "send_message_to_agent":
-                    agent_name = tool_call.arguments.get("agent_name")
-                    if isinstance(agent_name, str) and agent_name:
-                        summary.execution_agents.add(agent_name)
-
-                if tool_call.name == "search_worker_history":
+                key = (tool_call.name, json.dumps(tool_call.arguments, sort_keys=True))
+                if user_turn and assigning and tool_call.name == "send_message_to_user":
+                    # The worker publishes progress when it actually starts.
+                    result = ToolResult(True, {"status": "worker_will_report"})
+                elif user_turn and tool_call.name == "send_message_to_user" and tool_call.arguments.get("kind") not in (
+                    "answer", "clarification", "acknowledgment", "progress"
+                ):
+                    result = ToolResult(False, {"error": "Choose a reply kind. Use a worker assignment for promised work."})
+                elif tool_call.name in dispatch_tools and key in accepted:
+                    result = accepted[key]
+                elif tool_call.name == "search_worker_history":
                     result = await asyncio.to_thread(self._execute_tool, tool_call)
                 else:
                     result = self._execute_tool(tool_call)
 
+                if result.success:
+                    summary.tool_names.append(tool_call.name)
+                    if tool_call.name in dispatch_tools:
+                        accepted[key] = result
+                        summary.execution_agents.add(result.payload["agent_name"])
+                else:
+                    all_accepted = False
                 if result.user_message:
                     summary.user_messages.append(result.user_message)
+                    terminal = True
 
                 tool_message = {
                     "role": "tool",
@@ -184,10 +215,12 @@ class InteractionAgentRuntime:
                     "content": self._format_tool_result(tool_call, result),
                 }
                 messages.append(tool_message)
+            if user_turn and all_accepted and terminal:
+                break
         else:
             raise RuntimeError("Reached tool iteration limit without final response")
 
-        if not summary.user_messages and not summary.last_assistant_text:
+        if not summary.tool_names and not summary.last_assistant_text:
             logger.warning("Interaction loop exited without assistant content")
 
         return summary
@@ -218,6 +251,7 @@ class InteractionAgentRuntime:
             system=system_prompt,
             api_key=self.api_key,
             tools=self.tool_schemas,
+            tool_choice="required" if current_turn.get() is not None else None,
         )
 
     # Extract the assistant's message from the OpenRouter API response structure
