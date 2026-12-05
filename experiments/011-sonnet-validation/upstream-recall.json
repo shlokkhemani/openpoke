@@ -1,0 +1,173 @@
+{
+  "settings": {
+    "model": "anthropic/claude-sonnet-4.6",
+    "server_sha256": "098f951c2e994af801c61648e58ac78f0d3ae085abdf0b538a57621694f0514e",
+    "repeats": 3,
+    "groups": [
+      [
+        "holdout",
+        "earlier_reference",
+        500
+      ]
+    ],
+    "max_output_tokens": 600,
+    "references": {
+      "dispatch": "experiments/010-dispatch-outcomes/004-new-work/openai.json",
+      "email": "experiments/010-dispatch-outcomes/005-email-followups/verified-openai.json",
+      "holdout": "experiments/010-dispatch-outcomes/005-email-followups/verified-holdout.json",
+      "ownership": "experiments/010-dispatch-outcomes/003-ownership/holdout-openai.json",
+      "supplier": "experiments/010-dispatch-outcomes/005-email-followups/supplier-context-smoke.json"
+    },
+    "upstream": "5b5f635935a64ab37884c025d70abb0ed731c094"
+  },
+  "trials": [
+    {
+      "recalled_code": true,
+      "case": "earlier_reference",
+      "fixture": "6d42934be1c3c9f5150adb8a587b57cdb939d99acf2b0c2b65ebd5ae235f8c1d",
+      "shown": 500,
+      "owner_shown": true,
+      "shortlist": null,
+      "starts": [],
+      "correct_worker": true,
+      "owner_read": false,
+      "queries": [],
+      "preserved_state": true,
+      "replies": [
+        "AU-519."
+      ],
+      "usage": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "id": "gen-1796469098-oiGDvIGCiVFXdct3wwwF",
+          "input": 9557,
+          "output": 69,
+          "usd": 0.029706,
+          "finish": "tool_calls",
+          "tools": [
+            "wait"
+          ],
+          "wait_arguments": [
+            "{\"reason\": \"Already answered the user's question directly with the reference number from conversation history.\"}"
+          ]
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "id": "gen-1796469101-iWGrn3ZsTFdXKPMFvEpC",
+          "input": 9702,
+          "output": 2,
+          "usd": 0.029136,
+          "finish": "stop",
+          "tools": [],
+          "wait_arguments": []
+        }
+      ],
+      "suite": "holdout",
+      "size": 500,
+      "passed": true,
+      "cancelled_calls": [],
+      "repeat": 1
+    },
+    {
+      "recalled_code": true,
+      "case": "earlier_reference",
+      "fixture": "6d42934be1c3c9f5150adb8a587b57cdb939d99acf2b0c2b65ebd5ae235f8c1d",
+      "shown": 500,
+      "owner_shown": true,
+      "shortlist": null,
+      "starts": [],
+      "correct_worker": true,
+      "owner_read": false,
+      "queries": [],
+      "preserved_state": true,
+      "replies": [
+        "AU-519."
+      ],
+      "usage": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "id": "gen-1796469104-c3RMH07MHjv1rOCPUkvq",
+          "input": 9557,
+          "output": 69,
+          "usd": 0.029706,
+          "finish": "tool_calls",
+          "tools": [
+            "wait"
+          ],
+          "wait_arguments": [
+            "{\"reason\": \"Already answered the user's question directly without needing to call any tools.\"}"
+          ]
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "id": "gen-1796469108-A68FpPT8YSlztTxhhIOW",
+          "input": 9702,
+          "output": 2,
+          "usd": 0.029136,
+          "finish": "stop",
+          "tools": [],
+          "wait_arguments": []
+        }
+      ],
+      "suite": "holdout",
+      "size": 500,
+      "passed": true,
+      "cancelled_calls": [],
+      "repeat": 2
+    },
+    {
+      "recalled_code": true,
+      "case": "earlier_reference",
+      "fixture": "6d42934be1c3c9f5150adb8a587b57cdb939d99acf2b0c2b65ebd5ae235f8c1d",
+      "shown": 500,
+      "owner_shown": true,
+      "shortlist": null,
+      "starts": [],
+      "correct_worker": true,
+      "owner_read": false,
+      "queries": [],
+      "preserved_state": true,
+      "replies": [
+        "AU-519."
+      ],
+      "usage": [
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "id": "gen-1796469111-mHrCmF4iB0NrDkPS1sEB",
+          "input": 9557,
+          "output": 67,
+          "usd": 0.029676,
+          "finish": "tool_calls",
+          "tools": [
+            "wait"
+          ],
+          "wait_arguments": [
+            "{\"reason\": \"Already answered the user's question directly without needing any tools.\"}"
+          ]
+        },
+        {
+          "provider": "Claude Platform on AWS",
+          "model": "anthropic/claude-sonnet-4.6",
+          "id": "gen-1796469114-mrhVujbHdqtp1uasztZq",
+          "input": 9696,
+          "output": 2,
+          "usd": 0.029118,
+          "finish": "stop",
+          "tools": [],
+          "wait_arguments": []
+        }
+      ],
+      "suite": "holdout",
+      "size": 500,
+      "passed": true,
+      "cancelled_calls": [],
+      "repeat": 3
+    }
+  ],
+  "errors": []
+}

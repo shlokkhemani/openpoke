@@ -21,6 +21,8 @@ For independent work, the router can give a new worker a descriptive name and co
 
 An independent review reproduced a missed email follow-up when archived reports crowded out the contact's worker. Search now accepts a matching worker name on its own and ranks words by how many workers share them. At 500 workers the final verification showed the intended owner 12/12 times and recorded that worker reading the mailbox 11/12 times. Original OpenPoke made the correct read 12/12 times and the reviewed version did so 2/12 times. The updated router used 58% fewer first-call input tokens than upstream in this comparison. [Email follow-up results](experiments/010-dispatch-outcomes/005-email-followups/README.md)
 
+Claude Sonnet 4.6 passed 66/69 live trials on the fork through OpenRouter. The expected worker started on all 54 trials that needed one. One chat-recall question received no reply in three attempts. Original OpenPoke answered the same question 3/3 with Sonnet. [Sonnet validation and traces](experiments/011-sonnet-validation/README.md)
+
 ## Requirements
 - Python 3.10+
 - Node.js 18+

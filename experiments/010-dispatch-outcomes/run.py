@@ -96,7 +96,8 @@ def trigger_records(path):
         return [dict(row) for row in db.execute("SELECT * FROM triggers ORDER BY id")]
 
 
-async def trial(case, live, ledger, max_usd, scale_size=None, setup_fixture=None, publication_evidence=None):
+async def trial(case, live, ledger, max_usd, scale_size=None, setup_fixture=None, publication_evidence=None,
+                *, live_completion=None):
     import server.app
     from server.agents.execution_agent import runtime as worker
     from server.agents.execution_agent.tools import gmail
@@ -128,6 +129,10 @@ async def trial(case, live, ledger, max_usd, scale_size=None, setup_fixture=None
             first.update(roster_scale.first_request(payload))
         if not live:
             return httpx.Response(200, request=request, json={"choices": [{"message": scripted(case, payload, candidate, len(names))}]})
+        if live_completion is not None:
+            response, usage = await live_completion(client, request, payload, raw_send)
+            model_usage.append(usage)
+            return response
         payload.update(model=MODEL, max_completion_tokens=600)
         # Count every input byte as a possible token, plus chat framing. Reserve
         # before awaiting the network so concurrent callbacks share the same cap.
@@ -223,7 +228,12 @@ async def trial(case, live, ledger, max_usd, scale_size=None, setup_fixture=None
         response = await chat_send(ChatRequest(messages=[{"role": "user", "content": case["user"]}]))
         assert response.status_code == 202
         while outstanding := asyncio.all_tasks() - pending_before:
-            await asyncio.gather(*outstanding)
+            # A worker can be cancelled by its own deadline. Its batch still
+            # handles that timeout and publishes the result through the router.
+            completed, _ = await asyncio.wait(outstanding)
+            for task in completed:
+                if not task.cancelled():
+                    task.result()
         replies = [m.content for m in chat_history().messages[old:] if m.role == "assistant"]
         records = trigger_records(db_path)
         statuses = [row["status"] for row in records if row["id"] <= 3]
