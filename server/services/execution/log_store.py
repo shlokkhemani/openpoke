@@ -5,10 +5,11 @@ from __future__ import annotations
 import re
 import threading
 from collections import Counter
+from math import fsum, log
 from textwrap import wrap
 from html import escape, unescape
 from pathlib import Path
-from typing import Dict, Iterator, List, Tuple
+from typing import AbstractSet, Dict, Iterator, List, Tuple
 
 from ...logging_config import logger
 from ...utils.timezones import now_in_user_timezone
@@ -160,37 +161,58 @@ class ExecutionAgentLogStore:
         entries = list(self.iter_entries(agent_name))
         return entries[-limit:] if entries else []
 
-    def search_reports(self, agent_names: list[str], query: str) -> list[dict[str, str]]:
-        """Return up to five attributable excerpts from completed worker reports."""
+    def search_reports(self, agent_names: list[str], query: str, *,
+                       prior_name_terms: AbstractSet[str] = frozenset()) -> list[dict[str, str]]:
+        """Find up to five workers by name or by an attributable report excerpt."""
         words = re.compile(r"[^\W_]+")
         terms = set(words.findall(query.casefold()))
         if not terms:
             return []
 
-        # Legacy log filenames can represent more than one roster name.
+        # Count query words once per worker, even if a long history repeats them.
         slug_counts = Counter(_slugify(name) for name in agent_names)
-        matches = []
+        frequency = Counter()
+        candidates = []
         for name in agent_names:
-            if slug_counts[_slugify(name)] != 1:
-                continue
-            name_hits = terms.intersection(words.findall(name.casefold()))
-            best_score = (0, 0)
-            best = None
-            for tag, timestamp, text in self.iter_entries(name):
-                if tag != "agent_response":
-                    continue
-                for excerpt in wrap(text, width=360):
-                    hits = terms.intersection(words.findall(excerpt.casefold()))
-                    if not hits:
+            name_words = set(words.findall(name.casefold()))
+            name_hits = terms & name_words
+            seen = name_hits.copy()
+            excerpts = {}
+            # A shared legacy filename cannot establish which worker wrote a report.
+            if slug_counts[_slugify(name)] == 1:
+                for position, (tag, timestamp, text) in enumerate(self.iter_entries(name)):
+                    if tag != "agent_response" or terms.isdisjoint(words.findall(text.casefold())):
                         continue
-                    score = (len(hits | name_hits), len(hits))
-                    if score >= best_score:
-                        best_score = score
-                        best = {"agent_name": name, "timestamp": timestamp, "excerpt": excerpt}
-            if best is not None:
-                matches.append((best_score, best))
-        matches.sort(key=lambda match: (-match[0][0], -match[0][1], match[1]["agent_name"]))
-        return [entry for _, entry in matches[:5]]
+                    for excerpt in wrap(text, width=360):
+                        hits = frozenset(terms.intersection(words.findall(excerpt.casefold())))
+                        if hits:
+                            seen.update(hits)
+                            excerpts[hits] = (position, timestamp, excerpt)
+            if seen:
+                frequency.update(seen)
+                candidates.append((name, name_hits, excerpts, len(prior_name_terms & name_words)))
+
+        weights = {term: log((len(agent_names) + 1) / (count + 0.5)) for term, count in frequency.items()}
+        ranked = []
+        for name, name_hits, excerpts, prior_hits in candidates:
+            def score(report_hits):
+                evidence = name_hits | report_hits
+                # Prefer the most distinctive clue, then corroborating words. A
+                # single worker's name can outweigh the same stock reply in many logs.
+                return (max(weights[w] for w in evidence), fsum(weights[w] for w in evidence),
+                        len(name_hits), len(report_hits))
+
+            if excerpts:
+                best = max(excerpts, key=lambda hits: (score(hits), excerpts[hits][0]))
+                _, timestamp, excerpt = excerpts[best]
+                match = {"agent_name": name, "timestamp": timestamp, "excerpt": excerpt}
+            else:
+                best = frozenset()
+                match = {"agent_name": name, "matched_on": "name", "timestamp": "", "excerpt": ""}
+            # A previous mention breaks ties in current evidence before the five-worker cutoff.
+            ranked.append(((*score(best), prior_hits), match))
+        ranked.sort(key=lambda row: (tuple(-value for value in row[0]), row[1]["agent_name"]))
+        return [match for _, match in ranked[:5]]
 
     def list_agents(self) -> list[str]:
         """List all agents with logs."""

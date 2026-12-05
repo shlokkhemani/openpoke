@@ -18,6 +18,53 @@ def roster(messages):
 
 
 class WorkerShortlistTest(unittest.IsolatedAsyncioTestCase):
+    async def test_previous_reply_breaks_supplier_ties_before_the_cutoff(self):
+        names = [f"Supplier / Archive {i:03}" for i in range(498)] + ["Supplier / Mistral", "Supplier / Zephyr"]
+        with TemporaryDirectory() as tmp:
+            store = ExecutionAgentLogStore(Path(tmp))
+            with patch.object(agent, "_load_agent_names", return_value=names), patch.object(
+                agent, "get_execution_agent_logs", return_value=store
+            ), patch.object(agent, "find_open_work", return_value=([], False)):
+                for report in ("Message sent.", "Awaiting a reply."):
+                    for name in names:
+                        store.record_agent_response(name, report)
+                    for supplier in ("Zephyr", "Mistral"):
+                        with self.subTest(report=report, supplier=supplier):
+                            history = f"<poke_reply>I emailed {supplier} about the delivery.</poke_reply>"
+                            message = await agent.prepare_user_message("Did that supplier reply?", history)
+                            selected = roster(message)
+                            self.assertEqual(len(selected), 5)
+                            self.assertEqual(selected[0], f"Supplier / {supplier}")
+
+                history = "<poke_reply>I emailed Zephyr about the delivery.</poke_reply>"
+                new_topic = await agent.prepare_user_message("Did any supplier reply?", history)
+                self.assertEqual(roster(new_topic), names[:5])
+                named = await agent.prepare_user_message("Did that supplier Mistral reply?", history)
+                self.assertEqual(roster(named)[0], "Supplier / Mistral")
+
+    async def test_named_owner_survives_unrelated_reply_reports(self):
+        with TemporaryDirectory() as tmp:
+            store = ExecutionAgentLogStore(Path(tmp))
+            owner = "Email to Alice"
+            names = [owner] + [f"Archive {i:03}" for i in range(499)]
+            store.record_request(owner, "Invite Alice to lunch by email.")
+            store.record_agent_response(owner, "Lunch invitation sent. Awaiting a response.")
+            for i, name in enumerate(names[1:]):
+                store.record_agent_response(name, "No reply yet." if i % 5 == 0 else "Filed.")
+            for size in (10, 500):
+                with self.subTest(size=size), patch.object(agent, "_load_agent_names", return_value=names[:size]), patch.object(
+                    agent, "get_execution_agent_logs", return_value=store
+                ), patch.object(agent, "find_open_work", return_value=([], False)):
+                    messages = await agent.prepare_user_message("Did Alice reply yet?", "")
+                    selected = roster(messages)
+                    self.assertIn(owner, selected)
+                    self.assertLessEqual(len(selected), 5)
+            with patch.object(tools, "get_agent_roster") as saved, patch.object(tools, "get_execution_agent_logs", return_value=store):
+                saved.return_value.get_agents.return_value = names
+                found = tools.handle_tool_call("search_worker_history", {"query": "alice"})
+            self.assertEqual([match["agent_name"] for match in found.payload["matches"]], [owner])
+            self.assertFalse(found.payload["matches"][0].get("excerpt"))
+
     async def test_note_owners_remain_visible_and_full_history_is_searchable(self):
         with TemporaryDirectory() as tmp:
             store = ExecutionAgentLogStore(Path(tmp))

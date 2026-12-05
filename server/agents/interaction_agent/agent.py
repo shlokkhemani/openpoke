@@ -37,31 +37,30 @@ def _words(text: str) -> set[str]:
     return set(re.findall(r"[^\W_]+", text.casefold()))
 
 
-def _shortlist(names: list[str], message: str, transcript: str, matches: list[dict[str, str]],
+def _reference_terms(message: str, transcript: str) -> set[str]:
+    if _words(message).isdisjoint(_CONTEXT_REFERENCES):
+        return set()
+    entries = _HISTORY_ENTRY.findall(transcript)
+    return _words(unescape(entries[-1][1])) - _QUERY_STOP_WORDS if entries else set()
+
+
+def _shortlist(names: list[str], message: str, previous: set[str], matches: list[dict[str, str]],
                references: list[WorkReference]) -> list[str]:
-    # Reserve room for the three historical notes even when every live item has a different owner.
+    # Keep the first three search matches visible alongside the first two record owners.
     owners = list(dict.fromkeys(item.owner for item in references if item.owner in names))
-    reports = [m["agent_name"] for m in matches[:3]]
-    selected = list(dict.fromkeys(owners[:2] + reports + owners[2:]))[:_SHORTLIST_LIMIT]
-    excerpts = {m["agent_name"]: _words(m["excerpt"]) for m in matches}
-    words = _words(message)
-    current = words - _QUERY_STOP_WORDS
-    previous = set()
-    if words & _CONTEXT_REFERENCES:
-        entries = _HISTORY_ENTRY.findall(transcript)
-        if entries:
-            previous = _words(unescape(entries[-1][1])) - _QUERY_STOP_WORDS
+    matched = [m["agent_name"] for m in matches]
+    selected = list(dict.fromkeys(owners[:2] + matched[:3] + owners[2:] + matched[3:]))[:_SHORTLIST_LIMIT]
+    current = _words(message) - _QUERY_STOP_WORDS
 
     ranked = []
     for name in names:
         if name in selected:
             continue
         title = _words(name)
-        report_hits = current & excerpts.get(name, set())
-        hits = len((title & current) | report_hits)
+        hits = len(title & current)
         prior_hits = len(title & previous)
         if hits or prior_hits:
-            ranked.append((-hits, -len(report_hits), -prior_hits, name))
+            ranked.append((-hits, -prior_hits, name))
     ranked.sort()
     selected.extend(row[-1] for row in ranked[:_SHORTLIST_LIMIT - len(selected)])
     return selected
@@ -76,13 +75,14 @@ def _load_agent_names() -> list[str]:
 async def prepare_user_message(latest_text: str, transcript: str) -> List[Dict[str, str]]:
     names = _load_agent_names()
     terms = [w for w in re.findall(r"[^\W_]+", latest_text.casefold()) if w not in _QUERY_STOP_WORDS]
+    previous = _reference_terms(latest_text, transcript)
     matches = []
     if names and terms:
         store = get_execution_agent_logs()
-        matches = await asyncio.to_thread(store.search_reports, names, " ".join(terms))
+        matches = await asyncio.to_thread(store.search_reports, names, " ".join(terms), prior_name_terms=previous)
     references, more = await asyncio.to_thread(find_open_work, latest_text, set(terms)) if terms else ([], False)
     return prepare_message_with_history(latest_text, transcript, agent_names=names, reports=matches,
-                                        work_references=references, more_work_matches=more)
+                                        work_references=references, more_work_matches=more, prior_name_terms=previous)
 
 
 # Build structured message with conversation history, active agents, and current turn
@@ -95,20 +95,24 @@ def prepare_message_with_history(
     reports: list[dict[str, str]] | None = None,
     work_references: list[WorkReference] | None = None,
     more_work_matches: bool = False,
+    prior_name_terms: set[str] | None = None,
 ) -> List[Dict[str, str]]:
     """Compose a message that bundles history, roster, and the latest turn."""
     sections: List[str] = []
 
     sections.append(_render_conversation_history(transcript))
     names = _load_agent_names() if agent_names is None else agent_names
-    shortlist = _shortlist(names, latest_text, transcript, reports or [], work_references or [])
+    if prior_name_terms is None:
+        prior_name_terms = _reference_terms(latest_text, transcript)
+    shortlist = _shortlist(names, latest_text, prior_name_terms, reports or [], work_references or [])
     counts = f'<roster total_saved="{len(names)}" shown="{len(shortlist)}" />'
     sections.append(f"<active_agents>\n{counts}\n{_render_active_agents(shortlist)}\n</active_agents>")
-    if reports:
+    excerpts = [match for match in (reports or [])[:3] if match["excerpt"]]
+    if excerpts:
         lines = [
             f'<report agent="{escape(r["agent_name"])}" timestamp="{escape(r["timestamp"])}">'
             f'{escape(r["excerpt"])}</report>'
-            for r in reports[:3]
+            for r in excerpts
         ]
         sections.append("<worker_reports>\n" + "\n".join(lines) + "\n</worker_reports>")
     if work_references:

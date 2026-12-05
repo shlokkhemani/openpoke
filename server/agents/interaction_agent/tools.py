@@ -28,7 +28,7 @@ TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "search_worker_history",
-            "description": "Find saved workers by facts in their past reports. Returns worker names and matching excerpts.",
+            "description": "Find saved workers by name or by facts in their past reports. Report matches include excerpts.",
             "parameters": {
                 "type": "object",
                 "properties": {"query": {"type": "string", "description": "Distinctive keywords or an identifier from the earlier task."}},

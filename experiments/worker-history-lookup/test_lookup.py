@@ -58,6 +58,24 @@ class WorkerHistoryTest(unittest.TestCase):
         self.assertEqual(self.store.search_reports(["A", "A/B", "A-B", "Missing"], "cedar"), [])
         self.assertFalse(tools.handle_tool_call("search_worker_history", {"query": " "}).success)
 
+    def test_shared_names_and_report_clues(self):
+        names = ["Ren / Invitations", "Ren / Orders", "Other"]
+        self.store.record_agent_response(names[0], "The lunch reservation is confirmed.")
+        self.store.record_agent_response(names[1], "Order placed.")
+        self.assertEqual({m["agent_name"] for m in self.store.search_reports(names, "Ren")}, set(names[:2]))
+        matches = self.store.search_reports(names, "Ren lunch")
+        self.assertEqual(matches[0]["agent_name"], names[0])
+        self.assertIn("lunch", matches[0]["excerpt"])
+        self.assertEqual(matches[1]["matched_on"], "name")
+
+    def test_colliding_log_names_can_only_match_as_names(self):
+        names = ["Lab/West", "Lab-West"]
+        self.store.record_agent_response(names[0], "Secret ticket 183.")
+        self.assertEqual(self.store.search_reports(names, "183"), [])
+        matches = self.store.search_reports(names, "West")
+        self.assertEqual({m["agent_name"] for m in matches}, set(names))
+        self.assertTrue(all(m["matched_on"] == "name" and not m["excerpt"] for m in matches))
+
     def test_bounded_excerpts_and_latest_equal_match(self):
         names = [f"Worker {i}" for i in range(7)]
         for name in names:
@@ -67,6 +85,12 @@ class WorkerHistoryTest(unittest.TestCase):
         self.assertEqual(len(hits), 5)
         self.assertTrue(all("resolved" in h["excerpt"] and len(h["excerpt"]) <= 360 for h in hits))
         self.assertEqual(self.store.search_reports(names, "nonexistent"), [])
+
+    def test_equally_distinctive_clues_use_the_latest_report(self):
+        self.store.record_agent_response("Studio", "The copper status is pending.")
+        self.store.record_agent_response("Studio", "The bronze status is confirmed.")
+        result = self.store.search_reports(["Studio"], "copper bronze status")
+        self.assertIn("confirmed", result[0]["excerpt"])
 
 
 if __name__ == "__main__":
