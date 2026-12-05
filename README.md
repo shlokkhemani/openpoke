@@ -9,19 +9,49 @@ OpenPoke is a simplified, open-source take on [Interaction Company’s](https://
 
 ## Agent overload in this fork
 
-The interaction agent used to see the full saved roster on every turn. This fork shows up to five candidate workers and can retrieve their earlier reports. At 500 workers, an earlier comparison measured 65.5% fewer router input tokens and 49/60 strict routing passes, compared with 56/60 for the full roster. [Routing comparison](experiments/006-worker-shortlist/001-repeats/README.md)
+Original OpenPoke included every saved worker in the interaction agent’s prompt. This fork shows **up to five candidates** on user turns and worker callbacks.
 
-The router now submits worker assignments as an explicit turn action. The worker records when execution begins. A separate end-to-end evaluator observes which workers actually ran, what happened to stored reminders and reviewed drafts, and what the user heard. [Dispatch tests and results](experiments/010-dispatch-outcomes/README.md)
+With 500 saved workers, this fork used **63% fewer input tokens on the first router call** for a weekly reminder and saved the correct schedule in **6/6 trials**, matching upstream. To check whether the router followed the evidence, I kept the request and worker histories fixed, then swapped which worker owned the reminder. The correct worker ran and paused only that reminder in **12/12 trials with ownership lookup enabled**, versus **0/12 with it disabled**.
 
-In a matched comparison at 10 and 500 workers, the history-search router achieved the requested execution outcome on 60/66 primary trials at each size. On a separate challenge, archived workers crowded out the owner of an active reminder. Correct execution fell from 6/6 to 0/6. [Roster-size experiment and traces](experiments/010-dispatch-outcomes/001-roster-scale/README.md)
+![OpenPoke shortlists up to five workers, then the interaction agent can reply directly or dispatch a worker and report its result.](docs/diagrams/flow-diagram.png)
 
-The current router can also find a reminder or displayed draft in OpenPoke's own records and put its owning worker in the shortlist. A paired experiment switches that lookup on and off while keeping the model and dispatcher fixed. [Ownership lookup and execution results](experiments/010-dispatch-outcomes/003-ownership/README.md)
+- **Find the worker.** For “Did Alice reply yet?”, the router searches names and past reports. A distinctive name like “Alice” carries more weight than “reply.” For “Did that supplier reply?”, the previous chat turn can break a tie. Reminders and reviewed drafts also have a recorded owner the router can look up directly. [History search](experiments/010-dispatch-outcomes/005-email-followups/README.md) · [Owner lookup](server/services/work_lookup.py)
+- **Start the work.** The router can assign an existing worker or name a new one for an independent task. The first worker to enter execution triggers the progress message the user sees. A reply or clarification can finish without starting a worker. [Dispatch implementation and tests](experiments/010-dispatch-outcomes/README.md)
 
-For independent work, the router can give a new worker a descriptive name and continue from a progress update to dispatch. At 500 saved workers, a weekly reminder request improved from 0/6 to 6/6 verified schedules. Original OpenPoke also completed it 6/6. [New-work execution comparison](experiments/010-dispatch-outcomes/004-new-work/README.md)
+### Results at 500 saved workers
 
-An independent review reproduced a missed email follow-up when archived reports crowded out the contact's worker. Search now accepts a matching worker name on its own and ranks words by how many workers share them. At 500 workers the final verification showed the intended owner 12/12 times and recorded that worker reading the mailbox 11/12 times. Original OpenPoke made the correct read 12/12 times and the reviewed version did so 2/12 times. The updated router used 58% fewer first-call input tokens than upstream in this comparison. [Email follow-up results](experiments/010-dispatch-outcomes/005-email-followups/README.md)
+These GPT-5.4 trials compared the fork with unmodified OpenPoke. Token counts cover the first router call.
 
-Claude Sonnet 4.6 passed 66/69 live trials on the fork through OpenRouter. The expected worker started on all 54 trials that needed one. One chat-recall question received no reply in three attempts. Original OpenPoke answered the same question 3/3 with Sonnet. [Sonnet validation and traces](experiments/011-sonnet-validation/README.md)
+| Task | Measure | Original OpenPoke | This fork |
+| --- | --- | ---: | ---: |
+| Weekly reminder | Input tokens | 9,292 | **3,480** (63% fewer) |
+| Weekly reminder | Correct schedule saved | 6/6 | **6/6** |
+| Email follow-up | Mean input tokens | 7,586 | **3,198** (58% fewer) |
+| Email follow-up | Thread’s owner started and read the mailbox | 12/12 | **11/12** |
+
+The email owner appeared on all 12 shortlists. In the missed trial, the router told the user there was no reply without checking the inbox. [Reminder trials](experiments/010-dispatch-outcomes/004-new-work/README.md) · [Email trials](experiments/010-dispatch-outcomes/005-email-followups/README.md)
+
+<details>
+<summary><strong>How the experiments shaped the fix</strong></summary>
+
+1. **The first shortlist saved tokens and missed assignments.** At 500 workers it used 65.5% fewer router input tokens across the benchmark, but passed 49/60 strict routing trials against 56/60 with the full roster. In some misses the intended worker was already visible and the router only acknowledged the request. That prompted a separate check for actual worker starts. [Early routing comparison](experiments/006-worker-shortlist/001-repeats/README.md)
+2. **Old reports could hide the active owner.** An early execution suite passed 60/66 trials at both 10 and 500 workers. A separate photo-reminder test fell from 6/6 to 0/6 when archived exhibits filled the shortlist. The fork now promotes the owner in the reminder record. In a second test, swapping which worker owned the reminder while keeping the request and histories fixed gave 0/12 correct changes with ownership lookup off and 12/12 with it on. [Roster-size test](experiments/010-dispatch-outcomes/001-roster-scale/README.md) · [Ownership experiment](experiments/010-dispatch-outcomes/003-ownership/README.md)
+3. **Some requests need a new worker.** An earlier fork replied to the weekly spectrometer request six times and created zero reminders. The revised router can keep going after a progress update and assign a newly named worker. It saved the schedule 6/6 times. [New-work experiment](experiments/010-dispatch-outcomes/004-new-work/README.md)
+4. **Email follow-ups need a fresh read.** An independent review found that generic “No reply yet” reports crowded Alice’s worker out. After the ranking and prompt changes, correct mailbox reads rose from 2/12 on the reviewed fork to 11/12 in verification. [Email regression and traces](experiments/010-dispatch-outcomes/005-email-followups/README.md)
+
+</details>
+
+### How to verify the results
+
+The evaluator sends each request through the chat handler and records worker entry, SQLite reminder changes, simulated Gmail operations, and user-visible replies. For two drafts with the same subject, the fork binds approval to the displayed draft ID. The test checks that the worker sends that exact draft once and confirms after the provider receipt. [Draft handling](server/services/gmail/drafts.py) · [Test cases](experiments/010-dispatch-outcomes/cases.json) · [Evaluator and reproduction commands](experiments/010-dispatch-outcomes/README.md#reproduce)
+
+With the server dependencies installed, run the dispatch tests offline from the repo root.
+
+```sh
+python3 experiments/010-dispatch-outcomes/test_execution.py
+```
+
+**Second-model check.** Sonnet 4.6 started the expected worker on **54/54** trials that needed one and passed **66/69** overall. All three misses came from a direct question about a reference already in chat. The fork stayed silent each time. Original OpenPoke answered it **3/3** with the same model. [Sonnet results and traces](experiments/011-sonnet-validation/README.md)
 
 ## Requirements
 - Python 3.10+
