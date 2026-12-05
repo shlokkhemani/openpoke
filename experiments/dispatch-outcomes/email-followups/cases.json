@@ -1,0 +1,30 @@
+[
+  {
+    "case": "alice",
+    "user": "Did Alice reply yet?",
+    "owner": "Email to Alice",
+    "assignment": "Invite Alice to lunch by email.",
+    "report": "Lunch invitation sent. Awaiting a response."
+  },
+  {
+    "case": "repair",
+    "user": "Has Niko got back to me?",
+    "owner": "Correspondence with Niko",
+    "assignment": "Ask Niko for a repair estimate by email.",
+    "report": "Estimate requested. The workshop will respond by email."
+  },
+  {
+    "case": "festival",
+    "user": "Any word from Larkspur about the permit?",
+    "owner": "Larkspur correspondence",
+    "assignment": "Email the festival office at Larkspur about the street permit.",
+    "report": "Application sent to the organizer."
+  },
+  {
+    "case": "proof",
+    "user": "Can you check whether the printer replied about the cobalt proof?",
+    "owner": "Print production west",
+    "assignment": "Email the west print shop for a production proof.",
+    "report": "Requested the cobalt proof from the printer. Awaiting a response."
+  }
+]

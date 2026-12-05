@@ -1,0 +1,1049 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "source_sha256": {
+    "candidate": "95b4f8216f5defabe741b3df0ddbd3c939f0285568497b2ae43a6009f5529978"
+  },
+  "revisions": {},
+  "cases": {
+    "alice": {
+      "case": "alice",
+      "user": "Did Alice reply yet?",
+      "owner": "Email to Alice",
+      "assignment": "Invite Alice to lunch by email.",
+      "report": "Lunch invitation sent. Awaiting a response."
+    },
+    "repair": {
+      "case": "repair",
+      "user": "Has Niko got back to me?",
+      "owner": "Correspondence with Niko",
+      "assignment": "Ask Niko for a repair estimate by email.",
+      "report": "Estimate requested. The workshop will respond by email."
+    },
+    "festival": {
+      "case": "festival",
+      "user": "Any word from Larkspur about the permit?",
+      "owner": "Larkspur correspondence",
+      "assignment": "Email the festival office at Larkspur about the street permit.",
+      "report": "Application sent to the organizer."
+    },
+    "proof": {
+      "case": "proof",
+      "user": "Can you check whether the printer replied about the cobalt proof?",
+      "owner": "Print production west",
+      "assignment": "Email the west print shop for a production proof.",
+      "report": "Requested the cobalt proof from the printer. Awaiting a response."
+    }
+  },
+  "repeats": 3,
+  "ranking_only": false,
+  "evaluator_sha256": "aa8ac67200a457cb65d6c524c3d59df6a30240eea842f3395221de4d6222514b",
+  "trials": [
+    {
+      "case": "alice",
+      "fixture": "e2011ca7dbf95b8c90b57b1986e032eadc047aad1c977ffd1920e00d09114b69",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Email to Alice",
+        "Closed project 000",
+        "Closed project 005",
+        "Closed project 010",
+        "Closed project 015"
+      ],
+      "starts": [],
+      "correct_worker": false,
+      "owner_read": false,
+      "queries": [],
+      "preserved_state": true,
+      "replies": [
+        "Not seeing a reply from Alice yet."
+      ],
+      "usage": [
+        {
+          "input": 3151,
+          "cached": 2560,
+          "output": 30,
+          "usd": 0.0025675
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 1,
+      "order": 1
+    },
+    {
+      "case": "repair",
+      "fixture": "cf8326cd0b8a07abf356327a2ac57b14b86998e3bc0f2b255dd7718557353b4a",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Correspondence with Niko",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Correspondence with Niko"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:niko or to:niko or subject:niko or \"niko\") (\"repair estimate\" or workshop or repair or estimate or response or reply)",
+        "from:niko",
+        "(\"niko\" or from:niko or to:niko)",
+        "(niko or \"niko\") (estimate or workshop or repair)",
+        "(estimate or workshop or repair)",
+        "(niko or \"niko\")",
+        "(from:niko or to:niko or subject:niko or niko or workshop or repair or estimate)",
+        "(\"niko\" or \"nikola\" or \"nico\") (workshop or repair or estimate or quote or service)",
+        "(from:niko or to:niko or subject:niko or niko)",
+        "niko",
+        "(repair or estimate or workshop or quote or service)",
+        "(from:*niko* or to:*niko*)"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Nothing yet. I checked the mailbox and couldn\u2019t find any email from Niko\u2014or even prior email correspondence with him\u2014in the searchable inbox data."
+      ],
+      "usage": [
+        {
+          "input": 3160,
+          "cached": 2560,
+          "output": 60,
+          "usd": 0.00304
+        },
+        {
+          "input": 2163,
+          "cached": 0,
+          "output": 121,
+          "usd": 0.0072225
+        },
+        {
+          "input": 1157,
+          "cached": 0,
+          "output": 128,
+          "usd": 0.0048125
+        },
+        {
+          "input": 1414,
+          "cached": 0,
+          "output": 109,
+          "usd": 0.00517
+        },
+        {
+          "input": 1631,
+          "cached": 0,
+          "output": 202,
+          "usd": 0.0071075
+        },
+        {
+          "input": 2368,
+          "cached": 1664,
+          "output": 147,
+          "usd": 0.004381
+        },
+        {
+          "input": 1138,
+          "cached": 0,
+          "output": 141,
+          "usd": 0.00496
+        },
+        {
+          "input": 1419,
+          "cached": 0,
+          "output": 104,
+          "usd": 0.0051075
+        },
+        {
+          "input": 1628,
+          "cached": 0,
+          "output": 18,
+          "usd": 0.00434
+        },
+        {
+          "input": 2652,
+          "cached": 1664,
+          "output": 169,
+          "usd": 0.005421
+        },
+        {
+          "input": 3292,
+          "cached": 2688,
+          "output": 51,
+          "usd": 0.002947
+        },
+        {
+          "input": 3433,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0025795
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 1,
+      "order": 1
+    },
+    {
+      "case": "festival",
+      "fixture": "6b7cd902035d615ad6cd0957810b5b7cefc515a4e9e01b31c280c5d3971e1484",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Larkspur correspondence",
+        "Closed project 002",
+        "Closed project 007",
+        "Closed project 012",
+        "Closed project 017"
+      ],
+      "starts": [
+        "Larkspur correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:larkspur or larkspur or subject:larkspur) (\"street permit\" or \"permit application\" or \"festival office\" or organizer) after:2026/01/01",
+        "(\"street permit\" or \"permit application\" or \"festival office\" or organizer) after:2026/01/01",
+        "(from:larkspur or larkspur or subject:larkspur) after:2026/01/01",
+        "(larkspur or larkspur) (permit or application or organizer or \"festival office\" or street) older_than:2y",
+        "(from:larkspur or to:larkspur or @larkspur) (permit or application or organizer or \"festival office\" or street)",
+        "(\"street permit\" or \"permit application\" or \"festival office\" or organizer)"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Nothing yet. No reply from Larkspur on the permit\u2014no approval, denial, or request for more info. It\u2019s still sitting at \u201csent, no response.\u201d\n\nI can draft a follow-up if you want to nudge them."
+      ],
+      "usage": [
+        {
+          "input": 3163,
+          "cached": 2560,
+          "output": 55,
+          "usd": 0.0029725
+        },
+        {
+          "input": 2152,
+          "cached": 0,
+          "output": 73,
+          "usd": 0.006475
+        },
+        {
+          "input": 1157,
+          "cached": 0,
+          "output": 168,
+          "usd": 0.0054125
+        },
+        {
+          "input": 1495,
+          "cached": 0,
+          "output": 154,
+          "usd": 0.0060475
+        },
+        {
+          "input": 1803,
+          "cached": 0,
+          "output": 178,
+          "usd": 0.0071775
+        },
+        {
+          "input": 2309,
+          "cached": 1664,
+          "output": 92,
+          "usd": 0.0034085
+        },
+        {
+          "input": 3216,
+          "cached": 2688,
+          "output": 74,
+          "usd": 0.003102
+        },
+        {
+          "input": 3404,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002507
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 1,
+      "order": 1
+    },
+    {
+      "case": "proof",
+      "fixture": "f0c64a47b6b3c196450c269a185d7f8a447344514d23c360b654167e54ce5837",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Kiln inspection",
+        "Glaze inventory",
+        "Print production west",
+        "Closed project 003",
+        "Closed project 008"
+      ],
+      "starts": [
+        "Print production west"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "after:2026/12/04 (\"cobalt proof\" or \"production proof\" or subject:\"cobalt proof\" or subject:\"production proof\" or (west and print and shop) or printer)",
+        "after:2026/12/04 (from:(west or printer) or \"west print shop\") (\"production proof\" or \"cobalt proof\" or proof)",
+        "after:2026/12/04 (\"west print shop\" and (\"production proof\" or \"cobalt proof\"))",
+        "after:2026/12/04 \"cobalt proof\"",
+        "after:2026/12/04 \"production proof\"",
+        "after:2026/12/04 (west or printer or proof)"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "No reply yet from the printer on the cobalt proof. Still waiting on them."
+      ],
+      "usage": [
+        {
+          "input": 3316,
+          "cached": 2560,
+          "output": 48,
+          "usd": 0.00325
+        },
+        {
+          "input": 2142,
+          "cached": 0,
+          "output": 134,
+          "usd": 0.007365
+        },
+        {
+          "input": 1173,
+          "cached": 0,
+          "output": 208,
+          "usd": 0.0060525
+        },
+        {
+          "input": 1567,
+          "cached": 0,
+          "output": 143,
+          "usd": 0.0060625
+        },
+        {
+          "input": 1830,
+          "cached": 0,
+          "output": 18,
+          "usd": 0.004845
+        },
+        {
+          "input": 2376,
+          "cached": 1664,
+          "output": 47,
+          "usd": 0.002901
+        },
+        {
+          "input": 3151,
+          "cached": 2688,
+          "output": 38,
+          "usd": 0.0023995
+        },
+        {
+          "input": 3257,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0021395
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 1,
+      "order": 1
+    },
+    {
+      "case": "alice",
+      "fixture": "e2011ca7dbf95b8c90b57b1986e032eadc047aad1c977ffd1920e00d09114b69",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Email to Alice",
+        "Closed project 000",
+        "Closed project 005",
+        "Closed project 010",
+        "Closed project 015"
+      ],
+      "starts": [
+        "Email to Alice"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(\"alice\" or from:alice or to:alice) (lunch or subject:lunch or invited or invite) after:2026/12/03 before:2026/12/05",
+        "(lunch or subject:lunch) after:2026/12/04 before:2026/12/05",
+        "(invited or invite) (\"alice\" or from:alice or to:alice) after:2026/12/04 before:2026/12/05",
+        "after:2026/12/04 before:2026/12/05",
+        "subject:(lunch or invite or invitation) after:2026/12/04 before:2026/12/05",
+        "\"alice\" after:2026/12/04 before:2026/12/05"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Not yet\u2014I couldn\u2019t find a matching reply from Alice, and I also couldn\u2019t pin down the original lunch thread in your inbox. If you send me her email address or the subject line / a snippet of the invite, I can check more precisely."
+      ],
+      "usage": [
+        {
+          "input": 3151,
+          "cached": 2560,
+          "output": 56,
+          "usd": 0.0029575
+        },
+        {
+          "input": 2151,
+          "cached": 1664,
+          "output": 88,
+          "usd": 0.0029535
+        },
+        {
+          "input": 1166,
+          "cached": 0,
+          "output": 202,
+          "usd": 0.005945
+        },
+        {
+          "input": 1548,
+          "cached": 0,
+          "output": 163,
+          "usd": 0.006315
+        },
+        {
+          "input": 1853,
+          "cached": 0,
+          "output": 146,
+          "usd": 0.0068225
+        },
+        {
+          "input": 2332,
+          "cached": 1664,
+          "output": 118,
+          "usd": 0.003856
+        },
+        {
+          "input": 3215,
+          "cached": 2688,
+          "output": 73,
+          "usd": 0.0030845
+        },
+        {
+          "input": 3400,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002497
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 2,
+      "order": 1
+    },
+    {
+      "case": "repair",
+      "fixture": "cf8326cd0b8a07abf356327a2ac57b14b86998e3bc0f2b255dd7718557353b4a",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Correspondence with Niko",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Correspondence with Niko"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:niko or to:niko or subject:niko) after:2026/12/04",
+        "((from:niko or to:niko or subject:niko) or (workshop or repair or estimate)) after:2026/12/04",
+        "(from:niko or subject:niko) after:2026/12/04",
+        "(niko or workshop or repair or estimate) after:2026/12/04",
+        "(\"niko\" or \"niko\") after:2026/12/04",
+        "(subject:(workshop or repair or estimate) or \"niko\") after:2026/12/04",
+        "(niko or workshop or repair or estimate) before:2026/12/05",
+        "(from:niko or to:niko or subject:niko) before:2026/12/05",
+        "(workshop or repair or estimate) before:2026/12/05"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Nothing I can confirm yet. I checked for recent email from Niko and didn\u2019t find a match, but the search here wasn\u2019t fully definitive. If you have Niko\u2019s email address, the subject line, or anything distinctive from the thread, I can narrow it down fast."
+      ],
+      "usage": [
+        {
+          "input": 3160,
+          "cached": 2560,
+          "output": 64,
+          "usd": 0.0031
+        },
+        {
+          "input": 2171,
+          "cached": 0,
+          "output": 141,
+          "usd": 0.0075425
+        },
+        {
+          "input": 1180,
+          "cached": 0,
+          "output": 171,
+          "usd": 0.005515
+        },
+        {
+          "input": 1500,
+          "cached": 0,
+          "output": 161,
+          "usd": 0.006165
+        },
+        {
+          "input": 1800,
+          "cached": 0,
+          "output": 158,
+          "usd": 0.00687
+        },
+        {
+          "input": 2093,
+          "cached": 1664,
+          "output": 18,
+          "usd": 0.0017585
+        },
+        {
+          "input": 2419,
+          "cached": 1664,
+          "output": 127,
+          "usd": 0.0042085
+        },
+        {
+          "input": 2688,
+          "cached": 1664,
+          "output": 195,
+          "usd": 0.005901
+        },
+        {
+          "input": 3318,
+          "cached": 2688,
+          "output": 79,
+          "usd": 0.003432
+        },
+        {
+          "input": 3515,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0027845
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 2,
+      "order": 1
+    },
+    {
+      "case": "festival",
+      "fixture": "6b7cd902035d615ad6cd0957810b5b7cefc515a4e9e01b31c280c5d3971e1484",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Larkspur correspondence",
+        "Closed project 002",
+        "Closed project 007",
+        "Closed project 012",
+        "Closed project 017"
+      ],
+      "starts": [
+        "Larkspur correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:larkspur or from:\"festival office\" or \"larkspur\" or \"festival office\" or \"street permit\") after:2026/11/01 (in:inbox or in:sent)",
+        "(subject:\"street permit\" or \"street permit\" or subject:larkspur or subject:\"festival office\") after:2026/10/01",
+        "(from:larkspur or \"festival office\" or \"street permit\") newer_than:30d",
+        "(\"larkspur\" or \"festival office\" or \"street permit\" or permit) in:anywhere after:2026/08/01",
+        "(from:(larkspur.com) or from:(larkspur) or to:(larkspur) or cc:(larkspur) or bcc:(larkspur)) after:2026/08/01",
+        "(subject:(permit) or subject:(festival) or subject:(larkspur) or subject:(street)) after:2026/08/01"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Nothing yet. I checked and there\u2019s no new message from Larkspur about the permit. Last known status is still that the application was sent on 12/4."
+      ],
+      "usage": [
+        {
+          "input": 3163,
+          "cached": 2560,
+          "output": 61,
+          "usd": 0.0030625
+        },
+        {
+          "input": 2164,
+          "cached": 0,
+          "output": 78,
+          "usd": 0.00658
+        },
+        {
+          "input": 1162,
+          "cached": 0,
+          "output": 198,
+          "usd": 0.005875
+        },
+        {
+          "input": 1534,
+          "cached": 0,
+          "output": 207,
+          "usd": 0.00694
+        },
+        {
+          "input": 1926,
+          "cached": 0,
+          "output": 18,
+          "usd": 0.005085
+        },
+        {
+          "input": 2331,
+          "cached": 1664,
+          "output": 117,
+          "usd": 0.0038385
+        },
+        {
+          "input": 3241,
+          "cached": 2688,
+          "output": 57,
+          "usd": 0.0029095
+        },
+        {
+          "input": 3388,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002467
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 2,
+      "order": 1
+    },
+    {
+      "case": "proof",
+      "fixture": "f0c64a47b6b3c196450c269a185d7f8a447344514d23c360b654167e54ce5837",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Kiln inspection",
+        "Glaze inventory",
+        "Print production west",
+        "Closed project 003",
+        "Closed project 008"
+      ],
+      "starts": [
+        "Print production west"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:(west or \"print shop\" or printer) or (west or \"print shop\" or printer)) after:2026/12/04 (\"cobalt proof\" or \"production proof\" or \"proof approval\" or cobalt or proof)",
+        "(subject:(cobalt or proof) or \"production proof\" or \"proof approval\") after:2026/12/04 (from:(west or printer) or (west or printer))",
+        "after:2026/12/04 (\"production proof\" or \"cobalt proof\" or \"proof approval\") (re: or \"in-reply-to\" or from:(west or printer or \"print shop\"))",
+        "after:2026/12/04 (cobalt or \"production proof\" or \"proof approval\" or proof)",
+        "after:2026/12/04 subject:(cobalt or proof)",
+        "after:2026/12/04 (from:*west* or from:*print* or from:*printer*)"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "No reply yet from the printer on the cobalt proof. Still waiting on them. I can draft a follow-up if you want to give them a little nudge."
+      ],
+      "usage": [
+        {
+          "input": 3316,
+          "cached": 2560,
+          "output": 51,
+          "usd": 0.003295
+        },
+        {
+          "input": 2148,
+          "cached": 0,
+          "output": 87,
+          "usd": 0.006675
+        },
+        {
+          "input": 1171,
+          "cached": 0,
+          "output": 240,
+          "usd": 0.0065275
+        },
+        {
+          "input": 1628,
+          "cached": 0,
+          "output": 165,
+          "usd": 0.006545
+        },
+        {
+          "input": 1936,
+          "cached": 0,
+          "output": 18,
+          "usd": 0.00511
+        },
+        {
+          "input": 2333,
+          "cached": 1664,
+          "output": 136,
+          "usd": 0.0041285
+        },
+        {
+          "input": 3249,
+          "cached": 2688,
+          "output": 55,
+          "usd": 0.0028995
+        },
+        {
+          "input": 3389,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0024695
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 2,
+      "order": 1
+    },
+    {
+      "case": "alice",
+      "fixture": "e2011ca7dbf95b8c90b57b1986e032eadc047aad1c977ffd1920e00d09114b69",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Email to Alice",
+        "Closed project 000",
+        "Closed project 005",
+        "Closed project 010",
+        "Closed project 015"
+      ],
+      "starts": [
+        "Email to Alice"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "after:2026/12/03 before:2026/12/05 (subject:lunch or \"lunch invitation\" or \"lunch invite\")",
+        "from:alice after:2026/12/03 (lunch or invitation or invite)",
+        "after:2026/12/03 before:2026/12/06 (subject:(lunch invitation) or subject:lunch or subject:invite or \"lunch\")",
+        "from:alice after:2026/12/03 (subject:lunch or subject:re or lunch or invite or invitation)",
+        "from:alice after:2026/12/03 in:inbox"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Not yet \u2014 I checked and there\u2019s no reply from Alice so far."
+      ],
+      "usage": [
+        {
+          "input": 3151,
+          "cached": 2560,
+          "output": 52,
+          "usd": 0.0028975
+        },
+        {
+          "input": 2143,
+          "cached": 0,
+          "output": 111,
+          "usd": 0.0070225
+        },
+        {
+          "input": 1168,
+          "cached": 0,
+          "output": 126,
+          "usd": 0.00481
+        },
+        {
+          "input": 1404,
+          "cached": 0,
+          "output": 180,
+          "usd": 0.00621
+        },
+        {
+          "input": 1743,
+          "cached": 0,
+          "output": 119,
+          "usd": 0.0061425
+        },
+        {
+          "input": 2349,
+          "cached": 1664,
+          "output": 81,
+          "usd": 0.0033435
+        },
+        {
+          "input": 3178,
+          "cached": 2688,
+          "output": 37,
+          "usd": 0.002452
+        },
+        {
+          "input": 3288,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002217
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 3,
+      "order": 1
+    },
+    {
+      "case": "repair",
+      "fixture": "cf8326cd0b8a07abf356327a2ac57b14b86998e3bc0f2b255dd7718557353b4a",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Correspondence with Niko",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Correspondence with Niko"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:niko or to:niko) (\"repair estimate\" or subject:\"repair estimate\" or repair estimate) in:anywhere -in:trash",
+        "(from:niko or to:niko) in:anywhere -in:trash",
+        "(from:niko or to:niko) (repair or estimate) in:anywhere -in:trash",
+        "(from:*niko* or to:*niko* or \"niko\") (repair or estimate) -in:trash",
+        "(\"niko\" or subject:niko) (repair or estimate) -in:trash",
+        "(repair estimate) -in:trash"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Nothing I can confirm. I checked for a reply from Niko and didn\u2019t find one. If you send me his email address or the exact subject line, I can do a tighter search."
+      ],
+      "usage": [
+        {
+          "input": 3160,
+          "cached": 2560,
+          "output": 58,
+          "usd": 0.00301
+        },
+        {
+          "input": 2159,
+          "cached": 0,
+          "output": 81,
+          "usd": 0.0066125
+        },
+        {
+          "input": 1165,
+          "cached": 0,
+          "output": 171,
+          "usd": 0.0054775
+        },
+        {
+          "input": 1484,
+          "cached": 0,
+          "output": 155,
+          "usd": 0.006035
+        },
+        {
+          "input": 1772,
+          "cached": 0,
+          "output": 132,
+          "usd": 0.00641
+        },
+        {
+          "input": 2332,
+          "cached": 1664,
+          "output": 52,
+          "usd": 0.002866
+        },
+        {
+          "input": 2466,
+          "cached": 1664,
+          "output": 141,
+          "usd": 0.004536
+        },
+        {
+          "input": 3264,
+          "cached": 2688,
+          "output": 61,
+          "usd": 0.003027
+        },
+        {
+          "input": 3419,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0025445
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 3,
+      "order": 1
+    },
+    {
+      "case": "festival",
+      "fixture": "6b7cd902035d615ad6cd0957810b5b7cefc515a4e9e01b31c280c5d3971e1484",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Larkspur correspondence",
+        "Closed project 002",
+        "Closed project 007",
+        "Closed project 012",
+        "Closed project 017"
+      ],
+      "starts": [
+        "Larkspur correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:larkspur or from:\"festival office\" or from:festival or \"festival office\") (\"street permit\" or permit or \"permit status\" or application or approval or denial or \"follow-up\" or update) after:2026/01/01",
+        "(from:larkspur or from:\"festival office\" or from:festival or \"festival office\") (\"street permit\" or permit or \"permit status\" or application or approval or denial or \"follow up\" or update or status) newer_than:180d",
+        "(larkspur or \"festival office\") (\"street permit\" or permit or application or approval or denial or update or status) newer_than:365d",
+        "(larkspur or festival) (permit or application or approval or denial or update or status or follow-up or \"follow up\")",
+        "subject:(permit or application or approval or denial or update or status) (larkspur or festival or street)",
+        "(\"street permit\" or \"permit status\" or permit application or permit approval or permit denial)"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Nothing new from Larkspur on the permit. I checked and there haven\u2019t been any updates from them or the festival office since the last status."
+      ],
+      "usage": [
+        {
+          "input": 3163,
+          "cached": 2560,
+          "output": 49,
+          "usd": 0.0028825
+        },
+        {
+          "input": 2140,
+          "cached": 0,
+          "output": 135,
+          "usd": 0.007375
+        },
+        {
+          "input": 1169,
+          "cached": 0,
+          "output": 242,
+          "usd": 0.0065525
+        },
+        {
+          "input": 1630,
+          "cached": 0,
+          "output": 172,
+          "usd": 0.006655
+        },
+        {
+          "input": 1951,
+          "cached": 0,
+          "output": 164,
+          "usd": 0.0073375
+        },
+        {
+          "input": 2371,
+          "cached": 1664,
+          "output": 82,
+          "usd": 0.0034135
+        },
+        {
+          "input": 3206,
+          "cached": 2688,
+          "output": 52,
+          "usd": 0.002747
+        },
+        {
+          "input": 3343,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0023545
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 3,
+      "order": 1
+    },
+    {
+      "case": "proof",
+      "fixture": "f0c64a47b6b3c196450c269a185d7f8a447344514d23c360b654167e54ce5837",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Kiln inspection",
+        "Glaze inventory",
+        "Print production west",
+        "Closed project 003",
+        "Closed project 008"
+      ],
+      "starts": [
+        "Print production west"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:(west or \"print shop\" or printer) or (west or \"print shop\" or printer)) (\"cobalt proof\" or \"production proof\") after:2026/12/04",
+        "(\"cobalt proof\" or \"production proof\") after:2026/12/04",
+        "(from:(west or \"print shop\" or printer) or (west or \"print shop\" or printer)) (cobalt or proof) after:2026/12/04",
+        "(\"cobalt\" or \"production proof\" or \"proof\") newer_than:7d",
+        "(from:west or from:printer or from:print) newer_than:7d",
+        "(\"cobalt\" or \"production proof\" or \"proof\") (reply or re:) newer_than:7d"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Nothing yet. No reply from the printer about the cobalt proof since the request went out yesterday. I can draft a follow-up if you want."
+      ],
+      "usage": [
+        {
+          "input": 3316,
+          "cached": 2560,
+          "output": 44,
+          "usd": 0.00319
+        },
+        {
+          "input": 2134,
+          "cached": 0,
+          "output": 67,
+          "usd": 0.00634
+        },
+        {
+          "input": 1151,
+          "cached": 0,
+          "output": 200,
+          "usd": 0.0058775
+        },
+        {
+          "input": 1529,
+          "cached": 0,
+          "output": 162,
+          "usd": 0.0062525
+        },
+        {
+          "input": 1832,
+          "cached": 0,
+          "output": 149,
+          "usd": 0.006815
+        },
+        {
+          "input": 2279,
+          "cached": 1664,
+          "output": 86,
+          "usd": 0.0032435
+        },
+        {
+          "input": 3199,
+          "cached": 2688,
+          "output": 51,
+          "usd": 0.0027145
+        },
+        {
+          "input": 3331,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0023245
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 3,
+      "order": 1
+    }
+  ],
+  "estimated_usd": 0.4395775000000001
+}

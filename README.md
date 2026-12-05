@@ -19,6 +19,8 @@ The current router can also find a reminder or displayed draft in OpenPoke's own
 
 For independent work, the router can give a new worker a descriptive name and continue from a progress update to dispatch. At 500 saved workers, a weekly reminder request improved from 0/6 to 6/6 verified schedules. Original OpenPoke also completed it 6/6. [New-work execution comparison](experiments/dispatch-outcomes/new-work/README.md)
 
+An independent review reproduced a missed email follow-up when archived reports crowded out the contact's worker. Search now accepts a matching worker name on its own and ranks words by how many workers share them. At 500 workers the final verification showed the intended owner 12/12 times and recorded that worker reading the mailbox 11/12 times. Original OpenPoke made the correct read 12/12 times and the reviewed version did so 2/12 times. The updated router used 58% fewer first-call input tokens than upstream in this comparison. [Email follow-up results](experiments/dispatch-outcomes/email-followups/README.md)
+
 ## Requirements
 - Python 3.10+
 - Node.js 18+

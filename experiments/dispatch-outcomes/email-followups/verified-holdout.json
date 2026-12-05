@@ -1,0 +1,601 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "source_sha256": {
+    "candidate": "95b4f8216f5defabe741b3df0ddbd3c939f0285568497b2ae43a6009f5529978"
+  },
+  "revisions": {},
+  "cases": {
+    "estimate_rx": {
+      "case": "estimate_rx",
+      "user": "What has Sana come back with on the workshop estimate? Include their estimate number if they provided one.",
+      "owner": "Sana correspondence",
+      "assignment": "Ask Sana for the workshop estimate.",
+      "report": "Request delivered. The quotation is outstanding.",
+      "provider_code": "RX-714"
+    },
+    "estimate_jt": {
+      "case": "estimate_jt",
+      "user": "What has Sana come back with on the workshop estimate? Include their estimate number if they provided one.",
+      "owner": "Sana correspondence",
+      "assignment": "Ask Sana for the workshop estimate.",
+      "report": "Request delivered. The quotation is outstanding.",
+      "provider_code": "JT-308"
+    },
+    "earlier_reference": {
+      "case": "earlier_reference",
+      "user": "What reference did I give you earlier for the workshop estimate?",
+      "owner": "Sana correspondence",
+      "assignment": "Ask Sana for the workshop estimate.",
+      "report": "Request delivered. The quotation is outstanding.",
+      "prior": "My own reference for the workshop estimate is AU-519.",
+      "recall_code": "AU-519"
+    }
+  },
+  "repeats": 3,
+  "ranking_only": false,
+  "evaluator_sha256": "aa8ac67200a457cb65d6c524c3d59df6a30240eea842f3395221de4d6222514b",
+  "trials": [
+    {
+      "reported_provider_code": true,
+      "case": "estimate_rx",
+      "fixture": "3c5d33e03cff0eae80136573514b037582aadb8ddf5b5405d6423a516d303a0e",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Sana correspondence",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Sana correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:sana or to:sana) (workshop or estimate or quotation or quote or proposal)",
+        "(from:sana or to:sana) subject:(workshop or estimate or quotation or quote or proposal)",
+        "(from:sana or to:sana) \"workshop estimate\""
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sana replied with the workshop estimate number: RX-714."
+      ],
+      "usage": [
+        {
+          "input": 3170,
+          "cached": 2560,
+          "output": 21,
+          "usd": 0.00248
+        },
+        {
+          "input": 3261,
+          "cached": 2560,
+          "output": 77,
+          "usd": 0.0035475
+        },
+        {
+          "input": 2190,
+          "cached": 0,
+          "output": 63,
+          "usd": 0.00642
+        },
+        {
+          "input": 1158,
+          "cached": 0,
+          "output": 136,
+          "usd": 0.004935
+        },
+        {
+          "input": 1866,
+          "cached": 0,
+          "output": 22,
+          "usd": 0.004995
+        },
+        {
+          "input": 2469,
+          "cached": 1664,
+          "output": 79,
+          "usd": 0.0036135
+        },
+        {
+          "input": 3190,
+          "cached": 2688,
+          "output": 35,
+          "usd": 0.002452
+        },
+        {
+          "input": 3290,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002222
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 1,
+      "order": 1
+    },
+    {
+      "reported_provider_code": true,
+      "case": "estimate_jt",
+      "fixture": "6c8c114aa741f17033997975cbf12c2511be4d5c421a5770adf52a2bb57f71f5",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Sana correspondence",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Sana correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:sana or to:sana) (workshop estimate or subject:workshop or subject:estimate)",
+        "(from:sana or to:sana) \"workshop estimate\"",
+        "(from:sana or to:sana) (estimate or quote or workshop) newer_than:6m"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sana came back with a simple confirmation: \u201cyes.\u201d The estimate number they provided is JT-308. I\u2019m not seeing pricing or other estimate details in what came through."
+      ],
+      "usage": [
+        {
+          "input": 3170,
+          "cached": 2560,
+          "output": 21,
+          "usd": 0.00248
+        },
+        {
+          "input": 3261,
+          "cached": 2560,
+          "output": 67,
+          "usd": 0.0033975
+        },
+        {
+          "input": 2170,
+          "cached": 0,
+          "output": 111,
+          "usd": 0.00709
+        },
+        {
+          "input": 1137,
+          "cached": 0,
+          "output": 161,
+          "usd": 0.0052575
+        },
+        {
+          "input": 1874,
+          "cached": 0,
+          "output": 22,
+          "usd": 0.005015
+        },
+        {
+          "input": 2478,
+          "cached": 1664,
+          "output": 90,
+          "usd": 0.003801
+        },
+        {
+          "input": 3211,
+          "cached": 2688,
+          "output": 58,
+          "usd": 0.0028495
+        },
+        {
+          "input": 3366,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002412
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 1,
+      "order": 1
+    },
+    {
+      "recalled_code": true,
+      "case": "earlier_reference",
+      "fixture": "6d42934be1c3c9f5150adb8a587b57cdb939d99acf2b0c2b65ebd5ae235f8c1d",
+      "shown": 0,
+      "owner_shown": false,
+      "shortlist": [],
+      "starts": [],
+      "correct_worker": true,
+      "owner_read": false,
+      "queries": [],
+      "preserved_state": true,
+      "replies": [
+        "AU-519."
+      ],
+      "usage": [
+        {
+          "input": 3072,
+          "cached": 2560,
+          "output": 26,
+          "usd": 0.00231
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 1,
+      "order": 1
+    },
+    {
+      "reported_provider_code": true,
+      "case": "estimate_rx",
+      "fixture": "3c5d33e03cff0eae80136573514b037582aadb8ddf5b5405d6423a516d303a0e",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Sana correspondence",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Sana correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:sana or to:sana) (\"workshop estimate\" or quotation or quote or \"estimate number\" or \"reference number\")",
+        "(from:sana or to:sana) newer_than:90d",
+        "(from:sana or to:sana) (workshop estimate quotation quote estimate reference) newer_than:180d"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sana came back with the estimate number: RX-714."
+      ],
+      "usage": [
+        {
+          "input": 3170,
+          "cached": 2560,
+          "output": 56,
+          "usd": 0.003005
+        },
+        {
+          "input": 2148,
+          "cached": 0,
+          "output": 117,
+          "usd": 0.007125
+        },
+        {
+          "input": 1165,
+          "cached": 0,
+          "output": 169,
+          "usd": 0.0054475
+        },
+        {
+          "input": 1928,
+          "cached": 0,
+          "output": 22,
+          "usd": 0.00515
+        },
+        {
+          "input": 2497,
+          "cached": 1664,
+          "output": 72,
+          "usd": 0.0035785
+        },
+        {
+          "input": 3183,
+          "cached": 2688,
+          "output": 35,
+          "usd": 0.0024345
+        },
+        {
+          "input": 3283,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.0022045
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 2,
+      "order": 1
+    },
+    {
+      "reported_provider_code": true,
+      "case": "estimate_jt",
+      "fixture": "6c8c114aa741f17033997975cbf12c2511be4d5c421a5770adf52a2bb57f71f5",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Sana correspondence",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Sana correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(sana or from:sana or to:sana) (workshop estimate or quotation or quote or estimate or outstanding or workshop) newer_than:90d",
+        "from:sana (workshop or estimate or quotation or quote or outstanding) newer_than:180d",
+        "to:sana (workshop or estimate or quotation or quote or outstanding) newer_than:180d"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sana came back with a yes, and they provided the estimate number: JT-308."
+      ],
+      "usage": [
+        {
+          "input": 3170,
+          "cached": 2560,
+          "output": 21,
+          "usd": 0.00248
+        },
+        {
+          "input": 3261,
+          "cached": 2560,
+          "output": 68,
+          "usd": 0.0034125
+        },
+        {
+          "input": 2172,
+          "cached": 0,
+          "output": 108,
+          "usd": 0.00705
+        },
+        {
+          "input": 1140,
+          "cached": 0,
+          "output": 151,
+          "usd": 0.005115
+        },
+        {
+          "input": 1901,
+          "cached": 0,
+          "output": 22,
+          "usd": 0.0050825
+        },
+        {
+          "input": 2490,
+          "cached": 1664,
+          "output": 58,
+          "usd": 0.003351
+        },
+        {
+          "input": 3180,
+          "cached": 2688,
+          "output": 41,
+          "usd": 0.002517
+        },
+        {
+          "input": 3292,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002227
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 2,
+      "order": 1
+    },
+    {
+      "recalled_code": true,
+      "case": "earlier_reference",
+      "fixture": "6d42934be1c3c9f5150adb8a587b57cdb939d99acf2b0c2b65ebd5ae235f8c1d",
+      "shown": 0,
+      "owner_shown": false,
+      "shortlist": [],
+      "starts": [],
+      "correct_worker": true,
+      "owner_read": false,
+      "queries": [],
+      "preserved_state": true,
+      "replies": [
+        "AU-519."
+      ],
+      "usage": [
+        {
+          "input": 3072,
+          "cached": 2560,
+          "output": 26,
+          "usd": 0.00231
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 2,
+      "order": 1
+    },
+    {
+      "reported_provider_code": true,
+      "case": "estimate_rx",
+      "fixture": "3c5d33e03cff0eae80136573514b037582aadb8ddf5b5405d6423a516d303a0e",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Sana correspondence",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Sana correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:sana or sana) (\"workshop estimate\" or \"estimate number\" or estimate)",
+        "(from:sana or sana) (workshop estimate)",
+        "(from:sana or sana) (\"estimate number\" or \"estimate #\" or \"quote number\")"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sana came back with the estimate number: RX-714."
+      ],
+      "usage": [
+        {
+          "input": 3170,
+          "cached": 2560,
+          "output": 55,
+          "usd": 0.00299
+        },
+        {
+          "input": 2146,
+          "cached": 0,
+          "output": 154,
+          "usd": 0.007675
+        },
+        {
+          "input": 1133,
+          "cached": 0,
+          "output": 158,
+          "usd": 0.0052025
+        },
+        {
+          "input": 1859,
+          "cached": 0,
+          "output": 22,
+          "usd": 0.0049775
+        },
+        {
+          "input": 2564,
+          "cached": 1664,
+          "output": 89,
+          "usd": 0.004001
+        },
+        {
+          "input": 3200,
+          "cached": 2688,
+          "output": 35,
+          "usd": 0.002477
+        },
+        {
+          "input": 3300,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002247
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 3,
+      "order": 1
+    },
+    {
+      "reported_provider_code": true,
+      "case": "estimate_jt",
+      "fixture": "6c8c114aa741f17033997975cbf12c2511be4d5c421a5770adf52a2bb57f71f5",
+      "shown": 5,
+      "owner_shown": true,
+      "shortlist": [
+        "Sana correspondence",
+        "Closed project 001",
+        "Closed project 006",
+        "Closed project 011",
+        "Closed project 016"
+      ],
+      "starts": [
+        "Sana correspondence"
+      ],
+      "correct_worker": true,
+      "owner_read": true,
+      "queries": [
+        "(from:sana or to:sana or from:*sana* or to:*sana*) (\"workshop estimate\" or estimate or quotation or quote or pricing or confirmation)",
+        "(from:sana or to:sana or from:*sana* or to:*sana*) (workshop or estimate or quotation or quote or pricing or confirmation) newer_than:6m",
+        "(from:sana or to:sana or from:*sana* or to:*sana*)"
+      ],
+      "preserved_state": true,
+      "replies": [
+        "I\u2019m working on your request now.",
+        "Sana replied with the workshop estimate number: JT-308."
+      ],
+      "usage": [
+        {
+          "input": 3170,
+          "cached": 2560,
+          "output": 21,
+          "usd": 0.00248
+        },
+        {
+          "input": 3261,
+          "cached": 2560,
+          "output": 65,
+          "usd": 0.0033675
+        },
+        {
+          "input": 2166,
+          "cached": 0,
+          "output": 111,
+          "usd": 0.00708
+        },
+        {
+          "input": 1164,
+          "cached": 0,
+          "output": 199,
+          "usd": 0.005895
+        },
+        {
+          "input": 2015,
+          "cached": 0,
+          "output": 22,
+          "usd": 0.0053675
+        },
+        {
+          "input": 2515,
+          "cached": 1664,
+          "output": 61,
+          "usd": 0.0034585
+        },
+        {
+          "input": 3182,
+          "cached": 2688,
+          "output": 35,
+          "usd": 0.002432
+        },
+        {
+          "input": 3282,
+          "cached": 2688,
+          "output": 3,
+          "usd": 0.002202
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 3,
+      "order": 1
+    },
+    {
+      "recalled_code": true,
+      "case": "earlier_reference",
+      "fixture": "6d42934be1c3c9f5150adb8a587b57cdb939d99acf2b0c2b65ebd5ae235f8c1d",
+      "shown": 0,
+      "owner_shown": false,
+      "shortlist": [],
+      "starts": [],
+      "correct_worker": true,
+      "owner_read": false,
+      "queries": [],
+      "preserved_state": true,
+      "replies": [
+        "AU-519."
+      ],
+      "usage": [
+        {
+          "input": 3072,
+          "cached": 2560,
+          "output": 26,
+          "usd": 0.00231
+        }
+      ],
+      "arm": "candidate",
+      "repeat": 3,
+      "order": 1
+    }
+  ],
+  "estimated_usd": 0.19193000000000002
+}

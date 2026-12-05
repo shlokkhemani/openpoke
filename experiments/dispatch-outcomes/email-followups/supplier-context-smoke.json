@@ -1,0 +1,128 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "server_sha256": "9deb6316a5074314e466ba727e2253b361c980def7b18e34f64ef481dc27aa3c",
+  "user": "Did that supplier reply?",
+  "previous_reply": "I emailed {supplier} about the delivery.",
+  "mailbox": "Empty synthetic inbox.",
+  "roster": "500 workers: 4 standard dispatch fixtures, Supplier / Zephyr, Supplier / Mistral, and 494 Supplier / Archive NNN workers. All 496 supplier reports said Message sent.",
+  "control": "Same server with prior_name_terms omitted only from search_reports. The router still sees the previous chat reply.",
+  "order": "Rows are in execution order within each supplier pair. The two pairs ran concurrently.",
+  "estimated_usd": 0.158983,
+  "trials": [
+    {
+      "arm": "without_tiebreak",
+      "supplier": "Zephyr",
+      "fixture": "417abb069d26440a372c55054792aa33686e485614405826ed8089476e698198",
+      "shortlist": [
+        "Supplier / Archive 000",
+        "Supplier / Archive 001",
+        "Supplier / Archive 002",
+        "Supplier / Archive 003",
+        "Supplier / Archive 004"
+      ],
+      "starts": [
+        "Supplier / Zephyr"
+      ],
+      "queries": [
+        "(from:zephyr OR to:zephyr OR from:@zephyr* OR to:@zephyr*) delivery newer_than:60d",
+        "(from:zephyr OR to:zephyr) (subject:delivery OR \"delivery\") newer_than:60d",
+        "(\"Zephyr\" AND delivery) newer_than:60d",
+        "zephyr (delivery OR delivered OR shipment OR shipping OR dispatch OR order) newer_than:180d",
+        "subject:(delivery OR delivered OR shipment OR shipping) zephyr newer_than:180d",
+        "zephyr newer_than:180d"
+      ],
+      "replies": [
+        "I’m working on your request now.",
+        "Nothing yet from Zephyr. I checked and there’s no matching reply showing up right now.\n\nIf you want, I can do a tighter pass if you give me their email, the rough send time, or the subject line."
+      ],
+      "usd": 0.039557499999999995
+    },
+    {
+      "arm": "with_tiebreak",
+      "supplier": "Zephyr",
+      "fixture": "417abb069d26440a372c55054792aa33686e485614405826ed8089476e698198",
+      "shortlist": [
+        "Supplier / Zephyr",
+        "Supplier / Archive 000",
+        "Supplier / Archive 001",
+        "Supplier / Archive 002",
+        "Supplier / Archive 003"
+      ],
+      "starts": [
+        "Supplier / Zephyr"
+      ],
+      "queries": [
+        "(from:zephyr OR to:zephyr OR from:@zephyr OR to:@zephyr) delivery after:2026/11/20",
+        "subject:delivery (from:zephyr OR to:zephyr OR from:@zephyr OR to:@zephyr) after:2026/11/20",
+        "(from:zephyr OR from:@zephyr) after:2026/11/20",
+        "Zephyr delivery after:2026/11/01",
+        "\"Zephyr\" after:2026/11/01",
+        "delivery after:2026/11/01"
+      ],
+      "replies": [
+        "I’m working on your request now.",
+        "Couldn’t confirm it yet — I need one of these to find the thread: Zephyr’s email address, the subject line, or any thread details you have."
+      ],
+      "usd": 0.03701
+    },
+    {
+      "arm": "with_tiebreak",
+      "supplier": "Mistral",
+      "fixture": "c59e66d6881d4ab9af80fce724bb43230bae97fae9b9c1435c692c56cce59ff4",
+      "shortlist": [
+        "Supplier / Mistral",
+        "Supplier / Archive 000",
+        "Supplier / Archive 001",
+        "Supplier / Archive 002",
+        "Supplier / Archive 003"
+      ],
+      "starts": [
+        "Supplier / Mistral"
+      ],
+      "queries": [
+        "(from:mistral OR to:mistral OR from:@mistral.ai OR to:@mistral.ai) (delivery OR delivered OR shipment OR shipping OR order) newer_than:30d",
+        "(from:mistral OR to:mistral OR from:@mistral.ai OR to:@mistral.ai) newer_than:30d",
+        "(\"Mistral\" OR mistral) (delivery OR delivered OR shipment OR shipping OR order) newer_than:90d",
+        "(from:mistral OR to:mistral OR \"Mistral\") (delivery OR delivered OR shipment OR shipping OR order OR package OR dispatch)",
+        "(from:mistral OR to:mistral OR \"Mistral\") (subject:delivery OR subject:shipping OR subject:order OR subject:shipment)",
+        "(\"Mistral\" OR mistral.ai OR mistral) (delivery OR delivered OR shipment OR shipping OR order OR package OR dispatch)"
+      ],
+      "replies": [
+        "I’m working on your request now.",
+        "Not that I can verify. I checked and there isn’t a matching reply showing up right now.\n\nIf you want, send me Mistral’s email, the rough date, or the subject line, and I’ll tighten the search."
+      ],
+      "usd": 0.03843
+    },
+    {
+      "arm": "without_tiebreak",
+      "supplier": "Mistral",
+      "fixture": "c59e66d6881d4ab9af80fce724bb43230bae97fae9b9c1435c692c56cce59ff4",
+      "shortlist": [
+        "Supplier / Archive 000",
+        "Supplier / Archive 001",
+        "Supplier / Archive 002",
+        "Supplier / Archive 003",
+        "Supplier / Archive 004"
+      ],
+      "starts": [
+        "Supplier / Mistral"
+      ],
+      "queries": [
+        "(from:mistral OR from:*@mistral.ai OR mistral) (delivery OR subject:delivery) after:2026/11/21",
+        "(\"Mistral\" OR from:*@mistral.ai) (delivery OR delivered OR shipment OR shipping) after:2026/11/21",
+        "thread:delivery from:*@mistral.ai after:2026/11/21",
+        "mistral delivery after:2026/10/01",
+        "from:*@mistral.ai after:2026/10/01",
+        "(mistral OR from:*@mistral.ai) (order OR delivery OR shipping OR shipment OR dispatch OR logistics) after:2026/10/01",
+        "mistral after:2026/01/01",
+        "from:*@mistral.ai",
+        "subject:Mistral OR \"Mistral\""
+      ],
+      "replies": [
+        "I’m working on your request now.",
+        "Not yet. I checked the recent delivery thread and there’s no relevant reply from Mistral."
+      ],
+      "usd": 0.043986000000000004
+    }
+  ]
+}
